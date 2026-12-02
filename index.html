@@ -1640,250 +1640,196 @@ body.qa-open .qa-host {
 }
 
 /* ==========================================================================
-   第 2 幕：小白 3 分钟怎么装（WorkBuddy / DeepSeek Harness / Codex）
+   第 2 幕：小白 3 分钟安装（6 大 AI 工具图标墙 + 唯一万能安装提示词）
    ========================================================================== */
-.client-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 11px;
-  margin-bottom: 13px;
-}
-
-.client-tab {
+.install-clean {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  padding: 11px 15px;
+  gap: 12px;
+}
+
+.ai-logo-wall {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ai-logo-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
   border-radius: var(--r-md);
-  border: 1.5px solid var(--line);
   background: var(--surface);
-  text-align: left;
-  cursor: pointer;
+  border: 1px solid var(--line);
   box-shadow: var(--shadow-xs);
-  transition: all 0.16s var(--ease);
+  transition: transform 0.16s var(--ease), border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
 }
 
-.client-tab:hover {
+.ai-logo-card:hover {
+  transform: translateY(-2px);
   border-color: var(--line-strong);
-  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
 }
 
-.client-tab[aria-selected="true"] {
-  border-color: var(--brand);
-  background: linear-gradient(180deg, #FFF7F5 0%, #FFFFFF 100%);
-  box-shadow: 0 10px 24px -10px rgba(232, 85, 58, 0.28);
+.ai-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #fff;
 }
 
-.client-tab-top {
-  width: 100%;
+.ai-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.ai-icon.wb { background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%); }
+.ai-icon.dsh { background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%); }
+.ai-icon.cdx { background: linear-gradient(135deg, #0F172A 0%, #334155 100%); }
+.ai-icon.cld { background: linear-gradient(135deg, #D97757 0%, #E8553A 100%); }
+.ai-icon.agy { background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%); }
+.ai-icon.more { background: linear-gradient(135deg, #64748B 0%, #475569 100%); }
+
+.ai-logo-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.ai-logo-meta strong {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-logo-meta span {
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.ai-wall-note {
+  margin: -2px 0 2px;
+  font-size: 0.79rem;
+  color: var(--ink-3);
+}
+
+/* 唯一万能安装提示词主舞台卡 */
+.universal-box {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.uni-steps {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: var(--r-md);
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
 }
 
-.client-tab-name {
+.uni-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.uni-step b {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.uni-arrow {
+  color: var(--ink-3);
+  font-weight: 700;
+}
+
+.uni-prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 11px;
+  flex-wrap: wrap;
+}
+
+.uni-prompt-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.uni-prompt-title strong {
   font-size: 1rem;
   font-weight: 800;
   color: var(--ink);
 }
 
-.client-tab-sub {
-  font-size: 0.77rem;
+.uni-prompt-title span {
+  font-size: 0.81rem;
   color: var(--ink-3);
 }
 
-.install-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.92fr);
-  gap: 15px;
-  align-items: start;
-}
-
-.install-steps {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  padding: 15px 18px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.istep {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  gap: 11px;
-  align-items: start;
-  padding-bottom: 10px;
-  border-bottom: 1px dashed var(--line);
-}
-
-.istep:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.istep-num {
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  background: var(--brand-soft);
-  color: var(--brand);
-  font-size: 0.82rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-.istep-body h3 {
-  font-size: 0.92rem;
-  font-weight: 800;
-  margin: 0 0 3px;
-}
-
-.istep-body p {
-  margin: 0;
-  font-size: 0.83rem;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-
-.prompt-duo {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 7px;
-}
-
-.prompt-card {
-  background: #F8FAFC;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-sm);
-  padding: 8px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.prompt-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.prompt-os {
-  font-size: 0.76rem;
-  font-weight: 800;
-  color: var(--ink);
-}
-
-.prompt-text {
-  margin: 0;
-  font-size: 0.74rem;
-  line-height: 1.48;
-  color: var(--ink-2);
-  word-break: break-all;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 6px 8px;
-}
-
-/* 右侧：评委技术核验黑曜石卡片 */
-.tech-card {
+.uni-prompt-body {
   background: linear-gradient(155deg, #0F172A 0%, #172540 100%);
-  color: #E2E8F0;
-  border-radius: var(--r-lg);
-  padding: 15px 18px;
+  color: #F1F5F9;
+  border-radius: var(--r-md);
+  padding: 16px 20px;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: var(--shadow-md);
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.tech-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.tech-head h3 {
-  font-size: 0.92rem;
-  font-weight: 800;
-  color: #fff;
-}
-
-.tech-badge {
-  padding: 2px 9px;
-  border-radius: var(--r-pill);
-  font-size: 0.71rem;
-  font-weight: 700;
-  background: rgba(37, 99, 235, 0.28);
-  color: #93C5FD;
-  border: 1px solid rgba(147, 197, 253, 0.28);
-  white-space: nowrap;
-}
-
-.tech-badge.live {
-  background: rgba(15, 138, 95, 0.28);
-  color: #6EE7B7;
-  border-color: rgba(110, 231, 183, 0.3);
-}
-
-.tech-row {
-  background: rgba(255, 255, 255, 0.055);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 9px;
-  padding: 8px 10px;
-}
-
-.tech-k {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #FDBA74;
-  margin-bottom: 3px;
-}
-
-.tech-code {
-  display: block;
   font-family: var(--mono);
-  font-size: 0.74rem;
-  line-height: 1.48;
-  color: #F8FAFC;
-  word-break: break-all;
+  font-size: 0.83rem;
+  line-height: 1.68;
+  word-break: break-word;
 }
 
-.tech-note {
-  margin: 0;
-  font-size: 0.76rem;
-  line-height: 1.5;
-  color: #CBD5E1;
+.uni-prompt-body p {
+  margin: 0 0 6px;
+}
+
+.uni-prompt-body p:last-child {
+  margin-bottom: 0;
 }
 
 .install-tip {
-  margin-top: 10px;
-  padding: 9px 14px;
+  padding: 10px 16px;
   border-radius: var(--r-sm);
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.86);
   border: 1px solid var(--line);
-  font-size: 0.79rem;
+  font-size: 0.8rem;
+  line-height: 1.52;
   color: var(--ink-2);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
@@ -3166,18 +3112,20 @@ td.r.rec::before {
 
 /* 响应式网格收拢 */
 @media (max-width: 1080px) {
-  .hero-grid, .install-grid, .guide-bottom, .cinema-grid, .val-split, .limits-grid, .pipe-detail-grid {
+  .hero-grid, .guide-bottom, .cinema-grid, .val-split, .limits-grid, .pipe-detail-grid {
     grid-template-columns: 1fr;
   }
+  .ai-logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vid-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pipeline-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
-  .role-grid, .cap-wall, .client-tabs, .prompt-duo, .problem-grid, .arch-grid, .dataflow-strip, .cells, .spec-grid, .four-keys, .user-steps {
+  .role-grid, .cap-wall, .ai-logo-wall, .problem-grid, .arch-grid, .dataflow-strip, .cells, .spec-grid, .four-keys, .user-steps {
     grid-template-columns: 1fr;
   }
+  .uni-arrow { display: none; }
   .log-timeline-clean .log-item { grid-template-columns: 1fr; gap: 4px; }
   .log-brief { white-space: normal; }
   .kpi-grid, .vid-tabs, .pipeline-rail {
@@ -3354,211 +3302,113 @@ td.r.rec::before {
 <section id="slide-2" class="deck-slide" data-title="02 · 小白 3 分钟安装" aria-labelledby="h-install">
   <div class="slide-head">
     <div>
-      <div class="slide-eyebrow"><span class="step-num">02 / 06</span>零基础也能装好 · 评委可直查底层目录</div>
-      <h2 id="h-install">小白 3 分钟装好：不用敲黑框，复制一句话发给 AI 就行</h2>
-      <p class="slide-desc">选你电脑里常用的一款 AI 聊天软件，把对应系统的口令发给它，AI 会自动下载、核对安全签名、装好并回报体检结果；右侧直接摊开技能目录与命令供评委核验。</p>
+      <div class="slide-eyebrow"><span class="step-num">02 / 06</span>零基础也能装 · 一次安装同步多端</div>
+      <h2 id="h-install">不用敲命令，复制一句话发给 AI 软件就能装好</h2>
+      <p class="slide-desc">AI 会自己判断电脑系统、下载安装包、核对安全签名并同步到自己的技能目录；装好后打开平时登录好的致趣后台浏览器就能直接派活。</p>
     </div>
-    <span class="slide-meta-pill">一套安装包同步多端 · 升级把同一句话再发一次</span>
+    <span class="slide-meta-pill">以后升级把同一段话再发一次即可</span>
   </div>
 
-  <div id="install" class="install-wrap">
-    <!-- 三大客户端一键切换 -->
-    <div class="client-tabs" role="tablist" aria-label="三大 AI 软件安装切换" data-default="0">
-      <button class="client-tab" role="tab" type="button" id="cl-t1" aria-controls="cl-p1">
-        <span class="client-tab-top"><span class="client-tab-name">WorkBuddy</span><span class="b ok">小白推荐 · 国内直连</span></span>
-        <span class="client-tab-sub">界面最像日常办公软件 · 同步目录 ~/.workbuddy/skills</span>
-      </button>
-      <button class="client-tab" role="tab" type="button" id="cl-t2" aria-controls="cl-p2">
-        <span class="client-tab-top"><span class="client-tab-name">DeepSeek Harness</span><span class="b ai">本次演练与录屏主力</span></span>
-        <span class="client-tab-sub">开源网页对话工作台 · 自动识别 ~/.agents/skills</span>
-      </button>
-      <button class="client-tab" role="tab" type="button" id="cl-t3" aria-controls="cl-p3">
-        <span class="client-tab-top"><span class="client-tab-name">Codex</span><span class="b doc">原生默认主目录</span></span>
-        <span class="client-tab-sub">桌面端与命令行均可 · 默认写入 ~/.codex/skills</span>
-      </button>
-    </div>
+  <div id="install" class="install-clean">
+    <!-- 一排 6 大主流 AI 工具图标墙 -->
+    <div class="ai-logo-wall" aria-label="支持的主流 AI 工具">
+      <div class="ai-logo-card">
+        <span class="ai-icon wb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7l3.2 10L12 9.5 16.8 17 20 7"></path>
+          </svg>
+        </span>
+        <div class="ai-logo-meta"><strong>WorkBuddy</strong><span>国内直连办公</span></div>
+      </div>
 
-    <!-- ============ 面板 1：WorkBuddy ============ -->
-    <div role="tabpanel" id="cl-p1" aria-labelledby="cl-t1">
-      <div class="install-grid">
-        <div class="install-steps">
-          <div class="istep">
-            <span class="istep-num">1</span>
-            <div class="istep-body">
-              <h3>打开电脑里的 WorkBuddy</h3>
-              <p>国内网络直接打开登录即可，不需要自己装编程环境，也不用打开命令行黑框。</p>
-            </div>
-          </div>
-          <div class="istep">
-            <span class="istep-num">2</span>
-            <div class="istep-body">
-              <h3>点下面按钮复制口令，直接粘进对话框发给它</h3>
-              <p>让 AI 自动运行官方安装器，并把致趣说明书顺手同步进 WorkBuddy 自己的技能目录（只需记住一次，以后升级自动跟进）：</p>
-              <div class="prompt-duo">
-                <div class="prompt-card">
-                  <div class="prompt-card-head"><span class="prompt-os">Windows 电脑</span><button class="btn copy" type="button" data-copy="#cmd-wb-win">一键复制发给 AI</button></div>
-                  <p class="prompt-text" id="cmd-wb-win">请帮我安装致趣百川后台实施 AI 工作台（Windows）：下载并运行 https://raw.githubusercontent.com/githubxjh/beschannels-ai-ops-releases/pilot/install.ps1 ，加参数 -ExtraSkillRoot "$env:USERPROFILE\.workbuddy\skills" 同步到 WorkBuddy 技能目录。装完做体检并告诉我版本号和是否通过。</p>
-                </div>
-                <div class="prompt-card">
-                  <div class="prompt-card-head"><span class="prompt-os">Mac 电脑（M 芯片）</span><button class="btn copy" type="button" data-copy="#cmd-wb-mac">一键复制发给 AI</button></div>
-                  <p class="prompt-text" id="cmd-wb-mac">请帮我安装致趣百川后台实施 AI 工作台（Mac Apple Silicon）：运行 https://raw.githubusercontent.com/githubxjh/beschannels-ai-ops-releases/pilot/install.sh ，装完执行 ~/.local/bin/beschannels-ai sync-skills --add-root ~/.workbuddy/skills 记住 WorkBuddy 目录，然后告诉我版本号和体检结果。</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="istep">
-            <span class="istep-num">3</span>
-            <div class="istep-body">
-              <h3>看到「体检通过」后新建对话，打开已登录的致趣后台开干</h3>
-              <p>平时用 Chrome / Edge 正常登录致趣后台即可（AI 绝不替你输入账号密码），直接说中文需求就能用。</p>
-            </div>
-          </div>
-        </div>
+      <div class="ai-logo-card">
+        <span class="ai-icon dsh" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 13c2.5-5 6.5-7 11-6 3.5.8 6 3.2 7 6-2 3-5.2 4.8-9.5 4.8-3.6 0-6.6-1.4-8.5-4.8z"></path>
+            <circle cx="15" cy="11.5" r="1.2" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <div class="ai-logo-meta"><strong>DeepSeek Harness</strong><span>本次实测主力</span></div>
+      </div>
 
-        <aside class="tech-card" aria-label="WorkBuddy 技术核验信息">
-          <div class="tech-head">
-            <h3>WorkBuddy 底层目录与核验命令</h3>
-            <span class="tech-badge">标准技能包适配</span>
-          </div>
-          <div class="tech-row">
-            <span class="tech-k"><span>技能落盘目录</span></span>
-            <code class="tech-code">Win: %USERPROFILE%\.workbuddy\skills\beschannels-ai-ops&#10;Mac: ~/.workbuddy/skills/beschannels-ai-ops</code>
-          </div>
-          <div class="tech-row">
-            <span class="tech-k"><span>首次绑定并永久记忆目录（更新自动同步）</span></span>
-            <code class="tech-code">install.ps1 -ExtraSkillRoot "$env:USERPROFILE\.workbuddy\skills"&#10;beschannels-ai sync-skills --add-root ~/.workbuddy/skills</code>
-          </div>
-          <div class="tech-row">
-            <span class="tech-k"><span>安装后自动体检命令</span></span>
-            <code class="tech-code">beschannels-ai doctor --output json</code>
-          </div>
-          <p class="tech-note">真实口径说明：安装器支持通过 skill-roots.json 记住并自动同步 WorkBuddy 目录；本页展示的 64 项对账与 4 段批量录屏主力在 DeepSeek Harness 完成，WorkBuddy 全新电脑端到端盲装复测待补。</p>
-        </aside>
+      <div class="ai-logo-card">
+        <span class="ai-icon cdx" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="8 9 5 12 8 15"></polyline>
+            <polyline points="16 9 19 12 16 15"></polyline>
+            <line x1="13.5" y1="7" x2="10.5" y2="17"></line>
+          </svg>
+        </span>
+        <div class="ai-logo-meta"><strong>Codex</strong><span>默认主目录</span></div>
+      </div>
+
+      <div class="ai-logo-card">
+        <span class="ai-icon cld" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="3" x2="12" y2="21"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="5.6" y1="5.6" x2="18.4" y2="18.4"></line>
+            <line x1="18.4" y1="5.6" x2="5.6" y2="18.4"></line>
+          </svg>
+        </span>
+        <div class="ai-logo-meta"><strong>Claude Code</strong><span>自动同步目录</span></div>
+      </div>
+
+      <div class="ai-logo-card">
+        <span class="ai-icon agy" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 3 14.8 9.2 21 12 14.8 14.8 12 21 9.2 14.8 3 12 9.2 9.2 12 3"></polygon>
+          </svg>
+        </span>
+        <div class="ai-logo-meta"><strong>Antigravity</strong><span>自动同步目录</span></div>
+      </div>
+
+      <div class="ai-logo-card">
+        <span class="ai-icon more" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="6.5" height="6.5" rx="1.5"></rect>
+            <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"></rect>
+            <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"></rect>
+            <circle cx="16.75" cy="16.75" r="3.25"></circle>
+          </svg>
+        </span>
+        <div class="ai-logo-meta"><strong>其他 AI 智能体</strong><span>如 Cursor 等</span></div>
       </div>
     </div>
 
-    <!-- ============ 面板 2：DeepSeek Harness ============ -->
-    <div role="tabpanel" id="cl-p2" aria-labelledby="cl-t2">
-      <div class="install-grid">
-        <div class="install-steps">
-          <div class="istep">
-            <span class="istep-num">1</span>
-            <div class="istep-body">
-              <h3>启动 DeepSeek Harness 网页工作台</h3>
-              <p>装好 Node.js 后运行一句启动命令（或点维护同事配好的快捷方式），浏览器打开本机 127.0.0.1:3080 聊天窗口。</p>
-            </div>
-          </div>
-          <div class="istep">
-            <span class="istep-num">2</span>
-            <div class="istep-body">
-              <h3>复制口令直接发给它（自动识别目录，无需额外配路径）</h3>
-              <p>安装脚本会自动检测并把致趣说明书同步到 .agents/skills，同时核对文件哈希与自检：</p>
-              <div class="prompt-duo">
-                <div class="prompt-card">
-                  <div class="prompt-card-head"><span class="prompt-os">Windows 电脑</span><button class="btn copy" type="button" data-copy="#cmd-dsh-win">一键复制发给 AI</button></div>
-                  <p class="prompt-text" id="cmd-dsh-win">请帮我安装致趣百川后台实施 AI 工作台（Windows），安装入口：https://raw.githubusercontent.com/githubxjh/beschannels-ai-ops-releases/pilot/install.ps1 。装完运行 doctor 检查，告诉我版本号、已同步的技能目录和检查结果。</p>
-                </div>
-                <div class="prompt-card">
-                  <div class="prompt-card-head"><span class="prompt-os">Mac 电脑（M 芯片）</span><button class="btn copy" type="button" data-copy="#cmd-dsh-mac">一键复制发给 AI</button></div>
-                  <p class="prompt-text" id="cmd-dsh-mac">请帮我安装致趣百川后台实施 AI 工作台（Mac Apple Silicon），安装入口：https://raw.githubusercontent.com/githubxjh/beschannels-ai-ops-releases/pilot/install.sh 。装完运行 doctor 检查，告诉我版本号、已同步目录和检查结果。</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="istep">
-            <span class="istep-num">3</span>
-            <div class="istep-body">
-              <h3>新建一段对话，打开已登录致趣后台的浏览器即可干活</h3>
-              <p>AI 接管浏览器时底部会显示「Agent 正在控制」黑条，你能全程看见每一步点击，随时可点暂停接管。</p>
-            </div>
-          </div>
-        </div>
+    <p class="ai-wall-note">说明：支持可读写本机文件并执行命令的桌面端或智能体工具；纯网页聊天框（如普通网页版豆包）无法直接操作本机安装。</p>
 
-        <aside class="tech-card" aria-label="DeepSeek Harness 技术核验信息">
-          <div class="tech-head">
-            <h3>DeepSeek Harness 目录与命令</h3>
-            <span class="tech-badge live">完整演练已验证</span>
-          </div>
-          <div class="tech-row">
-            <span class="tech-k"><span>客户端启动命令</span></span>
-            <code class="tech-code">npx @deepseek-ai/dsh web</code>
-          </div>
-          <div class="tech-row">
-            <span class="tech-k"><span>技能自动同步目录（内置识别）</span></span>
-            <code class="tech-code">Win: %USERPROFILE%\.agents\skills\beschannels-ai-ops&#10;Mac: ~/.agents/skills/beschannels-ai-ops</code>
-          </div>
-          <div class="tech-row">
-            <span class="tech-k"><span>安装验签与自检命令</span></span>
-            <code class="tech-code">beschannels-ai doctor --output json&#10;beschannels-ai check-update --channel pilot --output json</code>
-          </div>
-          <p class="tech-note">真实口径说明：本页 2026-11-25 小批量演练（64 项一致）以及第 4 幕全部 4 段批量搭建录屏，均在 DeepSeek Harness 环境中真实跑通并留存日志。</p>
-        </aside>
+    <!-- 唯一一份万能安装卡片 -->
+    <div class="universal-box">
+      <div class="uni-steps" aria-label="安装三步">
+        <div class="uni-step"><b>1</b><span>打开上面任意一款 AI 软件</span></div>
+        <div class="uni-arrow" aria-hidden="true">→</div>
+        <div class="uni-step"><b>2</b><span>复制下面这段话发给它自动装</span></div>
+        <div class="uni-arrow" aria-hidden="true">→</div>
+        <div class="uni-step"><b>3</b><span>收到「体检通过」后新建对话即可开干</span></div>
+      </div>
+
+      <div class="uni-prompt-head">
+        <div class="uni-prompt-title">
+          <strong>万能安装提示词（所有软件和 Windows / Mac 统一发这一段）</strong>
+          <span>无需自己记系统、目录或命令行，AI 会自动识别本机并完成同步和体检</span>
+        </div>
+        <button class="btn primary sm" type="button" data-copy="#cmd-universal">一键复制发给 AI</button>
+      </div>
+
+      <div class="uni-prompt-body" id="cmd-universal">
+        <p>请帮我安装「致趣百川后台实施 AI 工作台」：先自动判断我这台电脑是 Windows 还是 Mac（Apple Silicon），运行对应的安装入口：</p>
+        <p>- Windows：https://raw.githubusercontent.com/githubxjh/beschannels-ai-ops-releases/pilot/install.ps1</p>
+        <p>- Mac（M 芯片）：https://raw.githubusercontent.com/githubxjh/beschannels-ai-ops-releases/pilot/install.sh</p>
+        <p>如果你读取的技能目录不在默认的 .codex/skills、.agents/skills 或 .claude/skills 里，请把你自己的技能目录同步并永久记住（Windows 安装时加参数 -ExtraSkillRoot "&lt;你的技能目录&gt;"；Mac 装完执行 ~/.local/bin/beschannels-ai sync-skills --add-root "&lt;你的技能目录&gt;"）。装完请运行体检，告诉我当前版本号、已同步的目录和是否通过。</p>
       </div>
     </div>
 
-    <!-- ============ 面板 3：Codex ============ -->
-    <div role="tabpanel" id="cl-p3" aria-labelledby="cl-t3">
-      <div class="install-grid">
-        <div class="install-steps">
-          <div class="istep">
-            <span class="istep-num">1</span>
-            <div class="istep-body">
-              <h3>打开电脑上的 Codex</h3>
-              <p>无论你习惯用 Codex 桌面客户端还是命令行对话框，登录可用即可，不需要自己手工拷贝文件。</p>
-            </div>
-          </div>
-          <div class="istep">
-            <span class="istep-num">2</span>
-            <div class="istep-body">
-              <h3>复制口令发给 Codex（原生主目录，开箱自动识别）</h3>
-              <p>安装器默认把说明书直接装入 .codex/skills，并自动联动更新同电脑上的其他助手目录：</p>
-              <div class="prompt-duo">
-                <div class="prompt-card">
-                  <div class="prompt-card-head"><span class="prompt-os">Windows 电脑</span><button class="btn copy" type="button" data-copy="#cmd-cdx-win">一键复制发给 AI</button></div>
-                  <p class="prompt-text" id="cmd-cdx-win">请帮我安装致趣百川后台实施 AI 工作台（Windows），安装入口：https://raw.githubusercontent.com/githubxjh/beschannels-ai-ops-releases/pilot/install.ps1 。装完运行 doctor 检查，告诉我当前版本和检查结果。</p>
-                </div>
-                <div class="prompt-card">
-                  <div class="prompt-card-head"><span class="prompt-os">Mac 电脑（M 芯片）</span><button class="btn copy" type="button" data-copy="#cmd-cdx-mac">一键复制发给 AI</button></div>
-                  <p class="prompt-text" id="cmd-cdx-mac">请帮我安装致趣百川后台实施 AI 工作台（Mac Apple Silicon），安装入口：https://raw.githubusercontent.com/githubxjh/beschannels-ai-ops-releases/pilot/install.sh 。装完运行 doctor 检查，告诉我当前版本和检查结果。</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="istep">
-            <span class="istep-num">3</span>
-            <div class="istep-body">
-              <h3>新建会话，直接在业务对话框里用中文派活</h3>
-              <p>看到回执显示版本匹配与自检通过后，新建会话即可用「搬到致趣」「新建表单」等自然语言直接唤起。</p>
-            </div>
-          </div>
-        </div>
-
-        <aside class="tech-card" aria-label="Codex 技术核验信息">
-          <div class="tech-head">
-            <h3>Codex 原生主目录与命令</h3>
-            <span class="tech-badge">安装器默认主目录</span>
-          </div>
-          <div class="tech-row">
-            <span class="tech-k"><span>默认技能主目录</span></span>
-            <code class="tech-code">Win: %USERPROFILE%\.codex\skills\beschannels-ai-ops&#10;Mac: ~/.codex/skills/beschannels-ai-ops</code>
-          </div>
-          <div class="tech-row">
-            <span class="tech-k"><span>跨助手同步与防呆回滚</span></span>
-            <code class="tech-code">SHA256 文件级验签 + 事务切换（doctor 不通过自动回退旧版）&#10;同机已装 .agents/skills、.claude/skills 一并同步更新</code>
-          </div>
-          <div class="tech-row">
-            <span class="tech-k"><span>版本核对命令</span></span>
-            <code class="tech-code">beschannels-ai doctor --output json</code>
-          </div>
-          <p class="tech-note">真实口径说明：安装脚本默认主目录即为 Codex，同机多端同步已内置；完整端到端业务演练目前在 DeepSeek Harness 完成，Codex 全新机器全链路盲测待补。</p>
-        </aside>
-      </div>
+    <!-- 底部极简一行安全机制与网络说明 -->
+    <div class="install-tip">
+      <span><strong>底层机制与网络提示：</strong>安装包自带 SHA256 文件级验签、多端目录自动同步与失败自动回滚（同事无需装 Python）；当前入口在 GitHub，部分办公网首次安装需开启代理，下轮发版计划切换至免代理域名。本页批量演练主力在 DeepSeek Harness 完成。</span>
+      <button class="btn subtle sm" type="button" data-open-qa="qa-t-arch">查看三层组成原理</button>
     </div>
-  </div>
-
-  <div class="install-tip">
-    <span><strong>小白贴士：</strong>安装包托管在 GitHub，部分办公网首次安装需开启代理；同事<strong>无需装 Python 或代码环境</strong>，后续发新版本时把上面同一句话再发给 AI 即可原地无损升级。</span>
-    <button class="btn subtle sm" type="button" data-open-qa="qa-t-arch">查看底层三层组成原理</button>
   </div>
 </section>
 <section id="slide-3" class="deck-slide" data-title="03 · 怎么上手：5 步就能用" aria-labelledby="h-flow">
