@@ -1687,11 +1687,34 @@ body.qa-open .qa-host {
   height: 19px;
 }
 
-.ai-icon.wb { background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%); }
-.ai-icon.dsh { background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%); }
-.ai-icon.cdx { background: linear-gradient(135deg, #0F172A 0%, #334155 100%); }
-.ai-icon.cld { background: linear-gradient(135deg, #D97757 0%, #E8553A 100%); }
-.ai-icon.agy { background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%); }
+.ai-icon.brand-img {
+  overflow: hidden;
+  display: block;
+}
+
+.ai-icon.brand-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ai-icon.brand-img.transparent {
+  background: transparent;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.ai-icon.brand-img.light-tile {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.ai-icon.brand-img.dark-tile {
+  background: #111827;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
+}
+
 .ai-icon.more { background: linear-gradient(135deg, #64748B 0%, #475569 100%); }
 
 .ai-logo-meta {
@@ -3322,52 +3345,36 @@ td.r.rec::before {
     <!-- 一排 6 大主流 AI 工具图标墙 -->
     <div class="ai-logo-wall" aria-label="支持的主流 AI 工具">
       <div class="ai-logo-card">
-        <span class="ai-icon wb" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 7l3.2 10L12 9.5 16.8 17 20 7"></path>
-          </svg>
+        <span class="ai-icon brand-img transparent" aria-hidden="true">
+          <img src="media/icons/workbuddy.png" alt="" width="36" height="36">
         </span>
         <div class="ai-logo-meta"><strong>WorkBuddy</strong><span>国内直连办公</span></div>
       </div>
 
       <div class="ai-logo-card">
-        <span class="ai-icon dsh" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 13c2.5-5 6.5-7 11-6 3.5.8 6 3.2 7 6-2 3-5.2 4.8-9.5 4.8-3.6 0-6.6-1.4-8.5-4.8z"></path>
-            <circle cx="15" cy="11.5" r="1.2" fill="currentColor"></circle>
-          </svg>
+        <span class="ai-icon brand-img light-tile" aria-hidden="true">
+          <img src="media/icons/deepseek.png" alt="" width="36" height="36">
         </span>
         <div class="ai-logo-meta"><strong>DeepSeek Harness</strong><span>本次实测主力</span></div>
       </div>
 
       <div class="ai-logo-card">
-        <span class="ai-icon cdx" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="8 9 5 12 8 15"></polyline>
-            <polyline points="16 9 19 12 16 15"></polyline>
-            <line x1="13.5" y1="7" x2="10.5" y2="17"></line>
-          </svg>
+        <span class="ai-icon brand-img dark-tile" aria-hidden="true">
+          <img src="media/icons/codex.png" alt="" width="36" height="36">
         </span>
         <div class="ai-logo-meta"><strong>Codex</strong><span>默认主目录</span></div>
       </div>
 
       <div class="ai-logo-card">
-        <span class="ai-icon cld" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="3" x2="12" y2="21"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="5.6" y1="5.6" x2="18.4" y2="18.4"></line>
-            <line x1="18.4" y1="5.6" x2="5.6" y2="18.4"></line>
-          </svg>
+        <span class="ai-icon brand-img transparent" aria-hidden="true">
+          <img src="media/icons/claude.png" alt="" width="36" height="36">
         </span>
         <div class="ai-logo-meta"><strong>Claude Code</strong><span>自动同步目录</span></div>
       </div>
 
       <div class="ai-logo-card">
-        <span class="ai-icon agy" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 3 14.8 9.2 21 12 14.8 14.8 12 21 9.2 14.8 3 12 9.2 9.2 12 3"></polygon>
-          </svg>
+        <span class="ai-icon brand-img light-tile" aria-hidden="true">
+          <img src="media/icons/antigravity.png" alt="" width="36" height="36">
         </span>
         <div class="ai-logo-meta"><strong>Antigravity</strong><span>自动同步目录</span></div>
       </div>
