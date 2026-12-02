@@ -913,6 +913,77 @@ body.qa-open .qa-host {
   align-items: start;
 }
 
+.hero-grid.hero-clean {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-h1-lg {
+  font-size: clamp(2.15rem, 3.35vw, 3.1rem);
+  line-height: 1.18;
+  margin-bottom: 22px;
+}
+
+.btn-lg {
+  padding: 12px 22px;
+  font-size: 0.98rem;
+  border-radius: 11px;
+}
+
+/* 左侧极简「以前 vs 现在」问题解决卡 */
+.solve-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.solve-row {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 13px 16px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
+}
+
+.solve-row.after {
+  background: linear-gradient(135deg, #FFF7F5 0%, #FFFFFF 100%);
+  border-color: var(--brand-line);
+}
+
+.solve-tag {
+  display: inline-grid;
+  place-items: center;
+  padding: 2px 0;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--bg-subtle);
+  color: var(--ink-3);
+}
+
+.solve-row.after .solve-tag {
+  background: var(--brand);
+  color: #fff;
+}
+
+.solve-row p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
+.solve-row.after p {
+  color: var(--ink);
+  font-weight: 500;
+}
+
 .hero-badge-row {
   display: flex;
   align-items: center;
@@ -1087,110 +1158,85 @@ body.qa-open .qa-host {
   background: var(--brand-soft);
 }
 
-/* 8 大业务能力 2x4 精致卡片网格 */
+/* 8 大业务能力极简卡片网格（零冗余彩标与彩边，一眼清爽直读） */
 .cap-wall {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
 }
 
-.cap-tile {
-  padding: 9px 11px;
+.cap-tile-clean {
+  padding: 12px 14px;
   border-radius: var(--r-sm);
   background: #F8FAFC;
   border: 1px solid rgba(15, 23, 42, 0.06);
-  border-left: 3px solid var(--ok);
-  transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+  transition: border-color 0.16s var(--ease), background 0.16s var(--ease), transform 0.16s var(--ease);
 }
 
-.cap-tile:hover {
+.cap-tile-clean:hover {
   background: #FFFFFF;
   border-color: var(--line-strong);
-  border-left-color: var(--brand);
+  transform: translateY(-1px);
 }
 
-.cap-tile.part {
-  border-left-color: var(--part);
-}
-
-.cap-tile-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
+.cap-tile-clean strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--ink);
   margin-bottom: 3px;
 }
 
-.cap-tile-name {
-  font-size: 0.84rem;
-  font-weight: 800;
-  color: var(--ink);
-}
-
-.cap-mini-tag {
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: var(--r-pill);
-  background: var(--ok-soft);
-  color: var(--ok);
-  white-space: nowrap;
-}
-
-.cap-tile.part .cap-mini-tag {
-  background: var(--part-soft);
-  color: var(--part);
-}
-
-.cap-tile p {
+.cap-tile-clean p {
   margin: 0;
-  font-size: 0.75rem;
-  line-height: 1.44;
-  color: var(--ink-2);
+  font-size: 0.81rem;
+  line-height: 1.45;
+  color: var(--ink-3);
 }
 
-/* 第一屏近期更新日志紧凑版本线（按真实版本号排列） */
+/* 第一屏近期更新日志紧凑单行版本线 */
 .log-timeline {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
 }
 
-.log-item {
+.log-timeline-clean .log-item {
   display: grid;
-  grid-template-columns: 124px minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 10px;
-  align-items: start;
-  padding: 7px 10px;
+  align-items: center;
+  padding: 9px 12px;
   border-radius: 9px;
   background: #F8FAFC;
   border: 1px solid rgba(15, 23, 42, 0.06);
-  font-size: 0.78rem;
-  line-height: 1.46;
+  font-size: 0.83rem;
+  line-height: 1.4;
   color: var(--ink-2);
 }
 
-.log-item.latest {
-  background: linear-gradient(90deg, #FFF5F2 0%, #FAFBFD 100%);
+.log-timeline-clean .log-item.latest {
+  background: linear-gradient(90deg, #FFF6F4 0%, #FAFBFD 100%);
   border-color: var(--brand-line);
 }
 
-.log-ver-col {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  align-items: flex-start;
+.log-brief {
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ver-pill {
   display: inline-block;
   font-family: var(--mono);
-  font-size: 0.69rem;
+  font-size: 0.72rem;
   font-weight: 800;
-  padding: 1px 7px;
+  padding: 2px 8px;
   border-radius: 6px;
   background: var(--ai-soft);
   color: var(--ai);
@@ -1207,15 +1253,10 @@ body.qa-open .qa-host {
 
 .log-date {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--ink-3);
   white-space: nowrap;
-}
-
-.log-item strong {
-  color: var(--ink);
-  margin-right: 4px;
 }
 
 /* Q&A 备库完整版更新日志（按飞书 11 个正式版本卡片呈现） */
@@ -3137,7 +3178,8 @@ td.r.rec::before {
   .role-grid, .cap-wall, .client-tabs, .prompt-duo, .problem-grid, .arch-grid, .dataflow-strip, .cells, .spec-grid, .four-keys, .user-steps {
     grid-template-columns: 1fr;
   }
-  .log-item { grid-template-columns: 1fr; gap: 2px; }
+  .log-timeline-clean .log-item { grid-template-columns: 1fr; gap: 4px; }
+  .log-brief { white-space: normal; }
   .kpi-grid, .vid-tabs, .pipeline-rail {
     grid-template-columns: 1fr;
   }
@@ -3189,54 +3231,39 @@ td.r.rec::before {
 
 <main id="main" class="stage-shell">
 <section id="slide-1" class="deck-slide is-active" data-title="01 · 一屏看懂" aria-labelledby="h-hero">
-  <div id="top" class="hero-grid">
-    <!-- 左栏：主命题 + 三栏分工 + 行动条 -->
+  <div id="top" class="hero-grid hero-clean">
+    <!-- 左栏：极简说透「解决什么问题」+ 2 个核心行动按钮 -->
     <div class="hero-left">
       <div class="hero-badge-row">
-        <span class="hero-chip live"><span class="pulse-dot" aria-hidden="true"></span>当前最新：0.1.0-candidate.42（2026-11-27）</span>
-        <span class="hero-chip">致趣后台 AI 助手 · 零代码上手</span>
+        <span class="hero-chip live"><span class="pulse-dot" aria-hidden="true"></span>当前最新 0.1.0-candidate.42 · 零代码上手</span>
       </div>
 
-      <h1 id="h-hero" class="hero-h1">你说要搬什么，AI 到后台建好，<br><span class="accent">再逐项读回给你对账</span></h1>
+      <h1 id="h-hero" class="hero-h1 hero-h1-lg">致趣后台繁琐配置，<br><span class="accent">说句话让 AI 帮你搞定</span></h1>
 
-      <p class="hero-lead">以前帮客户搬活动、建几十个字段和表单，要反复点半天还怕漏选项。现在直接用大白话交代任务：AI 先发确认单给你点头，点完去后台成批建好，建完还会自动刷新页面逐项核对，对不上立刻停下来问你。</p>
-
-      <div class="role-grid">
-        <div class="role-card you">
-          <div class="role-label">你做 · 交清单把关</div>
-          <p>定好搬什么、怎么设；每类只给第 1 个样板点头；最后只看异常清单，正常的不用操心。</p>
+      <div class="solve-box" aria-label="解决什么问题">
+        <div class="solve-row before">
+          <span class="solve-tag">以前</span>
+          <p>帮客户搬活动、建几十个字段和表单，反复点半天，还容易漏项建错。</p>
         </div>
-        <div class="role-card ai">
-          <div class="role-label">它做 · 批量建并核对</div>
-          <p>读表格，出确认单，在后台成批搭建，建完自己刷页面逐项对账，顺手补齐迁移两张表。</p>
-        </div>
-        <div class="role-card no">
-          <div class="role-label">它不做 · 守住安全锁</div>
-          <p>对外发消息只存草稿，发送键留给你；删改发布先问你点头；页面看不见的写「需人工」，绝不乱报通过。</p>
+        <div class="solve-row after">
+          <span class="solve-tag">现在</span>
+          <p>用大白话说清要做什么，AI 直接到后台建好并自动核对，发消息、删改等高风险动作仍由你点头。</p>
         </div>
       </div>
 
       <div class="hero-acts">
-        <button class="btn primary" type="button" data-go-slide="3">
+        <button class="btn primary btn-lg" type="button" data-go-slide="3">
           <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
           <span>直接看 4 段干活录屏</span>
         </button>
-        <button class="btn secondary" type="button" data-go-slide="1">
-          <span>3 分钟小白安装指南</span>
+        <button class="btn secondary btn-lg" type="button" data-go-slide="1">
+          <span>3 分钟小白安装</span>
         </button>
-        <button class="btn subtle" type="button" data-open-qa="qa-t-log">
-          <span>查看完整更新日志</span>
-        </button>
-      </div>
-
-      <div class="honest-bar">
-        <span><strong>真实实测成绩：</strong>已在测试环境跑通 97 个自定义字段（约 20 秒/个）、19 张报名表单（复刻约 24 秒/份）、64 项零差错自动对账，并录有 40 个资料页与 25 个活动真机画面；未测项与能力边界均坦诚标注，往下滑看小白安装与真机录屏。</span>
       </div>
     </div>
 
-    <!-- 右栏：第一屏直接说清「能做什么」+「真实版本更新日志」 -->
+    <!-- 右栏：清爽直白列出「现在能做什么」+ 精简「最近版本更新」 -->
     <div class="hero-right">
-      <!-- 卡片 1：现在能帮同事做哪些事 -->
       <section class="hero-card" aria-labelledby="hero-cap-t">
         <div class="hero-card-head">
           <div class="hero-card-title">
@@ -3248,48 +3275,47 @@ td.r.rec::before {
                 <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
               </svg>
             </span>
-            <h2 id="hero-cap-t">现在能帮同事做哪些事？（高频全覆盖）</h2>
+            <h2 id="hero-cap-t">现在能做什么</h2>
           </div>
-          <button class="hero-card-link" type="button" data-open-qa="qa-t-can">全部能力与话术 →</button>
+          <button class="hero-card-link" type="button" data-open-qa="qa-t-can">详细能力与话术 →</button>
         </div>
 
-        <div class="cap-wall">
-          <div class="cap-tile">
-            <div class="cap-tile-top"><span class="cap-tile-name">批量新建字段</span><span class="cap-mini-tag">已实测 97 个</span></div>
-            <p>支持 18 种字段类型，保存前逐项核对，存完刷页回读防建错。</p>
+        <div class="cap-wall cap-wall-clean">
+          <div class="cap-tile-clean">
+            <strong>搭字段</strong>
+            <p>批量建 18 种字段，建完自动核对</p>
           </div>
-          <div class="cap-tile">
-            <div class="cap-tile-top"><span class="cap-tile-name">批量搭报名表单</span><span class="cap-mini-tag">已实测 19 份</span></div>
-            <p>新/老表单、必填隐藏与默认值、长表单分批保存，支持复制改项。</p>
+          <div class="cap-tile-clean">
+            <strong>搭表单</strong>
+            <p>建留资表单，支持一键复制改项</p>
           </div>
-          <div class="cap-tile">
-            <div class="cap-tile-top"><span class="cap-tile-name">新建活动与会议</span><span class="cap-mini-tag">已录 25 场</span></div>
-            <p>三步向导建会议，一站配齐公众号、标签、企微活码三个模块。</p>
+          <div class="cap-tile-clean">
+            <strong>建会议与活动</strong>
+            <p>建会议并配公众号、标签和企微活码</p>
           </div>
-          <div class="cap-tile">
-            <div class="cap-tile-top"><span class="cap-tile-name">资料下载页 &amp; 二维码</span><span class="cap-mini-tag">已录 40 个</span></div>
-            <p>传封面与 PDF、设留资下载条件、配二维码，封面比例不符会提醒。</p>
+          <div class="cap-tile-clean">
+            <strong>建资料下载页</strong>
+            <p>传封面和 PDF，配留资下载与二维码</p>
           </div>
-          <div class="cap-tile">
-            <div class="cap-tile-top"><span class="cap-tile-name">迁移用的两张表</span><span class="cap-mini-tag">自带模板</span></div>
-            <p>自带活动规格表与迁移对照表（Excel 直开），照表建完自动回填。</p>
+          <div class="cap-tile-clean">
+            <strong>历史数据清洗</strong>
+            <p>清洗 Excel/CSV，修复导入失败文件</p>
           </div>
-          <div class="cap-tile part">
-            <div class="cap-tile-top"><span class="cap-tile-name">历史数据清洗</span><span class="cap-mini-tag">本地已验</span></div>
-            <p>清洗 Excel/CSV 手机号、邮箱、省市、日期与失败文件，不改原表。</p>
+          <div class="cap-tile-clean">
+            <strong>企微 &amp; 邮件草稿</strong>
+            <p>配好群发草稿，发送键留给你本人点</p>
           </div>
-          <div class="cap-tile part">
-            <div class="cap-tile-top"><span class="cap-tile-name">企微 &amp; 邮件群发草稿</span><span class="cap-mini-tag">只存草稿</span></div>
-            <p>先出内容样稿和人数确认，配好草稿等你复查，「发送」由本人点。</p>
+          <div class="cap-tile-clean">
+            <strong>标签与直播</strong>
+            <p>批量管标签、搭直播、营销自动化草稿</p>
           </div>
-          <div class="cap-tile part">
-            <div class="cap-tile-top"><span class="cap-tile-name">标签 · 直播 · 客户记忆</span><span class="cap-mini-tag">持续扩充</span></div>
-            <p>管标签、搭直播、营销自动化草稿，还能记住每个客户的常用习惯。</p>
+          <div class="cap-tile-clean">
+            <strong>客户记忆 &amp; 迁移表</strong>
+            <p>记住客户习惯，自动输出规格对照表</p>
           </div>
         </div>
       </section>
 
-      <!-- 卡片 2：真实版本更新日志（以飞书版本记录为准） -->
       <section class="hero-card" aria-labelledby="hero-log-t">
         <div class="hero-card-head">
           <div class="hero-card-title">
@@ -3299,27 +3325,26 @@ td.r.rec::before {
                 <polyline points="12 7 12 12 15 14"></polyline>
               </svg>
             </span>
-            <h2 id="hero-log-t">版本更新日志（同步自飞书记录）</h2>
+            <h2 id="hero-log-t">最近版本更新（同步自飞书）</h2>
           </div>
-          <button class="hero-card-link" type="button" data-open-qa="qa-t-log">查看全部 11 个版本 →</button>
+          <button class="hero-card-link" type="button" data-open-qa="qa-t-log">全部 11 个版本 →</button>
         </div>
 
-        <ul class="log-timeline">
+        <ul class="log-timeline log-timeline-clean">
           <li class="log-item latest">
-            <div class="log-ver-col"><span class="ver-pill">0.1.0-candidate.42</span><span class="log-date">2026-11-27</span></div>
-            <span><strong>迁移提速 &amp; 复制上线：</strong>新增复制已有表单与会议；同类首个点头后自动核对；点确定前二次对卡；会议介绍改真键盘输入并读回防空存。</span>
+            <span class="ver-pill">0.1.0-candidate.42</span>
+            <span class="log-brief">新增复制表单与会议，建完自动核对防漏存</span>
+            <span class="log-date">11-27</span>
           </li>
           <li class="log-item">
-            <div class="log-ver-col"><span class="ver-pill">0.1.0-candidate.40</span><span class="log-date">2026-11-24</span></div>
-            <span><strong>多端同步 &amp; 固定模板：</strong>一次安装同步更新多助手技能目录并逐目录体检；自带 40 行活动规格表与 13 列迁移对照表模板。</span>
+            <span class="ver-pill">0.1.0-candidate.40</span>
+            <span class="log-brief">一次安装同步多款 AI 软件，自带迁移双模板</span>
+            <span class="log-date">11-24</span>
           </li>
           <li class="log-item">
-            <div class="log-ver-col"><span class="ver-pill">0.1.0-candidate.38</span><span class="log-date">2026-11-23</span></div>
-            <span><strong>会议三模块 &amp; 迁移双表：</strong>建会议一站配齐公众号、标签、企微活码；引入活动规格表与迁移对照表；沉淀页面避坑细节。</span>
-          </li>
-          <li class="log-item">
-            <div class="log-ver-col"><span class="ver-pill">0.1.0-candidate.37</span><span class="log-date">2026-11-23</span></div>
-            <span><strong>长表单全面放开：</strong>取消早期字段数保守限制，多字段表单每加 4–5 卡自动保存并刷页读回，超过约 25 卡先提醒确认。</span>
+            <span class="ver-pill">0.1.0-candidate.38</span>
+            <span class="log-brief">建会议一站配齐公众号、标签与企微活码</span>
+            <span class="log-date">11-23</span>
           </li>
         </ul>
       </section>
