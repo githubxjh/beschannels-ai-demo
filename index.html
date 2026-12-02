@@ -1,0 +1,5224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>致趣百川后台实施 AI 工作台（大赛演示版）</title>
+<style>
+/* ==========================================================================
+   致趣百川后台实施 AI 工作台 · 大赛演示版 v2（浅色双模舞台）
+   设计系统令牌：致趣珊瑚橙品牌锚点 + AI 智控深蓝 + 瑞士精密浅色卡片体系
+   严格离线自包含：零外网字体/CDN/URL，适配大屏投影高对比可读性
+   ========================================================================== */
+:root {
+  /* 画布与表面 */
+  --bg-canvas: #F6F8FB;
+  --bg-subtle: #EEF2F7;
+  --bg-muted: #E6ECF4;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-dark: #0F172A;
+  --surface-dark-2: #1E293B;
+
+  /* 文字色阶（高对比投影优化） */
+  --ink: #0F172A;
+  --ink-2: #334155;
+  --ink-3: #64748B;
+  --ink-inv: #F8FAFC;
+  --ink-inv-2: #CBD5E1;
+
+  /* 线条与边界 */
+  --line: rgba(15, 23, 42, 0.09);
+  --line-strong: rgba(15, 23, 42, 0.16);
+  --line-dark: rgba(248, 250, 252, 0.12);
+
+  /* 品牌主色：致趣珊瑚橙 */
+  --brand: #E8553A;
+  --brand-hover: #D24328;
+  --brand-soft: #FFF1EE;
+  --brand-line: rgba(232, 85, 58, 0.28);
+
+  /* AI 智控副色：深海智控蓝 */
+  --ai: #2563EB;
+  --ai-hover: #1D4ED8;
+  --ai-soft: #EFF6FF;
+  --ai-line: rgba(37, 99, 235, 0.25);
+
+  /* 语义状态色（清晰克制） */
+  --ok: #0F8A5F;
+  --ok-soft: #ECFDF5;
+  --ok-line: rgba(15, 138, 95, 0.25);
+
+  --part: #B45309;
+  --part-soft: #FFFBEB;
+  --part-line: rgba(180, 83, 9, 0.26);
+
+  --doc: #475569;
+  --doc-soft: #F1F5F9;
+  --doc-line: rgba(71, 85, 105, 0.25);
+
+  --stop: #DC2626;
+  --stop-soft: #FEF2F2;
+  --stop-line: rgba(220, 38, 38, 0.28);
+
+  /* 圆角与投影 */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 14px 34px -12px rgba(15, 23, 42, 0.10), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 24px 60px -16px rgba(15, 23, 42, 0.16), 0 8px 20px -8px rgba(15, 23, 42, 0.07);
+  --shadow-brand: 0 10px 24px -8px rgba(232, 85, 58, 0.36);
+
+  /* 字体与字号 */
+  --font: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, "SFMono-Regular", ui-monospace, monospace;
+  --text-scale: 1;
+
+  /* 动效曲线 */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 投影大字模式：一键放大全局视觉比例，无需 Ctrl+滚轮 */
+html.proj-lg {
+  font-size: 18px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(960px 520px at 8% -4%, rgba(232, 85, 58, 0.075), transparent 62%),
+    radial-gradient(880px 520px at 94% 2%, rgba(37, 99, 235, 0.07), transparent 60%),
+    radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--ai);
+  text-decoration: none;
+  transition: color 0.16s var(--ease);
+}
+
+a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--ai);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 200;
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+}
+.skip:focus { top: 16px; }
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+p, ul, ol, dl {
+  margin: 0 0 12px;
+}
+
+q { quotes: "「" "」"; }
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 通用按钮体系 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: transform 0.16s var(--ease), box-shadow 0.18s var(--ease), background 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--brand) 0%, #D9452B 100%);
+  color: #fff;
+  box-shadow: var(--shadow-brand);
+}
+.btn.primary:hover {
+  background: linear-gradient(135deg, #F05E43 0%, var(--brand-hover) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -8px rgba(232, 85, 58, 0.45);
+}
+
+.btn.dark {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.btn.dark:hover {
+  background: #1E293B;
+  transform: translateY(-1px);
+}
+
+.btn.secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-xs);
+}
+.btn.secondary:hover {
+  border-color: rgba(15, 23, 42, 0.3);
+  background: #FAFBFD;
+  transform: translateY(-1px);
+}
+
+.btn.subtle {
+  background: var(--bg-subtle);
+  color: var(--ink-2);
+  border-color: transparent;
+}
+.btn.subtle:hover {
+  background: var(--bg-muted);
+  color: var(--ink);
+}
+
+.btn.sm {
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  border-radius: 8px;
+}
+
+.btn.copy {
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+}
+.btn.copy:hover {
+  color: var(--brand);
+  border-color: var(--brand-line);
+  background: var(--brand-soft);
+}
+.btn.copy.copied {
+  color: var(--ok);
+  border-color: var(--ok-line);
+  background: var(--ok-soft);
+}
+
+/* 语义状态徽章 */
+.b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: var(--r-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.b::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  border: 1.5px solid currentColor;
+}
+
+.b.ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: var(--ok-line);
+}
+.b.ok::before { background: currentColor; }
+
+.b.part {
+  background: var(--part-soft);
+  color: var(--part);
+  border-color: var(--part-line);
+}
+.b.part::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+
+.b.doc {
+  background: var(--doc-soft);
+  color: var(--doc);
+  border-color: var(--doc-line);
+}
+
+.b.plan {
+  background: #F8FAFC;
+  color: var(--doc);
+  border: 1px dashed var(--doc-line);
+}
+.b.plan::before { border-style: dashed; }
+
+.b.stop {
+  background: var(--stop-soft);
+  color: var(--stop);
+  border-color: var(--stop-line);
+}
+.b.stop::before { background: currentColor; }
+
+.b.ai {
+  background: var(--ai-soft);
+  color: var(--ai);
+  border-color: var(--ai-line);
+}
+.b.ai::before { background: currentColor; }
+
+/* Toast 轻提示（底部居中轻浮提示，不遮挡正文卡片） */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 300;
+  background: rgba(15, 23, 42, 0.95);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: var(--r-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 打印模式：自动回归完整文档视图 */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+  .topbar, .dock, .qa-backdrop, .qa-close, .btn, .skip, .vid-jumpbar, .vid-frame, .kbd-hint, .slide-cta-bar {
+    display: none !important;
+  }
+  .stage-shell {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .deck-slide {
+    display: block !important;
+    opacity: 1 !important;
+    min-height: auto !important;
+    padding: 0 0 28px !important;
+    margin: 0 0 24px !important;
+    border-bottom: 1px solid #CBD5E1;
+    break-inside: avoid;
+  }
+  .qa-host {
+    position: static !important;
+    transform: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+  [role=tabpanel][hidden] {
+    display: block !important;
+  }
+}
+
+/* ==========================================================================
+   布局与一屏一幕纵向流畅滚动引擎 + 右侧滑出评委 Q&A 备库抽屉
+   ========================================================================== */
+
+/* 顶部悬浮玻璃导航 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+  background: rgba(246, 248, 251, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-shrink: 0;
+  text-decoration: none !important;
+  color: var(--ink);
+}
+
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--brand) 0%, #F47A4B 100%);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px -4px rgba(232, 85, 58, 0.42);
+  flex: none;
+}
+
+.brand-logo svg {
+  width: 17px;
+  height: 17px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.18;
+}
+
+.brand-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-size: 0.7rem;
+  color: var(--ink-3);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* 中间 6 幕主线胶囊导航（随滚动自动高亮，点击平滑跳屏） */
+.nav-pills {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-xs);
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+.nav-pills::-webkit-scrollbar { display: none; }
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.16s var(--ease), color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+
+.nav-pill .idx {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.65;
+  font-weight: 700;
+}
+
+.nav-pill:hover {
+  color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+.nav-pill[aria-current="step"] {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 4px 12px -3px rgba(15, 23, 42, 0.35);
+}
+
+.nav-pill[aria-current="step"] .idx {
+  color: #FCA58E;
+  opacity: 1;
+}
+
+/* 右侧控制台按钮组 */
+.top-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s var(--ease);
+}
+
+.tool-btn:hover {
+  border-color: rgba(15, 23, 42, 0.28);
+  color: var(--ink);
+  background: #FAFBFD;
+}
+
+.tool-btn.active {
+  background: var(--ai-soft);
+  color: var(--ai);
+  border-color: var(--ai-line);
+}
+
+.tool-btn.qa-trigger {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-color: var(--brand-line);
+}
+
+.tool-btn.qa-trigger:hover {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
+
+.qa-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* 顶部阅读进度细线 */
+.progress-rail {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 89;
+  background: rgba(15, 23, 42, 0.05);
+  pointer-events: none;
+}
+.progress-fill {
+  height: 100%;
+  width: 16.666%;
+  background: linear-gradient(90deg, var(--brand) 0%, var(--ai) 100%);
+  transition: width 0.28s var(--ease);
+}
+
+/* 主舞台：一屏接一屏流畅纵向排布（01 -> 02 -> 03 -> 04 -> 05 -> 06） */
+.stage-shell {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 28px 40px;
+}
+
+.deck-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - 56px);
+  padding: 26px 0 36px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 56px;
+}
+
+.deck-slide:first-child {
+  padding-top: 18px;
+}
+
+.deck-slide:last-child {
+  border-bottom: 0;
+  padding-bottom: 24px;
+}
+
+/* ==========================================================================
+   评委 Q&A 备库抽屉（右侧高定滑出层，不干扰主线一屏一屏滚动）
+   ========================================================================== */
+body.qa-open {
+  overflow: hidden;
+}
+
+.qa-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(15, 23, 42, 0.44);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s var(--ease), visibility 0.25s;
+}
+
+body.qa-open .qa-backdrop {
+  opacity: 1;
+  visibility: visible;
+}
+
+.qa-host {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 130;
+  width: min(1140px, 94vw);
+  transform: translateX(102%);
+  visibility: hidden;
+  transition: transform 0.34s var(--ease), visibility 0.34s;
+  display: flex;
+  flex-direction: column;
+}
+
+body.qa-open .qa-host {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.qa-sheet {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-canvas);
+  border-left: 1px solid var(--line-strong);
+  box-shadow: -20px 0 60px rgba(15, 23, 42, 0.24);
+}
+
+.qa-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 28px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+
+.qa-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.qa-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.qa-header h2 {
+  font-size: 1.22rem;
+  font-weight: 700;
+}
+
+.qa-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.qa-close:hover {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.qa-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  flex: none;
+}
+
+.qa-body {
+  padding: 24px 28px 40px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* 幕首标准页眉 */
+.slide-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.slide-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--brand);
+}
+
+.slide-eyebrow .step-num {
+  display: inline-grid;
+  place-items: center;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-line);
+  font-variant-numeric: tabular-nums;
+}
+
+.slide-head h2 {
+  font-size: clamp(1.42rem, 2.05vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.22;
+}
+
+.slide-desc {
+  margin: 4px 0 0;
+  font-size: 0.91rem;
+  color: var(--ink-2);
+  max-width: 62em;
+}
+
+.slide-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.79rem;
+  color: var(--ink-2);
+  box-shadow: var(--shadow-xs);
+  white-space: nowrap;
+}
+
+/* 末幕页脚 */
+.deck-foot {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.81rem;
+  color: var(--ink-3);
+}
+
+.deck-foot strong {
+  color: var(--ink);
+}
+
+/* 响应式适配 */
+@media (max-width: 1320px) {
+  .brand-sub { display: none; }
+  .tool-btn { padding: 0 10px; font-size: 0.8rem; }
+  .nav-pill { padding: 5px 10px; font-size: 0.79rem; }
+}
+
+@media (max-width: 1080px) {
+  .topbar { padding: 0 14px; }
+  .stage-shell { padding: 0 16px 36px; }
+  .deck-slide { min-height: auto; padding: 28px 0 34px; }
+}
+
+@media (max-width: 820px) {
+  .topbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .progress-rail { display: none; }
+  .nav-pills { order: 3; width: 100%; }
+  .deck-slide { scroll-margin-top: 96px; }
+  .qa-header, .qa-tabs-bar, .qa-body { padding-left: 16px; padding-right: 16px; }
+}
+
+/* ==========================================================================
+   大赛级高定组件样式：Hero Bento、确认卡窗、64格读回光带、五站流水线、
+   影院录屏与一键跳帧胶囊、量化实证看板、安全边界矩阵、Q&A 精装组件
+   ========================================================================== */
+
+/* ---- 通用卡片基座 ---- */
+.bento {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.bento:hover {
+  border-color: var(--line-strong);
+}
+
+.bento-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.icon-box svg { width: 18px; height: 18px; }
+.icon-box.brand { background: var(--brand-soft); color: var(--brand); }
+.icon-box.ai { background: var(--ai-soft); color: var(--ai); }
+.icon-box.ok { background: var(--ok-soft); color: var(--ok); }
+.icon-box.stop { background: var(--stop-soft); color: var(--stop); }
+.icon-box.part { background: var(--part-soft); color: var(--part); }
+.icon-box.doc { background: var(--doc-soft); color: var(--doc); }
+
+/* ==========================================================================
+   第 1 幕：Hero Bento 双栏大屏
+   ========================================================================== */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.96fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.hero-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 11px;
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  font-size: 0.77rem;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  box-shadow: var(--shadow-xs);
+}
+
+.hero-chip.live {
+  background: var(--brand-soft);
+  border-color: var(--brand-line);
+  color: var(--brand);
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px rgba(232, 85, 58, 0.2);
+}
+
+.hero-h1 {
+  font-size: clamp(1.8rem, 2.85vw, 2.65rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin-bottom: 11px;
+}
+
+.hero-h1 .accent {
+  color: var(--brand);
+  background: linear-gradient(120deg, var(--brand) 0%, #D94326 60%, #2563EB 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-lead {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+  margin-bottom: 15px;
+}
+
+/* 三栏分工卡：你做 / 它做 / 它不做 */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.role-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 12px 13px;
+  box-shadow: var(--shadow-xs);
+  border-top: 3px solid var(--line-strong);
+}
+
+.role-card.you { border-top-color: var(--ai); }
+.role-card.ai { border-top-color: var(--brand); }
+.role-card.no { border-top-color: var(--stop); }
+
+.role-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.role-card.you .role-label { color: var(--ai); }
+.role-card.ai .role-label { color: var(--brand); }
+.role-card.no .role-label { color: var(--stop); }
+
+.role-card p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.52;
+  color: var(--ink-2);
+}
+
+.hero-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 13px;
+}
+
+.honest-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 13px;
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--line);
+  font-size: 0.79rem;
+  line-height: 1.54;
+  color: var(--ink-3);
+}
+
+.honest-bar strong {
+  color: var(--ink-2);
+}
+
+/* ==========================================================================
+   第 1 幕右侧新模块：能力全景速览墙 + 真实版本更新日志时间线
+   ========================================================================== */
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 15px 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-card-title h2 {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.hero-card-link {
+  border: 0;
+  background: transparent;
+  color: var(--brand);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: background 0.15s var(--ease);
+}
+
+.hero-card-link:hover {
+  background: var(--brand-soft);
+}
+
+/* 8 大业务能力 2x4 精致卡片网格 */
+.cap-wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cap-tile {
+  padding: 9px 11px;
+  border-radius: var(--r-sm);
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-left: 3px solid var(--ok);
+  transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+}
+
+.cap-tile:hover {
+  background: #FFFFFF;
+  border-color: var(--line-strong);
+  border-left-color: var(--brand);
+}
+
+.cap-tile.part {
+  border-left-color: var(--part);
+}
+
+.cap-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.cap-tile-name {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.cap-mini-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--r-pill);
+  background: var(--ok-soft);
+  color: var(--ok);
+  white-space: nowrap;
+}
+
+.cap-tile.part .cap-mini-tag {
+  background: var(--part-soft);
+  color: var(--part);
+}
+
+.cap-tile p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.44;
+  color: var(--ink-2);
+}
+
+/* 第一屏近期更新日志紧凑版本线（按真实版本号排列） */
+.log-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.log-item {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  font-size: 0.78rem;
+  line-height: 1.46;
+  color: var(--ink-2);
+}
+
+.log-item.latest {
+  background: linear-gradient(90deg, #FFF5F2 0%, #FAFBFD 100%);
+  border-color: var(--brand-line);
+}
+
+.log-ver-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+}
+
+.ver-pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--ai-soft);
+  color: var(--ai);
+  border: 1px solid var(--ai-line);
+  white-space: nowrap;
+}
+
+.log-item.latest .ver-pill,
+.cl-entry.latest .ver-pill {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-color: var(--brand-line);
+}
+
+.log-date {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.log-item strong {
+  color: var(--ink);
+  margin-right: 4px;
+}
+
+/* Q&A 备库完整版更新日志（按飞书 11 个正式版本卡片呈现） */
+.full-changelog {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.cl-entry {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ai);
+  border-radius: var(--r-md);
+  padding: 13px 17px;
+  box-shadow: var(--shadow-xs);
+}
+
+.cl-entry.latest {
+  border-left-color: var(--brand);
+}
+
+.cl-entry.early {
+  border-left-color: var(--doc);
+  background: #FAFBFD;
+}
+
+.cl-entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+}
+
+.cl-ver-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cl-entry-head h4 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.cl-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+
+.cl-entry ul {
+  margin: 0;
+  padding-left: 1.3em;
+  font-size: 0.85rem;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+.cl-entry li {
+  margin-bottom: 3px;
+}
+
+.cl-limits {
+  margin-top: 8px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+
+.cl-limits summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.cl-limits ul {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+
+/* 右侧：拟真 AI 确认卡终端窗（现用于 Q&A 真实样张展示） */
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.confirm-window {
+  background: var(--surface);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.win-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 15px;
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  color: #fff;
+}
+
+.win-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.win-dots i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+.win-dots i:nth-child(1) { background: #FB7185; }
+.win-dots i:nth-child(2) { background: #FBBF24; }
+.win-dots i:nth-child(3) { background: #34D399; }
+
+.win-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.win-title-wrap h2 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.25;
+}
+
+.win-title-wrap p {
+  margin: 1px 0 0;
+  font-size: 0.71rem;
+  color: #94A3B8;
+}
+
+.win-tag {
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: rgba(232, 85, 58, 0.2);
+  border: 1px solid rgba(252, 165, 142, 0.36);
+  color: #FDBA74;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.win-body {
+  padding: 10px 14px 11px;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 9px;
+  margin-bottom: 8px;
+}
+
+.spec-item {
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.spec-item.wide {
+  grid-column: 1 / -1;
+}
+
+.spec-k {
+  display: block;
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  margin-bottom: 1px;
+  line-height: 1.2;
+}
+
+.spec-v {
+  display: block;
+  font-size: 0.79rem;
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.spec-v strong {
+  color: var(--stop);
+}
+
+.stop-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: var(--stop-soft);
+  border: 1px solid var(--stop-line);
+  border-left: 3.5px solid var(--stop);
+  color: var(--stop);
+  font-size: 0.79rem;
+  font-weight: 700;
+  line-height: 1.42;
+  margin-bottom: 7px;
+}
+
+.win-details {
+  border-radius: 8px;
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  font-size: 0.78rem;
+}
+
+.win-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink-2);
+  user-select: none;
+}
+
+.win-details ol {
+  margin: 6px 0 2px;
+  padding-left: 1.3em;
+  color: var(--ink-2);
+  line-height: 1.48;
+}
+
+.win-details li {
+  margin-bottom: 3px;
+}
+
+.win-footer {
+  margin: 7px 0 0;
+  padding-top: 7px;
+  border-top: 1px dashed var(--line-strong);
+  font-size: 0.77rem;
+  color: var(--ink-3);
+}
+
+/* 64 格精密读回光带卡片 */
+.readback-strip {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 12px 15px;
+  box-shadow: var(--shadow-sm);
+}
+
+.strip-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.strip-top h3 {
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.strip-stats {
+  display: flex;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.strip-stats .st-ok { color: var(--ok); }
+.strip-stats .st-na { color: var(--doc); }
+.strip-stats .st-x { color: var(--stop); }
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 8px;
+}
+
+.cell-group {
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 9px;
+  padding: 7px 9px;
+}
+
+.gl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  margin-bottom: 5px;
+}
+
+.gl b {
+  color: var(--ink);
+  font-size: 0.78rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5px;
+}
+
+.c {
+  display: block;
+  width: 9px;
+  height: 14px;
+  border-radius: 2.5px;
+  background: linear-gradient(180deg, #16A372 0%, var(--ok) 100%);
+  box-shadow: 0 1px 2px rgba(15, 138, 95, 0.25);
+  transition: transform 0.14s var(--ease);
+}
+
+.c:hover {
+  transform: scaleY(1.22);
+}
+
+.c.h {
+  background: repeating-linear-gradient(135deg, #64748B 0 2px, #E2E8F0 2px 5px);
+  box-shadow: none;
+  outline: 1px solid #94A3B8;
+  outline-offset: -1px;
+}
+
+.c.x {
+  background: #fff;
+  box-shadow: none;
+  outline: 2px solid var(--stop);
+  outline-offset: -2px;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 6px;
+  font-size: 0.74rem;
+  color: var(--ink-2);
+}
+
+.key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.key .c {
+  width: 9px;
+  height: 12px;
+  transform: none !important;
+}
+
+.strip-note {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.48;
+  color: var(--ink-3);
+}
+
+/* ==========================================================================
+   第 2 幕：小白 3 分钟怎么装（WorkBuddy / DeepSeek Harness / Codex）
+   ========================================================================== */
+.client-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin-bottom: 13px;
+}
+
+.client-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 11px 15px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: all 0.16s var(--ease);
+}
+
+.client-tab:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+
+.client-tab[aria-selected="true"] {
+  border-color: var(--brand);
+  background: linear-gradient(180deg, #FFF7F5 0%, #FFFFFF 100%);
+  box-shadow: 0 10px 24px -10px rgba(232, 85, 58, 0.28);
+}
+
+.client-tab-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.client-tab-name {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.client-tab-sub {
+  font-size: 0.77rem;
+  color: var(--ink-3);
+}
+
+.install-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.92fr);
+  gap: 15px;
+  align-items: start;
+}
+
+.install-steps {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 15px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.istep {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 11px;
+  align-items: start;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.istep:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.istep-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.istep-body h3 {
+  font-size: 0.92rem;
+  font-weight: 800;
+  margin: 0 0 3px;
+}
+
+.istep-body p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.prompt-duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 7px;
+}
+
+.prompt-card {
+  background: #F8FAFC;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prompt-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.prompt-os {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.prompt-text {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.48;
+  color: var(--ink-2);
+  word-break: break-all;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+/* 右侧：评委技术核验黑曜石卡片 */
+.tech-card {
+  background: linear-gradient(155deg, #0F172A 0%, #172540 100%);
+  color: #E2E8F0;
+  border-radius: var(--r-lg);
+  padding: 15px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.tech-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.tech-head h3 {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.tech-badge {
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  font-size: 0.71rem;
+  font-weight: 700;
+  background: rgba(37, 99, 235, 0.28);
+  color: #93C5FD;
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  white-space: nowrap;
+}
+
+.tech-badge.live {
+  background: rgba(15, 138, 95, 0.28);
+  color: #6EE7B7;
+  border-color: rgba(110, 231, 183, 0.3);
+}
+
+.tech-row {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 9px;
+  padding: 8px 10px;
+}
+
+.tech-k {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #FDBA74;
+  margin-bottom: 3px;
+}
+
+.tech-code {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  line-height: 1.48;
+  color: #F8FAFC;
+  word-break: break-all;
+}
+
+.tech-note {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #CBD5E1;
+}
+
+.install-tip {
+  margin-top: 10px;
+  padding: 9px 14px;
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid var(--line);
+  font-size: 0.79rem;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 第 3 幕：大白话开口速查卡 */
+.guide-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.88fr);
+  gap: 15px;
+  align-items: start;
+}
+
+.talk-quick {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.talk-quick h3 {
+  font-size: 0.98rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.talk-quick .sub {
+  font-size: 0.8rem;
+  color: var(--ink-3);
+  margin-bottom: 10px;
+}
+
+.quick-say-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.quick-say {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 8px 11px;
+  border-radius: var(--r-sm);
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  font-size: 0.81rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.quick-say span {
+  flex: 1;
+}
+
+.quick-say b {
+  display: inline-block;
+  margin-right: 5px;
+  color: var(--brand);
+  font-size: 0.75rem;
+}
+
+.quick-rule {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--ai-soft);
+  border: 1px solid var(--ai-line);
+  font-size: 0.77rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* 保留原第 2 幕卡片样式供 Q&A 备库「系统怎么拼起来」复用 */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.pain-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 8px 0 9px;
+}
+
+.pain-tag {
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--stop-soft);
+  color: var(--stop);
+  border: 1px solid var(--stop-line);
+  font-size: 0.79rem;
+  font-weight: 700;
+}
+
+.user-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.user-step {
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+}
+
+.user-step b {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ai);
+  margin-bottom: 2px;
+}
+
+.user-step span {
+  font-size: 0.82rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.arch-section-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 9px;
+}
+
+.arch-section-label h3 {
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.arch-section-label span {
+  font-size: 0.81rem;
+  color: var(--ink-3);
+}
+
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.arch-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 13px 16px;
+  box-shadow: var(--shadow-xs);
+}
+
+.arch-card.highlight {
+  border-color: var(--brand-line);
+  background: linear-gradient(180deg, #FFF9F7 0%, #FFFFFF 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.arch-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink-3);
+  margin-bottom: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.arch-card.highlight .arch-num {
+  color: var(--brand);
+}
+
+.arch-card h4 {
+  font-size: 0.94rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.arch-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.54;
+  color: var(--ink-2);
+}
+
+.dataflow-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(135deg, #0F172A 0%, #172540 100%);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.df-node {
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.df-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #FDBA74;
+}
+
+.df-node p {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.52;
+  color: #CBD5E1;
+}
+
+/* ==========================================================================
+   第 3 幕：五站横向交互式流水线
+   ========================================================================== */
+.pipeline-rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pipe-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  padding: 12px 13px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s;
+}
+
+.pipe-tab:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.pipe-tab[aria-selected="true"] {
+  border-color: var(--brand);
+  background: linear-gradient(180deg, #FFF7F5 0%, #FFFFFF 100%);
+  box-shadow: 0 12px 26px -10px rgba(232, 85, 58, 0.28);
+  transform: translateY(-2px);
+}
+
+.pipe-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.pipe-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-subtle);
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.pipe-tab[aria-selected="true"] .pipe-num {
+  background: var(--brand);
+  color: #fff;
+}
+
+.pipe-name {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.pipe-actor {
+  font-size: 0.76rem;
+  color: var(--ink-3);
+}
+
+.pipe-stage-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.pipe-stage-panel h3 {
+  font-size: 1.18rem;
+  font-weight: 800;
+  margin: 8px 0 8px;
+}
+
+.pipe-stage-panel .big-summary {
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+  margin-bottom: 12px;
+}
+
+.pipe-detail-right {
+  padding: 13px 15px;
+  border-radius: var(--r-md);
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+}
+
+.pipe-status-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pipe-status-head span.k {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.pipe-detail-right p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.pipe-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ==========================================================================
+   第 4 幕：影院级 4 段录屏舞台 + 关键帧一键跳转（一屏完整呈现，跳帧与倍速同行）
+   ========================================================================== */
+.vid-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.vid-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+}
+
+.vid-tab:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+
+.vid-tab[aria-selected="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.vid-tab-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.vid-tab-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.vid-tab-sub {
+  font-size: 0.73rem;
+  color: var(--ink-3);
+}
+
+.vid-tab[aria-selected="true"] .vid-tab-sub {
+  color: #94A3B8;
+}
+
+.vid-tab-time {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.vid-tab[aria-selected="true"] .vid-tab-time {
+  background: rgba(232, 85, 58, 0.25);
+  color: #FDBA74;
+}
+
+.cinema-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.vid-frame {
+  background: #0B1220;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.24);
+  box-shadow: var(--shadow-lg);
+}
+
+.vid-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 14px;
+  background: #111B2E;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+  font-size: 0.8rem;
+}
+
+.vid-chrome-l {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+}
+
+.vid-chrome-r {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.vid-pill-dark {
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.08);
+  color: #CBD5E1;
+  font-size: 0.71rem;
+}
+
+.vid-pill-dark.agent {
+  background: rgba(37, 99, 235, 0.25);
+  color: #93C5FD;
+  border: 1px solid rgba(147, 197, 253, 0.25);
+}
+
+.vid-stage {
+  position: relative;
+  background: #050914;
+}
+
+.vid-stage video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(49vh, 455px);
+  background: #050914;
+}
+
+.vid-jumpbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  padding: 8px 12px;
+  background: #111B2E;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.jump-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.jump-chips::-webkit-scrollbar { display: none; }
+
+.jump-label {
+  font-size: 0.72rem;
+  color: #94A3B8;
+  font-weight: 600;
+  margin-right: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.jump-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #E2E8F0;
+  font-size: 0.73rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.15s var(--ease);
+}
+
+.jump-chip b {
+  font-variant-numeric: tabular-nums;
+  color: #FCA58E;
+  font-family: var(--mono);
+  font-size: 0.71rem;
+}
+
+.jump-chip:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.jump-chip.is-now {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.jump-chip.is-now b {
+  color: #fff;
+}
+
+.speed-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.07);
+  flex: none;
+  margin-left: auto;
+}
+
+.speed-btn {
+  border: 0;
+  background: transparent;
+  color: #94A3B8;
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.speed-btn.is-on {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+/* 右侧实证解码面板 */
+.vid-brief {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 15px 17px;
+  box-shadow: var(--shadow-sm);
+}
+
+.vid-brief h3 {
+  font-size: 1.02rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.brief-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.brief-item {
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.brief-item dt {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: var(--brand);
+  margin-bottom: 2px;
+}
+
+.brief-item dd {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.vid-footnote {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+
+/* ==========================================================================
+   第 5 幕：可量化价值 Bento 看板（收紧行距，1440x900 一屏完整无遮挡）
+   ========================================================================== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+  margin-bottom: 12px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 12px 15px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.kpi-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.kpi-val {
+  font-size: clamp(1.45rem, 2vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.kpi-val small {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  margin-left: 3px;
+}
+
+.kpi-sub {
+  margin: 0;
+  font-size: 0.77rem;
+  line-height: 1.44;
+  color: var(--ink-2);
+}
+
+.val-switcher {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  margin-bottom: 10px;
+}
+
+.seg-tab {
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s var(--ease);
+}
+
+.seg-tab:hover {
+  color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+.seg-tab[aria-selected="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.val-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.78fr);
+  gap: 14px;
+  align-items: start;
+}
+
+/* 表单 AI 自我对比耗时条 */
+.compare-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 13px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.compare-box h4 {
+  font-size: 0.92rem;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+.compare-box .sub {
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  margin-bottom: 10px;
+}
+
+.bar-row {
+  margin-bottom: 9px;
+}
+
+.bar-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.79rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.bar-meta b {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.bar-track {
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+}
+
+.bar-fill.slow {
+  width: 100%;
+  background: linear-gradient(90deg, #94A3B8, #64748B);
+}
+
+.bar-fill.mid {
+  width: 39%;
+  background: linear-gradient(90deg, #60A5FA, var(--ai));
+}
+
+.bar-fill.fast {
+  width: 7%;
+  min-width: 24px;
+  background: linear-gradient(90deg, #F97316, var(--brand));
+}
+
+.hypothesis-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--part-soft);
+  border: 1px solid var(--part-line);
+}
+
+.hypothesis-box h4 {
+  font-size: 0.83rem;
+  color: var(--part);
+  margin-bottom: 4px;
+}
+
+.hypothesis-box ul {
+  margin: 0 0 5px;
+  padding-left: 1.2em;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+
+.hypothesis-box p {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.48;
+  color: var(--ink-2);
+}
+
+/* ==========================================================================
+   第 6 幕：安全护栏与诚实边界
+   ========================================================================== */
+.limits-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 14px;
+}
+
+.guard-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.guard-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: var(--r-sm);
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  font-size: 0.84rem;
+  line-height: 1.46;
+  color: var(--ink);
+}
+
+.guard-item.hard {
+  border-left: 3.5px solid var(--ok);
+}
+
+.guard-item.drill {
+  border-left: 3.5px solid var(--ai);
+}
+
+.guard-item.limit {
+  border-left: 3.5px solid var(--doc);
+}
+
+.guard-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  margin-top: 1px;
+}
+
+.sub-heading {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink-2);
+  margin: 12px 0 6px;
+}
+
+.qa-launchpad {
+  margin-top: 12px;
+  padding: 13px 18px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(135deg, #FFF5F2 0%, #EFF6FF 100%);
+  border: 1px solid var(--brand-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.qa-launchpad-text h3 {
+  font-size: 0.96rem;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.qa-launchpad-text p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+
+.qa-launchpad-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+/* ==========================================================================
+   精美数据表格（通用：主线与 Q&A 备库共用，确保数值列表头与单元格垂直对齐）
+   ========================================================================== */
+.scroll {
+  overflow-x: auto;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 10px;
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.tbl th, .tbl td {
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.tbl tr:last-child th, .tbl tr:last-child td {
+  border-bottom: 0;
+}
+
+.tbl thead th {
+  background: #F8FAFC;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.tbl tbody th {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.tbl tbody tr:hover td, .tbl tbody tr:hover th {
+  background: #FAFBFD;
+}
+
+.tbl th.n,
+.tbl td.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tbl td.n {
+  font-weight: 700;
+}
+
+.tbl tr.sum th, .tbl tr.sum td {
+  font-weight: 800;
+  background: #F1F5F9;
+}
+
+.tbl .k {
+  white-space: nowrap;
+}
+
+td.r {
+  white-space: nowrap;
+  font-weight: 700;
+}
+td.r::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+td.r.ok { color: var(--ok); }
+td.r.na { color: var(--doc); }
+td.r.na::before {
+  border-radius: 2px;
+  background: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 4px);
+}
+td.r.rec { color: var(--ai); }
+td.r.rec::before {
+  background: none;
+  border: 1.5px solid currentColor;
+}
+
+/* ==========================================================================
+   Q&A 备库专属精装组件（能力折叠卡、怎么开口、样张、例外卡、证据索引）
+   ========================================================================== */
+.qa-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s var(--ease);
+}
+
+.qa-tab-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+.qa-tab-btn[aria-selected="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.qa-panel h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+
+.qa-panel h4 {
+  font-size: 0.96rem;
+  font-weight: 800;
+  margin: 18px 0 10px;
+}
+
+.qa-intro {
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  margin-bottom: 16px;
+}
+
+.legend {
+  list-style: none;
+  padding: 12px 16px;
+  margin: 0 0 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 18px;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+
+.legend li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.cap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--doc);
+  border-radius: var(--r-md);
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.cap.ok { border-left-color: var(--ok); }
+.cap.part { border-left-color: var(--part); }
+.cap.plan { border-left-style: dashed; }
+
+.cap summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 16px;
+  align-items: center;
+  padding: 13px 18px;
+  cursor: pointer;
+}
+
+.cap summary::-webkit-details-marker { display: none; }
+
+.cap summary::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / 3;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--ink-3);
+  border-bottom: 2px solid var(--ink-3);
+  transform: rotate(45deg);
+  transition: transform 0.18s var(--ease);
+}
+
+.cap[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.cap .t {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 0.96rem;
+}
+
+.cap .d {
+  font-size: 0.84rem;
+  color: var(--ink-3);
+}
+
+.cap .body {
+  padding: 12px 18px 16px;
+  border-top: 1px solid var(--line);
+  background: #FAFBFD;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.say {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.say q { flex: 1; }
+
+.four-keys {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.four-key-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+
+.four-key-card strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.msg {
+  background: var(--surface);
+  border: 1px solid var(--ai-line);
+  border-left: 4px solid var(--ai);
+  border-radius: var(--r-md);
+  padding: 16px 20px;
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+}
+
+.msg p { margin: 0 0 8px; }
+.msg p:last-child { margin-bottom: 0; }
+
+/* 样张子页签与折叠明细 */
+.sub-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.detail-fold {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+
+.detail-fold summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.detail-fold[open] summary {
+  margin-bottom: 12px;
+}
+
+.ex {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--stop);
+  border-radius: var(--r-md);
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-xs);
+}
+
+.ex h4 {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+}
+
+.ex dl {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  gap: 6px 14px;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.ex dt {
+  color: var(--ink-3);
+  font-weight: 700;
+}
+
+.ex dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.note {
+  font-size: 0.84rem;
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+
+/* 响应式网格收拢 */
+@media (max-width: 1080px) {
+  .hero-grid, .install-grid, .guide-bottom, .cinema-grid, .val-split, .limits-grid, .pipe-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vid-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pipeline-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .role-grid, .cap-wall, .client-tabs, .prompt-duo, .problem-grid, .arch-grid, .dataflow-strip, .cells, .spec-grid, .four-keys, .user-steps {
+    grid-template-columns: 1fr;
+  }
+  .log-item { grid-template-columns: 1fr; gap: 2px; }
+  .kpi-grid, .vid-tabs, .pipeline-rail {
+    grid-template-columns: 1fr;
+  }
+  .ex dl { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand-mark" href="#slide-1" data-go-slide="0">
+    <span class="brand-logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="8" height="8" rx="2"></rect>
+        <rect x="13" y="3" width="8" height="8" rx="2"></rect>
+        <rect x="3" y="13" width="8" height="8" rx="2"></rect>
+        <path d="M13 17h8"></path>
+        <path d="M17 13v8"></path>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <span class="brand-title">致趣百川后台实施 AI 工作台</span>
+      <span class="brand-sub">小白 3 分钟上手 · 大赛演示版 · 2026-12-01</span>
+    </span>
+  </a>
+
+  <nav class="nav-pills" aria-label="六幕演示主线">
+    <button class="nav-pill" type="button" aria-current="step"><span class="idx">01</span>一屏看懂</button>
+    <button class="nav-pill" type="button"><span class="idx">02</span>小白安装</button>
+    <button class="nav-pill" type="button"><span class="idx">03</span>怎么上手</button>
+    <button class="nav-pill" type="button"><span class="idx">04</span>干活录屏</button>
+    <button class="nav-pill" type="button"><span class="idx">05</span>高效成效</button>
+    <button class="nav-pill" type="button"><span class="idx">06</span>安全边界</button>
+  </nav>
+
+  <div class="top-tools">
+    <button class="tool-btn qa-trigger" id="qa-open-btn" type="button" title="打开评委 Q&amp;A 备库（快捷键 Q）">
+      <span class="qa-dot" aria-hidden="true"></span>
+      <span>评委 Q&amp;A 备库</span>
+    </button>
+    <button class="tool-btn" id="proj-toggle" type="button" aria-pressed="false" title="大屏投影加大字号（快捷键 T）">
+      <span>A+ 投影大字</span>
+    </button>
+  </div>
+</header>
+
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+<main id="main" class="stage-shell">
+<section id="slide-1" class="deck-slide is-active" data-title="01 · 一屏看懂" aria-labelledby="h-hero">
+  <div id="top" class="hero-grid">
+    <!-- 左栏：主命题 + 三栏分工 + 行动条 -->
+    <div class="hero-left">
+      <div class="hero-badge-row">
+        <span class="hero-chip live"><span class="pulse-dot" aria-hidden="true"></span>当前最新：0.1.0-candidate.42（2026-11-27）</span>
+        <span class="hero-chip">致趣后台 AI 助手 · 零代码上手</span>
+      </div>
+
+      <h1 id="h-hero" class="hero-h1">你说要搬什么，AI 到后台建好，<br><span class="accent">再逐项读回给你对账</span></h1>
+
+      <p class="hero-lead">以前帮客户搬活动、建几十个字段和表单，要反复点半天还怕漏选项。现在直接用大白话交代任务：AI 先发确认单给你点头，点完去后台成批建好，建完还会自动刷新页面逐项核对，对不上立刻停下来问你。</p>
+
+      <div class="role-grid">
+        <div class="role-card you">
+          <div class="role-label">你做 · 交清单把关</div>
+          <p>定好搬什么、怎么设；每类只给第 1 个样板点头；最后只看异常清单，正常的不用操心。</p>
+        </div>
+        <div class="role-card ai">
+          <div class="role-label">它做 · 批量建并核对</div>
+          <p>读表格，出确认单，在后台成批搭建，建完自己刷页面逐项对账，顺手补齐迁移两张表。</p>
+        </div>
+        <div class="role-card no">
+          <div class="role-label">它不做 · 守住安全锁</div>
+          <p>对外发消息只存草稿，发送键留给你；删改发布先问你点头；页面看不见的写「需人工」，绝不乱报通过。</p>
+        </div>
+      </div>
+
+      <div class="hero-acts">
+        <button class="btn primary" type="button" data-go-slide="3">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          <span>直接看 4 段干活录屏</span>
+        </button>
+        <button class="btn secondary" type="button" data-go-slide="1">
+          <span>3 分钟小白安装指南</span>
+        </button>
+        <button class="btn subtle" type="button" data-open-qa="qa-t-log">
+          <span>查看完整更新日志</span>
+        </button>
+      </div>
+
+      <div class="honest-bar">
+        <span><strong>真实实测成绩：</strong>已在测试环境跑通 97 个自定义字段（约 20 秒/个）、19 张报名表单（复刻约 24 秒/份）、64 项零差错自动对账，并录有 40 个资料页与 25 个活动真机画面；未测项与能力边界均坦诚标注，往下滑看小白安装与真机录屏。</span>
+      </div>
+    </div>
+
+    <!-- 右栏：第一屏直接说清「能做什么」+「真实版本更新日志」 -->
+    <div class="hero-right">
+      <!-- 卡片 1：现在能帮同事做哪些事 -->
+      <section class="hero-card" aria-labelledby="hero-cap-t">
+        <div class="hero-card-head">
+          <div class="hero-card-title">
+            <span class="icon-box brand" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+            </span>
+            <h2 id="hero-cap-t">现在能帮同事做哪些事？（高频全覆盖）</h2>
+          </div>
+          <button class="hero-card-link" type="button" data-open-qa="qa-t-can">全部能力与话术 →</button>
+        </div>
+
+        <div class="cap-wall">
+          <div class="cap-tile">
+            <div class="cap-tile-top"><span class="cap-tile-name">批量新建字段</span><span class="cap-mini-tag">已实测 97 个</span></div>
+            <p>支持 18 种字段类型，保存前逐项核对，存完刷页回读防建错。</p>
+          </div>
+          <div class="cap-tile">
+            <div class="cap-tile-top"><span class="cap-tile-name">批量搭报名表单</span><span class="cap-mini-tag">已实测 19 份</span></div>
+            <p>新/老表单、必填隐藏与默认值、长表单分批保存，支持复制改项。</p>
+          </div>
+          <div class="cap-tile">
+            <div class="cap-tile-top"><span class="cap-tile-name">新建活动与会议</span><span class="cap-mini-tag">已录 25 场</span></div>
+            <p>三步向导建会议，一站配齐公众号、标签、企微活码三个模块。</p>
+          </div>
+          <div class="cap-tile">
+            <div class="cap-tile-top"><span class="cap-tile-name">资料下载页 &amp; 二维码</span><span class="cap-mini-tag">已录 40 个</span></div>
+            <p>传封面与 PDF、设留资下载条件、配二维码，封面比例不符会提醒。</p>
+          </div>
+          <div class="cap-tile">
+            <div class="cap-tile-top"><span class="cap-tile-name">迁移用的两张表</span><span class="cap-mini-tag">自带模板</span></div>
+            <p>自带活动规格表与迁移对照表（Excel 直开），照表建完自动回填。</p>
+          </div>
+          <div class="cap-tile part">
+            <div class="cap-tile-top"><span class="cap-tile-name">历史数据清洗</span><span class="cap-mini-tag">本地已验</span></div>
+            <p>清洗 Excel/CSV 手机号、邮箱、省市、日期与失败文件，不改原表。</p>
+          </div>
+          <div class="cap-tile part">
+            <div class="cap-tile-top"><span class="cap-tile-name">企微 &amp; 邮件群发草稿</span><span class="cap-mini-tag">只存草稿</span></div>
+            <p>先出内容样稿和人数确认，配好草稿等你复查，「发送」由本人点。</p>
+          </div>
+          <div class="cap-tile part">
+            <div class="cap-tile-top"><span class="cap-tile-name">标签 · 直播 · 客户记忆</span><span class="cap-mini-tag">持续扩充</span></div>
+            <p>管标签、搭直播、营销自动化草稿，还能记住每个客户的常用习惯。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 卡片 2：真实版本更新日志（以飞书版本记录为准） -->
+      <section class="hero-card" aria-labelledby="hero-log-t">
+        <div class="hero-card-head">
+          <div class="hero-card-title">
+            <span class="icon-box ai" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15 14"></polyline>
+              </svg>
+            </span>
+            <h2 id="hero-log-t">版本更新日志（同步自飞书记录）</h2>
+          </div>
+          <button class="hero-card-link" type="button" data-open-qa="qa-t-log">查看全部 11 个版本 →</button>
+        </div>
+
+        <ul class="log-timeline">
+          <li class="log-item latest">
+            <div class="log-ver-col"><span class="ver-pill">0.1.0-candidate.42</span><span class="log-date">2026-11-27</span></div>
+            <span><strong>迁移提速 &amp; 复制上线：</strong>新增复制已有表单与会议；同类首个点头后自动核对；点确定前二次对卡；会议介绍改真键盘输入并读回防空存。</span>
+          </li>
+          <li class="log-item">
+            <div class="log-ver-col"><span class="ver-pill">0.1.0-candidate.40</span><span class="log-date">2026-11-24</span></div>
+            <span><strong>多端同步 &amp; 固定模板：</strong>一次安装同步更新多助手技能目录并逐目录体检；自带 40 行活动规格表与 13 列迁移对照表模板。</span>
+          </li>
+          <li class="log-item">
+            <div class="log-ver-col"><span class="ver-pill">0.1.0-candidate.38</span><span class="log-date">2026-11-23</span></div>
+            <span><strong>会议三模块 &amp; 迁移双表：</strong>建会议一站配齐公众号、标签、企微活码；引入活动规格表与迁移对照表；沉淀页面避坑细节。</span>
+          </li>
+          <li class="log-item">
+            <div class="log-ver-col"><span class="ver-pill">0.1.0-candidate.37</span><span class="log-date">2026-11-23</span></div>
+            <span><strong>长表单全面放开：</strong>取消早期字段数保守限制，多字段表单每加 4–5 卡自动保存并刷页读回，超过约 25 卡先提醒确认。</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
+<section id="slide-2" class="deck-slide" data-title="02 · 小白 3 分钟安装" aria-labelledby="h-install">
+  <div class="slide-head">
+    <div>
+      <div class="slide-eyebrow"><span class="step-num">02 / 06</span>零基础也能装好 · 评委可直查底层目录</div>
+      <h2 id="h-install">小白 3 分钟装好：不用敲黑框，复制一句话发给 AI 就行</h2>
+      <p class="slide-desc">选你电脑里常用的一款 AI 聊天软件，把对应系统的口令发给它，AI 会自动下载、核对安全签名、装好并回报体检结果；右侧直接摊开技能目录与命令供评委核验。</p>
+    </div>
+    <span class="slide-meta-pill">一套安装包同步多端 · 升级把同一句话再发一次</span>
+  </div>
+
+  <div id="install" class="install-wrap">
+    <!-- 三大客户端一键切换 -->
+    <div class="client-tabs" role="tablist" aria-label="三大 AI 软件安装切换" data-default="0">
+      <button class="client-tab" role="tab" type="button" id="cl-t1" aria-controls="cl-p1">
+        <span class="client-tab-top"><span class="client-tab-name">WorkBuddy</span><span class="b ok">小白推荐 · 国内直连</span></span>
+        <span class="client-tab-sub">界面最像日常办公软件 · 同步目录 ~/.workbuddy/skills</span>
+      </button>
+      <button class="client-tab" role="tab" type="button" id="cl-t2" aria-controls="cl-p2">
+        <span class="client-tab-top"><span class="client-tab-name">DeepSeek Harness</span><span class="b ai">本次演练与录屏主力</span></span>
+        <span class="client-tab-sub">开源网页对话工作台 · 自动识别 ~/.agents/skills</span>
+      </button>
+      <button class="client-tab" role="tab" type="button" id="cl-t3" aria-controls="cl-p3">
+        <span class="client-tab-top"><span class="client-tab-name">Codex</span><span class="b doc">原生默认主目录</span></span>
+        <span class="client-tab-sub">桌面端与命令行均可 · 默认写入 ~/.codex/skills</span>
+      </button>
+    </div>
+
+    <!-- ============ 面板 1：WorkBuddy ============ -->
+    <div role="tabpanel" id="cl-p1" aria-labelledby="cl-t1">
+      <div class="install-grid">
+        <div class="install-steps">
+          <div class="istep">
+            <span class="istep-num">1</span>
+            <div class="istep-body">
+              <h3>打开电脑里的 WorkBuddy</h3>
+              <p>国内网络直接打开登录即可，不需要自己装编程环境，也不用打开命令行黑框。</p>
+            </div>
+          </div>
+          <div class="istep">
+            <span class="istep-num">2</span>
+            <div class="istep-body">
+              <h3>点下面按钮复制口令，直接粘进对话框发给它</h3>
+              <p>让 AI 自动运行官方安装器，并把致趣说明书顺手同步进 WorkBuddy 自己的技能目录（只需记住一次，以后升级自动跟进）：</p>
+              <div class="prompt-duo">
+                <div class="prompt-card">
+                  <div class="prompt-card-head"><span class="prompt-os">Windows 电脑</span><button class="btn copy" type="button" data-copy="#cmd-wb-win">一键复制发给 AI</button></div>
+                  <p class="prompt-text" id="cmd-wb-win">请帮我安装致趣百川后台实施 AI 工作台（Windows）：下载并运行 https://raw.githubusercontent.com/githubxjh/beschannels-ai-ops-releases/pilot/install.ps1 ，加参数 -ExtraSkillRoot "$env:USERPROFILE\.workbuddy\skills" 同步到 WorkBuddy 技能目录。装完做体检并告诉我版本号和是否通过。</p>
+                </div>
+                <div class="prompt-card">
+                  <div class="prompt-card-head"><span class="prompt-os">Mac 电脑（M 芯片）</span><button class="btn copy" type="button" data-copy="#cmd-wb-mac">一键复制发给 AI</button></div>
+                  <p class="prompt-text" id="cmd-wb-mac">请帮我安装致趣百川后台实施 AI 工作台（Mac Apple Silicon）：运行 https://raw.githubusercontent.com/githubxjh/beschannels-ai-ops-releases/pilot/install.sh ，装完执行 ~/.local/bin/beschannels-ai sync-skills --add-root ~/.workbuddy/skills 记住 WorkBuddy 目录，然后告诉我版本号和体检结果。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="istep">
+            <span class="istep-num">3</span>
+            <div class="istep-body">
+              <h3>看到「体检通过」后新建对话，打开已登录的致趣后台开干</h3>
+              <p>平时用 Chrome / Edge 正常登录致趣后台即可（AI 绝不替你输入账号密码），直接说中文需求就能用。</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="tech-card" aria-label="WorkBuddy 技术核验信息">
+          <div class="tech-head">
+            <h3>WorkBuddy 底层目录与核验命令</h3>
+            <span class="tech-badge">标准技能包适配</span>
+          </div>
+          <div class="tech-row">
+            <span class="tech-k"><span>技能落盘目录</span></span>
+            <code class="tech-code">Win: %USERPROFILE%\.workbuddy\skills\beschannels-ai-ops&#10;Mac: ~/.workbuddy/skills/beschannels-ai-ops</code>
+          </div>
+          <div class="tech-row">
+            <span class="tech-k"><span>首次绑定并永久记忆目录（更新自动同步）</span></span>
+            <code class="tech-code">install.ps1 -ExtraSkillRoot "$env:USERPROFILE\.workbuddy\skills"&#10;beschannels-ai sync-skills --add-root ~/.workbuddy/skills</code>
+          </div>
+          <div class="tech-row">
+            <span class="tech-k"><span>安装后自动体检命令</span></span>
+            <code class="tech-code">beschannels-ai doctor --output json</code>
+          </div>
+          <p class="tech-note">真实口径说明：安装器支持通过 skill-roots.json 记住并自动同步 WorkBuddy 目录；本页展示的 64 项对账与 4 段批量录屏主力在 DeepSeek Harness 完成，WorkBuddy 全新电脑端到端盲装复测待补。</p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ============ 面板 2：DeepSeek Harness ============ -->
+    <div role="tabpanel" id="cl-p2" aria-labelledby="cl-t2">
+      <div class="install-grid">
+        <div class="install-steps">
+          <div class="istep">
+            <span class="istep-num">1</span>
+            <div class="istep-body">
+              <h3>启动 DeepSeek Harness 网页工作台</h3>
+              <p>装好 Node.js 后运行一句启动命令（或点维护同事配好的快捷方式），浏览器打开本机 127.0.0.1:3080 聊天窗口。</p>
+            </div>
+          </div>
+          <div class="istep">
+            <span class="istep-num">2</span>
+            <div class="istep-body">
+              <h3>复制口令直接发给它（自动识别目录，无需额外配路径）</h3>
+              <p>安装脚本会自动检测并把致趣说明书同步到 .agents/skills，同时核对文件哈希与自检：</p>
+              <div class="prompt-duo">
+                <div class="prompt-card">
+                  <div class="prompt-card-head"><span class="prompt-os">Windows 电脑</span><button class="btn copy" type="button" data-copy="#cmd-dsh-win">一键复制发给 AI</button></div>
+                  <p class="prompt-text" id="cmd-dsh-win">请帮我安装致趣百川后台实施 AI 工作台（Windows），安装入口：https://raw.githubusercontent.com/githubxjh/beschannels-ai-ops-releases/pilot/install.ps1 。装完运行 doctor 检查，告诉我版本号、已同步的技能目录和检查结果。</p>
+                </div>
+                <div class="prompt-card">
+                  <div class="prompt-card-head"><span class="prompt-os">Mac 电脑（M 芯片）</span><button class="btn copy" type="button" data-copy="#cmd-dsh-mac">一键复制发给 AI</button></div>
+                  <p class="prompt-text" id="cmd-dsh-mac">请帮我安装致趣百川后台实施 AI 工作台（Mac Apple Silicon），安装入口：https://raw.githubusercontent.com/githubxjh/beschannels-ai-ops-releases/pilot/install.sh 。装完运行 doctor 检查，告诉我版本号、已同步目录和检查结果。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="istep">
+            <span class="istep-num">3</span>
+            <div class="istep-body">
+              <h3>新建一段对话，打开已登录致趣后台的浏览器即可干活</h3>
+              <p>AI 接管浏览器时底部会显示「Agent 正在控制」黑条，你能全程看见每一步点击，随时可点暂停接管。</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="tech-card" aria-label="DeepSeek Harness 技术核验信息">
+          <div class="tech-head">
+            <h3>DeepSeek Harness 目录与命令</h3>
+            <span class="tech-badge live">完整演练已验证</span>
+          </div>
+          <div class="tech-row">
+            <span class="tech-k"><span>客户端启动命令</span></span>
+            <code class="tech-code">npx @deepseek-ai/dsh web</code>
+          </div>
+          <div class="tech-row">
+            <span class="tech-k"><span>技能自动同步目录（内置识别）</span></span>
+            <code class="tech-code">Win: %USERPROFILE%\.agents\skills\beschannels-ai-ops&#10;Mac: ~/.agents/skills/beschannels-ai-ops</code>
+          </div>
+          <div class="tech-row">
+            <span class="tech-k"><span>安装验签与自检命令</span></span>
+            <code class="tech-code">beschannels-ai doctor --output json&#10;beschannels-ai check-update --channel pilot --output json</code>
+          </div>
+          <p class="tech-note">真实口径说明：本页 2026-11-25 小批量演练（64 项一致）以及第 4 幕全部 4 段批量搭建录屏，均在 DeepSeek Harness 环境中真实跑通并留存日志。</p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ============ 面板 3：Codex ============ -->
+    <div role="tabpanel" id="cl-p3" aria-labelledby="cl-t3">
+      <div class="install-grid">
+        <div class="install-steps">
+          <div class="istep">
+            <span class="istep-num">1</span>
+            <div class="istep-body">
+              <h3>打开电脑上的 Codex</h3>
+              <p>无论你习惯用 Codex 桌面客户端还是命令行对话框，登录可用即可，不需要自己手工拷贝文件。</p>
+            </div>
+          </div>
+          <div class="istep">
+            <span class="istep-num">2</span>
+            <div class="istep-body">
+              <h3>复制口令发给 Codex（原生主目录，开箱自动识别）</h3>
+              <p>安装器默认把说明书直接装入 .codex/skills，并自动联动更新同电脑上的其他助手目录：</p>
+              <div class="prompt-duo">
+                <div class="prompt-card">
+                  <div class="prompt-card-head"><span class="prompt-os">Windows 电脑</span><button class="btn copy" type="button" data-copy="#cmd-cdx-win">一键复制发给 AI</button></div>
+                  <p class="prompt-text" id="cmd-cdx-win">请帮我安装致趣百川后台实施 AI 工作台（Windows），安装入口：https://raw.githubusercontent.com/githubxjh/beschannels-ai-ops-releases/pilot/install.ps1 。装完运行 doctor 检查，告诉我当前版本和检查结果。</p>
+                </div>
+                <div class="prompt-card">
+                  <div class="prompt-card-head"><span class="prompt-os">Mac 电脑（M 芯片）</span><button class="btn copy" type="button" data-copy="#cmd-cdx-mac">一键复制发给 AI</button></div>
+                  <p class="prompt-text" id="cmd-cdx-mac">请帮我安装致趣百川后台实施 AI 工作台（Mac Apple Silicon），安装入口：https://raw.githubusercontent.com/githubxjh/beschannels-ai-ops-releases/pilot/install.sh 。装完运行 doctor 检查，告诉我当前版本和检查结果。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="istep">
+            <span class="istep-num">3</span>
+            <div class="istep-body">
+              <h3>新建会话，直接在业务对话框里用中文派活</h3>
+              <p>看到回执显示版本匹配与自检通过后，新建会话即可用「搬到致趣」「新建表单」等自然语言直接唤起。</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="tech-card" aria-label="Codex 技术核验信息">
+          <div class="tech-head">
+            <h3>Codex 原生主目录与命令</h3>
+            <span class="tech-badge">安装器默认主目录</span>
+          </div>
+          <div class="tech-row">
+            <span class="tech-k"><span>默认技能主目录</span></span>
+            <code class="tech-code">Win: %USERPROFILE%\.codex\skills\beschannels-ai-ops&#10;Mac: ~/.codex/skills/beschannels-ai-ops</code>
+          </div>
+          <div class="tech-row">
+            <span class="tech-k"><span>跨助手同步与防呆回滚</span></span>
+            <code class="tech-code">SHA256 文件级验签 + 事务切换（doctor 不通过自动回退旧版）&#10;同机已装 .agents/skills、.claude/skills 一并同步更新</code>
+          </div>
+          <div class="tech-row">
+            <span class="tech-k"><span>版本核对命令</span></span>
+            <code class="tech-code">beschannels-ai doctor --output json</code>
+          </div>
+          <p class="tech-note">真实口径说明：安装脚本默认主目录即为 Codex，同机多端同步已内置；完整端到端业务演练目前在 DeepSeek Harness 完成，Codex 全新机器全链路盲测待补。</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="install-tip">
+    <span><strong>小白贴士：</strong>安装包托管在 GitHub，部分办公网首次安装需开启代理；同事<strong>无需装 Python 或代码环境</strong>，后续发新版本时把上面同一句话再发给 AI 即可原地无损升级。</span>
+    <button class="btn subtle sm" type="button" data-open-qa="qa-t-arch">查看底层三层组成原理</button>
+  </div>
+</section>
+<section id="slide-3" class="deck-slide" data-title="03 · 怎么上手：5 步就能用" aria-labelledby="h-flow">
+  <div class="slide-head">
+    <div>
+      <div class="slide-eyebrow"><span class="step-num">03 / 06</span>没用过也能上手 · 像给熟手同事派活</div>
+      <h2 id="h-flow">装好之后怎么用：全程 5 步，点哪一步看哪一步</h2>
+      <p class="slide-desc">不用记任何专业词或菜单路径。你只负责给清单、给首个样板点头、最后看异常项；右边 3 句大白话模板点一下就能复制去试。</p>
+    </div>
+    <span class="slide-meta-pill">每一站都如实标明当前做到哪一步</span>
+  </div>
+
+  <div id="flow" class="flow">
+    <!-- 顶部 5 步大白话流程图 -->
+    <div class="pipeline-rail" role="tablist" aria-label="五步干活流程" data-default="2">
+      <button class="pipe-tab" role="tab" type="button" id="st1" aria-controls="sp1">
+        <span class="pipe-top"><span class="pipe-num">01</span><span class="b part">部分做到</span></span>
+        <span class="pipe-name">交清单定规矩</span>
+        <span class="pipe-actor">你和 AI 一起</span>
+      </button>
+      <button class="pipe-tab" role="tab" type="button" id="st2" aria-controls="sp2">
+        <span class="pipe-top"><span class="pipe-num">02</span><span class="b plan">计划中</span></span>
+        <span class="pipe-name">先算要花多久</span>
+        <span class="pipe-actor">AI 预估 · 不改数据</span>
+      </button>
+      <button class="pipe-tab" role="tab" type="button" id="st3" aria-controls="sp3">
+        <span class="pipe-top"><span class="pipe-num">03</span><span class="b ok">已跑通</span></span>
+        <span class="pipe-name">先建 1 个给你看</span>
+        <span class="pipe-actor">AI 出卡 · 你点头</span>
+      </button>
+      <button class="pipe-tab" role="tab" type="button" id="st4" aria-controls="sp4">
+        <span class="pipe-top"><span class="pipe-num">04</span><span class="b part">部分做到</span></span>
+        <span class="pipe-name">同类批量一起建</span>
+        <span class="pipe-actor">AI 边建边核对</span>
+      </button>
+      <button class="pipe-tab" role="tab" type="button" id="st5" aria-controls="sp5">
+        <span class="pipe-top"><span class="pipe-num">05</span><span class="b part">部分做到</span></span>
+        <span class="pipe-name">只看异常对账表</span>
+        <span class="pipe-actor">正常不操心 · 只看不对</span>
+      </button>
+    </div>
+
+    <!-- 下半：左 当前步骤详解 + 右 3 句大白话开口示范 -->
+    <div class="guide-bottom">
+      <div>
+        <div class="pipe-stage-panel" role="tabpanel" id="sp1" aria-labelledby="st1">
+          <span class="b ai">第 1 步 · 交清单定规矩（你和 AI 一起）</span>
+          <h3>先把要搬什么写进表格，后面一切按表办事</h3>
+          <p class="big-summary">把旧系统的活动、表单或字段清单整理进表格，每一项怎么填白纸黑字写清楚，AI 照表干活，不靠猜。</p>
+          <div class="pipe-detail-right">
+            <div class="pipe-status-head"><span class="k">目前做到哪</span><span class="b part">部分做到</span></div>
+            <p>活动已有固定表格模板（活动规格表、迁移对照表）；字段、表单、资料的固定模板已列入后续版本（目前表单可照说明书列自建临时表）。</p>
+          </div>
+        </div>
+
+        <div class="pipe-stage-panel" role="tabpanel" id="sp2" aria-labelledby="st2">
+          <span class="b doc">第 2 步 · 先算工时（AI 预检，不改动后台）</span>
+          <h3>动手前先通读清单，告诉你哪些自动跑、哪些要你拍板</h3>
+          <p class="big-summary">计划让 AI 先扫一遍清单，把每行标出「全自动」「要你来」「可能停下」，并预估只需占用你几分钟。</p>
+          <div class="pipe-detail-right">
+            <div class="pipe-status-head"><span class="k">目前做到哪</span><span class="b plan">计划中</span></div>
+            <p>这是下一阶段的优化构想，目前尚未上线，现场如实标为「计划中」。</p>
+          </div>
+        </div>
+
+        <div class="pipe-stage-panel" role="tabpanel" id="sp3" aria-labelledby="st3">
+          <span class="b ok">第 3 步 · 先建 1 个给你看（AI 出确认卡，你点头）</span>
+          <h3>每一类先做第 1 个样板，确认没错再放开干</h3>
+          <p class="big-summary">不管是建字段、搭表单还是建会议，AI 都会先把第 1 个的配置写成清晰确认卡发给你，你点头才去点「保存/确定」，建完马上刷新页面核对一遍。</p>
+          <div class="pipe-detail-right">
+            <div class="pipe-status-head"><span class="k">目前做到哪</span><span class="b ok">演练过，核对全一致</span></div>
+            <p>字段、表单、会议三类都已实操跑通。真实确认卡原文与 64 项逐项核对结果均收录在评委 Q&amp;A 真实样张中，并经独立新会话复核一致。</p>
+          </div>
+          <div class="pipe-jump-links">
+            <button class="btn secondary sm" type="button" data-open-qa="qa-t-samples" data-open-sub="tb4">查看真实确认卡原文</button>
+            <button class="btn secondary sm" type="button" data-open-qa="qa-t-samples" data-open-sub="tb1">看 64 项逐项核对单</button>
+          </div>
+        </div>
+
+        <div class="pipe-stage-panel" role="tabpanel" id="sp4" aria-labelledby="st4">
+          <span class="b ai">第 4 步 · 同类批量一起建（AI 边建边核对）</span>
+          <h3>样板点头后，剩下几十个同类让 AI 照着批量干</h3>
+          <p class="big-summary">同类后面的对象，AI 对照你确认过的样板逐个核对并自动搭建，建完自己刷页面查一遍；一旦遇到选项缺失或对不上，立刻停下来问你。</p>
+          <div class="pipe-detail-right">
+            <div class="pipe-status-head"><span class="k">目前做到哪</span><span class="b part">部分做到</span></div>
+            <p>小批量跑通 8 个对象；之后成批建了 97 个字段和 19 张表单（逐个核对一致）；资料页（40 个）与活动（25 个）已录屏，逐个明细待补。会议批量自动核对尚未测到。</p>
+          </div>
+          <div class="pipe-jump-links">
+            <button class="btn primary sm" type="button" data-go-slide="3">▶ 马上看 4 段批量干活录屏</button>
+            <button class="btn secondary sm" type="button" data-go-slide="4">看实测用时成绩</button>
+          </div>
+        </div>
+
+        <div class="pipe-stage-panel" role="tabpanel" id="sp5" aria-labelledby="st5">
+          <span class="b ok">第 5 步 · 只看异常对账表（把人从逐条复查里解放）</span>
+          <h3>几十个正常的不用翻，只盯着那几条异常项拍板</h3>
+          <p class="big-summary">建完后直接看例外清单：写清本来要什么、实际发生了什么、怎么修的；页面实在看不到的设置单独标「需人工」，绝不蒙混过关。</p>
+          <div class="pipe-detail-right">
+            <div class="pipe-status-head"><span class="k">目前做到哪</span><span class="b part">部分做到</span></div>
+            <p>AI 建完会自动回页面逐项核对；目前展示的例外清单与交付报告为人工按演练记录整理的样张，让 AI 自动导出这两份报告已列入下一版。</p>
+          </div>
+          <div class="pipe-jump-links">
+            <button class="btn secondary sm" type="button" data-open-qa="qa-t-samples" data-open-sub="tb2">看 4 条真实例外清单</button>
+            <button class="btn secondary sm" type="button" data-open-qa="qa-t-samples" data-open-sub="tb3">看交付报告样张</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：小白开口速查卡 -->
+      <aside class="talk-quick" aria-label="小白开口派活示范">
+        <h3>第一次用怎么开口？直接抄这 3 句大白话</h3>
+        <p class="sub">完全不用懂术语，像在微信里给熟手同事派活一样说话：</p>
+        <div class="quick-say-list">
+          <div class="quick-say">
+            <span id="qsay-1"><b>搬活动</b>把旧系统里的一场线下沙龙搬到致趣，先给我活动规格表和迁移对照表</span>
+            <button class="btn copy" type="button" data-copy="#qsay-1">复制</button>
+          </div>
+          <div class="quick-say">
+            <span id="qsay-2"><b>建字段</b>在某某对象下新建这 5 个字段，清单在这个文件里，先给我确认卡再建</span>
+            <button class="btn copy" type="button" data-copy="#qsay-2">复制</button>
+          </div>
+          <div class="quick-say">
+            <span id="qsay-3"><b>守规矩</b>后台我已登录测试环境，所有名字前加 AI_TEST_，不要删旧东西，不要对外发消息</span>
+            <button class="btn copy" type="button" data-copy="#qsay-3">复制</button>
+          </div>
+        </div>
+        <div class="quick-rule">
+          <strong>万能 4 要素：</strong>说清「做什么 + 给清单 + 后台已登录 + 守什么规矩」，AI 就不会乱猜。遇到拿不准的，直接回它「按清单」「先别建」，别说「你看着办」。
+        </div>
+        <div class="pipe-jump-links">
+          <button class="btn secondary sm" type="button" data-open-qa="qa-t-talk">看完整「好说法 vs 差说法」对照</button>
+          <button class="btn subtle sm" type="button" data-copy="#open-msg">复制完整开场白</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+<section id="slide-4" class="deck-slide" data-title="04 · 看效果：4 段干活录屏" aria-labelledby="h-videos">
+  <div class="slide-head">
+    <div>
+      <div class="slide-eyebrow"><span class="step-num">04 / 06</span>眼见为实 · 离线高清直放（无配音）</div>
+      <h2 id="h-videos">看效果：AI 在致趣后台成批干活的 4 段真机录屏</h2>
+      <p class="slide-desc">画面底部黑条写着「Agent is in control / Agent 正在控制」，代表全程是 AI 在操作鼠标键盘。点下方「高光直达」胶囊，一键跳到最精彩的画面。</p>
+    </div>
+    <span class="slide-meta-pill">点胶囊直接跳帧 · 支持 1x / 1.5x / 2x 倍速</span>
+  </div>
+
+  <div id="videos" class="vids">
+    <div class="vid-tabs" role="tablist" aria-label="4 段录屏切换" data-default="0">
+      <button class="vid-tab" role="tab" type="button" id="vt1" aria-controls="vp1">
+        <span class="vid-tab-main">
+          <span class="vid-tab-title">01 字段 · 97 个</span>
+          <span class="vid-tab-sub">约 20 秒/个 · 加速回放 · AI 自查</span>
+        </span>
+        <span class="vid-tab-time">1:14</span>
+      </button>
+      <button class="vid-tab" role="tab" type="button" id="vt2" aria-controls="vp2">
+        <span class="vid-tab-main">
+          <span class="vid-tab-title">02 表单 · 19 份</span>
+          <span class="vid-tab-sub">复刻约 24 秒/份 · 基本实时画面</span>
+        </span>
+        <span class="vid-tab-time">2:47</span>
+      </button>
+      <button class="vid-tab" role="tab" type="button" id="vt3" aria-controls="vp3">
+        <span class="vid-tab-main">
+          <span class="vid-tab-title">03 资料页 · 40 个</span>
+          <span class="vid-tab-sub">留资条件 + 对外页 · 明细待补</span>
+        </span>
+        <span class="vid-tab-time">2:28</span>
+      </button>
+      <button class="vid-tab" role="tab" type="button" id="vt4" aria-controls="vp4">
+        <span class="vid-tab-main">
+          <span class="vid-tab-title">04 活动 · 25 个</span>
+          <span class="vid-tab-sub">选报名表 + 多语言页 · 明细待补</span>
+        </span>
+        <span class="vid-tab-time">2:04</span>
+      </button>
+    </div>
+
+    <!-- 录屏 1：字段 -->
+    <div role="tabpanel" id="vp1" aria-labelledby="vt1">
+      <div class="cinema-grid">
+        <div class="vid-frame">
+          <div class="vid-chrome">
+            <div class="vid-chrome-l"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>AI 一口气建好 97 个自定义字段</span></div>
+            <div class="vid-chrome-r">
+              <span class="vid-pill-dark agent">AI 正在操控浏览器</span>
+              <span class="vid-pill-dark">加速回放 · 无声</span>
+            </div>
+          </div>
+          <div class="vid-stage">
+            <video controls preload="none" playsinline width="1920" height="1080" poster="media/01-fields.jpg" src="media/01-fields.mp4">这个浏览器播不了录屏，请换 Chrome 或 Edge 打开。</video>
+          </div>
+          <div class="vid-jumpbar">
+            <div class="jump-chips">
+              <span class="jump-label">高光直达</span>
+              <button class="jump-chip is-now" type="button" data-seek="0"><b>0:00</b>逐个新建字段</button>
+              <button class="jump-chip" type="button" data-seek="45"><b>0:45</b>单选项填「是/否」</button>
+              <button class="jump-chip" type="button" data-seek="65"><b>1:05</b>收尾阶段</button>
+            </div>
+            <div class="speed-group" aria-label="倍速">
+              <button class="speed-btn is-on" type="button" data-rate="1">1x</button>
+              <button class="speed-btn" type="button" data-rate="1.5">1.5x</button>
+              <button class="speed-btn" type="button" data-rate="2">2x</button>
+            </div>
+          </div>
+        </div>
+        <aside class="vid-brief">
+          <h3>批量建字段 · 评委看点卡</h3>
+          <dl class="brief-list">
+            <div class="brief-item"><dt>画面在干嘛</dt><dd>在致趣「字段设置」页里，AI 自动填名称、选类型，遇到单选/下拉还自动逐条填好选项（约 0:45–1:05 可见填入「是」「否」）。</dd></div>
+            <div class="brief-item"><dt>建了多少个</dt><dd>来源表 108 列，成功建了 97 个。剩下 11 列主动跳过：要么后台暂不支持新建该类型，要么已有同名系统字段。</dd></div>
+            <div class="brief-item"><dt>真实花多久</dt><dd>批量建 90 个花了 30 分 23 秒（约 20 秒一个）；加上前期试做 7 个和读回全程约 50 分钟。本段 1 分 14 秒为加速剪辑回放，不是实时。</dd></div>
+            <div class="brief-item"><dt>建完怎么查</dt><dd>全部逐个读回显示名称和类型，97 个全对上（执行 AI 自查，尚未另开新会话独立复核）。</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+
+    <!-- 录屏 2：表单 -->
+    <div role="tabpanel" id="vp2" aria-labelledby="vt2">
+      <div class="cinema-grid">
+        <div class="vid-frame">
+          <div class="vid-chrome">
+            <div class="vid-chrome-l"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>AI 搭建并批量复刻 19 张报名表单</span></div>
+            <div class="vid-chrome-r">
+              <span class="vid-pill-dark agent">AI 正在操控浏览器</span>
+              <span class="vid-pill-dark">基本实时 · 无声</span>
+            </div>
+          </div>
+          <div class="vid-stage">
+            <video controls preload="none" playsinline width="1920" height="1080" poster="media/02-forms.jpg" src="media/02-forms.mp4">这个浏览器播不了录屏，请换 Chrome 或 Edge 打开。</video>
+          </div>
+          <div class="vid-jumpbar">
+            <div class="jump-chips">
+              <span class="jump-label">高光直达</span>
+              <button class="jump-chip is-now" type="button" data-seek="0"><b>0:00</b>空白搭建首份</button>
+              <button class="jump-chip" type="button" data-seek="100"><b>1:40</b>首份保存成功</button>
+              <button class="jump-chip" type="button" data-seek="130"><b>2:10</b>复制第 2 份并改项</button>
+              <button class="jump-chip" type="button" data-seek="154"><b>2:34</b>电脑/手机预览</button>
+            </div>
+            <div class="speed-group" aria-label="倍速">
+              <button class="speed-btn is-on" type="button" data-rate="1">1x</button>
+              <button class="speed-btn" type="button" data-rate="1.5">1.5x</button>
+              <button class="speed-btn" type="button" data-rate="2">2x</button>
+            </div>
+          </div>
+        </div>
+        <aside class="vid-brief">
+          <h3>批量建表单 · 评委看点卡</h3>
+          <dl class="brief-list">
+            <div class="brief-item"><dt>画面在干嘛</dt><dd>第 1 份从空白搭起（设「潜在客户来源」默认值并隐藏，配市场活动 ID 和来源名称）；保存后自动点「复制」做出第 2 份并改好参数，最后打开电脑与手机双端预览。</dd></div>
+            <div class="brief-item"><dt>建了多少份</dt><dd>共 19 份（1 份空白搭 + 18 份复制修改），列表另含 1 份人工样板共 20 条。录屏展示前 2 份全过程。</dd></div>
+            <div class="brief-item"><dt>真实花多久</dt><dd>熟练脚本就绪后：空白搭首份 2 分 17 秒，复制 1 份 40 秒，剩下 17 份共 6 分 48 秒（约 24 秒/份），三项合计约 9 分 45 秒。首次摸索复制首份曾用 5 分 54 秒。画面基本实时未加速。</dd></div>
+            <div class="brief-item"><dt>建完怎么查</dt><dd>每份保存后都刷新重开，核对名称、标题、头图和 14 张卡的必填/隐藏/默认值，19 份全对上（AI 自查，待独立复核）。</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+
+    <!-- 录屏 3：资料页 -->
+    <div role="tabpanel" id="vp3" aria-labelledby="vt3">
+      <div class="cinema-grid">
+        <div class="vid-frame">
+          <div class="vid-chrome">
+            <div class="vid-chrome-l"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>AI 搭建 40 个活动资料下载页</span></div>
+            <div class="vid-chrome-r">
+              <span class="vid-pill-dark agent">AI 正在操控浏览器</span>
+              <span class="vid-pill-dark">明细待补 · 无声</span>
+            </div>
+          </div>
+          <div class="vid-stage">
+            <video controls preload="none" playsinline width="1920" height="1206" poster="media/03-material-pages.jpg" src="media/03-material-pages.mp4">这个浏览器播不了录屏，请换 Chrome 或 Edge 打开。</video>
+          </div>
+          <div class="vid-jumpbar">
+            <div class="jump-chips">
+              <span class="jump-label">高光直达</span>
+              <button class="jump-chip is-now" type="button" data-seek="0"><b>0:00</b>上传封面与 PDF</button>
+              <button class="jump-chip" type="button" data-seek="30"><b>0:30</b>设条件为「留资」</button>
+              <button class="jump-chip" type="button" data-seek="120"><b>2:00</b>对外资料页与表单</button>
+            </div>
+            <div class="speed-group" aria-label="倍速">
+              <button class="speed-btn is-on" type="button" data-rate="1">1x</button>
+              <button class="speed-btn" type="button" data-rate="1.5">1.5x</button>
+              <button class="speed-btn" type="button" data-rate="2">2x</button>
+            </div>
+          </div>
+        </div>
+        <aside class="vid-brief">
+          <h3>批量建资料页 · 评委看点卡</h3>
+          <dl class="brief-list">
+            <div class="brief-item"><dt>画面在干嘛</dt><dd>在后台「活动管理 → 资料」里上传封面与 PDF、把下载条件设为「留资」（0:30），填好介绍并串联配完公众号、企微活码和标签；2:00 起直接打开对外访问的留资下载页看成品效果。</dd></div>
+            <div class="brief-item"><dt>数量与透明说明</dt><dd>共 40 个（按录屏标题记录）。视频完整展示了其中几份操作过程；精确耗时和逐个对账记录目前标「待补」。</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+
+    <!-- 录屏 4：活动 -->
+    <div role="tabpanel" id="vp4" aria-labelledby="vt4">
+      <div class="cinema-grid">
+        <div class="vid-frame">
+          <div class="vid-chrome">
+            <div class="vid-chrome-l"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>AI 搭建 25 场活动与多语言页面</span></div>
+            <div class="vid-chrome-r">
+              <span class="vid-pill-dark agent">AI 正在操控浏览器</span>
+              <span class="vid-pill-dark">明细待补 · 无声</span>
+            </div>
+          </div>
+          <div class="vid-stage">
+            <video controls preload="none" playsinline width="1920" height="1206" poster="media/04-activities.jpg" src="media/04-activities.mp4">这个浏览器播不了录屏，请换 Chrome 或 Edge 打开。</video>
+          </div>
+          <div class="vid-jumpbar">
+            <div class="jump-chips">
+              <span class="jump-label">高光直达</span>
+              <button class="jump-chip is-now" type="button" data-seek="0"><b>0:00</b>新建会议填名称分类</button>
+              <button class="jump-chip" type="button" data-seek="25"><b>0:25</b>规则里选报名表单</button>
+              <button class="jump-chip" type="button" data-seek="110"><b>1:50</b>对外活动页(多语言)</button>
+            </div>
+            <div class="speed-group" aria-label="倍速">
+              <button class="speed-btn is-on" type="button" data-rate="1">1x</button>
+              <button class="speed-btn" type="button" data-rate="1.5">1.5x</button>
+              <button class="speed-btn" type="button" data-rate="2">2x</button>
+            </div>
+          </div>
+        </div>
+        <aside class="vid-brief">
+          <h3>批量建活动 · 评委看点卡</h3>
+          <dl class="brief-list">
+            <div class="brief-item"><dt>画面在干嘛</dt><dd>在后台「活动管理 → 会议」里填名称与分类，约 0:25 在规则里挂上报名表单；回到列表核对时间与直播回放地址；约 1:50 起打开对外活动页，演示切换英文版与回放入口。</dd></div>
+            <div class="brief-item"><dt>数量与透明说明</dt><dd>共 25 个（按录屏标题记录）。精确耗时和逐个对账记录目前标「待补」。</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <p class="vid-footnote">提示：录屏文件存放在同目录 media 文件夹里，拷走演示需连同文件夹一起拷贝。完整用时与统计见下一幕「高效成效」。</p>
+</section>
+<section id="slide-5" class="deck-slide" data-title="05 · 高效成效与对账账本" aria-labelledby="h-value">
+  <div class="slide-head">
+    <div>
+      <div class="slide-eyebrow"><span class="step-num">05 / 06</span>效率看得见 · 数据经得起追问</div>
+      <h2 id="h-value">高效好用，而且每一条数字都经得起核对</h2>
+      <p class="slide-desc">所有用时均取自电脑日志与聊天记录时间戳（绝不轻信 AI 自报时间）。已测到的如实写清，人工对照等未测项坦荡标「待补」。</p>
+    </div>
+    <span class="slide-meta-pill">测到的、估算的、待补的清清楚楚分开</span>
+  </div>
+
+  <!-- 顶部 4 张大数字成绩卡 -->
+  <div id="value" class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-top"><span class="kpi-label">成批建字段</span><span class="b ok">约 20 秒 / 个</span></div>
+      <div class="kpi-val">97<small>个</small></div>
+      <p class="kpi-sub">批量 90 个仅用 30 分 23 秒，含前期试做全程约 50 分钟；97 个名称与类型自查全对上。</p>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top"><span class="kpi-label">成批建表单</span><span class="b ok">复刻约 24 秒 / 份</span></div>
+      <div class="kpi-val">19<small>份</small></div>
+      <p class="kpi-sub">1 份空白搭（2 分 17 秒）+ 18 份复制改项（17 份均约 24 秒/份）；19 份 14 卡配置全对上。</p>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top"><span class="kpi-label">资料页 / 活动</span><span class="b plan">真机录屏 · 明细待补</span></div>
+      <div class="kpi-val">40 / 25<small>个</small></div>
+      <p class="kpi-sub">数量按录屏标题记录；第 4 幕可直接跳帧回看操作，逐个耗时与对账明细待补。</p>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top"><span class="kpi-label">防漏自动对账</span><span class="b ai">独立复查 0 差错</span></div>
+      <div class="kpi-val">64 / 64<small>项</small></div>
+      <p class="kpi-sub">可核对的 64 项 0 出错，7 项读不到单列；靠自动读回当场揪出 1 处「介绍保存后变空」。</p>
+    </div>
+  </div>
+
+  <!-- 下半：成批搭建 / 小批量演练 双视图 -->
+  <div class="val-switcher" role="tablist" aria-label="成效明细视图" data-default="0">
+    <button class="seg-tab" role="tab" type="button" id="val-t1" aria-controls="val-p1">成批搭建成绩单（主讲推荐）</button>
+    <button class="seg-tab" role="tab" type="button" id="val-t2" aria-controls="val-p2">首次小批量全流程明细（2026-11-25）</button>
+  </div>
+
+  <div role="tabpanel" id="val-p1" aria-labelledby="val-t1">
+    <div class="val-split">
+      <div>
+        <div class="scroll">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th scope="col">任务类型</th>
+                <th scope="col" class="k n">数量</th>
+                <th scope="col">具体怎么做</th>
+                <th scope="col">实测 AI 用时</th>
+                <th scope="col">建完核对（AI 自查）</th>
+                <th scope="col" class="k">人工对照</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">字段</th>
+                <td class="n">97</td>
+                <td>来源表 108 列，11 列跳过（后台暂不可建或已有同名系统字段）</td>
+                <td>批量建 90 个：30 分 23 秒（约 20 秒/个）；含试做 7 个全程约 50 分钟</td>
+                <td>97 个显示名称与类型全一致</td>
+                <td><span class="b plan">待补</span></td>
+              </tr>
+              <tr>
+                <th scope="row">表单</th>
+                <td class="n">19</td>
+                <td>1 份空白搭，18 份复制后改名称、标题、活动 ID 与来源名（另含 1 份人工样板）</td>
+                <td>合计约 9 分 45 秒（不含准备）：空白搭 2 分 17 秒，复制首份 40 秒，另 17 份共 6 分 48 秒（约 24 秒/份）。首次无脚本时复制首份用 5 分 54 秒</td>
+                <td>19 份名称、标题、头图与 14 张卡必填/隐藏/默认值全对上（待独立复核）</td>
+                <td><span class="b plan">待补</span></td>
+              </tr>
+              <tr>
+                <th scope="row">资料页</th>
+                <td class="n">40</td>
+                <td>有录屏，数量按录屏标题记录</td>
+                <td><span class="b plan">待补</span></td>
+                <td><span class="b plan">待补</span></td>
+                <td><span class="b plan">待补</span></td>
+              </tr>
+              <tr>
+                <th scope="row">活动</th>
+                <td class="n">25</td>
+                <td>有录屏，数量按录屏标题记录</td>
+                <td><span class="b plan">待补</span></td>
+                <td><span class="b plan">待补</span></td>
+                <td><span class="b plan">待补</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">注：数据均取自执行日志、进度表与会话时间戳相减得出；字段与表单的读回目前为执行 AI 自查，尚未另开独立新会话复核。</p>
+      </div>
+
+      <aside class="compare-box">
+        <h4>越用越顺手：表单单份提速对比</h4>
+        <p class="sub">AI 自己和自己比（从首次摸索到套路跑顺，非人工对照）</p>
+
+        <div class="bar-row">
+          <div class="bar-meta"><span>首次无现成脚本 · 复制第 1 份</span><b>5 分 54 秒</b></div>
+          <div class="bar-track"><div class="bar-fill slow"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>套路跑顺 · 从空白搭第 1 份</span><b>2 分 17 秒</b></div>
+          <div class="bar-track"><div class="bar-fill mid"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>套路跑顺 · 批量复制 17 份均耗</span><b>约 24 秒 / 份</b></div>
+          <div class="bar-track"><div class="bar-fill fast"></div></div>
+        </div>
+
+        <div class="hypothesis-box">
+          <h4>待进一步验证的 2 个预期（坦诚非结论）</h4>
+          <ul>
+            <li>同事只花几分钟拍板，大批重复活交给 AI 后台慢慢跑。</li>
+            <li>要搬的对象越多，批量提效的差距越明显。</li>
+          </ul>
+          <p>小批量演练 50.2 分钟不一定比熟练的人快；因为人工对照未测，这里只谈实测、不妄下结论。</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div role="tabpanel" id="val-p2" aria-labelledby="val-t2">
+    <div class="scroll">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th scope="col">指标</th>
+            <th scope="col">这次演练的数</th>
+            <th scope="col">性质，以及还差什么</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">全程用时</th><td>50.2 分钟：5 个字段、2 张表单、1 场会议建好并读回</td><td>实测，1 次，取自会话每条消息时间。还差：人工做同一道题用时（待补）。</td></tr>
+          <tr><th scope="row">没有意外时的用时</th><td>约 38 分钟</td><td>估算，非实测。「意外」指报名表单选不到及后续自查、等答复、补卡，共约 12.5 分钟。</td></tr>
+          <tr><th scope="row">同事答复次数</th><td>5 次；没有意外的话 3 次</td><td>实测，1 次，由我方扮演同事。还差：真人同事实测次数（待补）。</td></tr>
+          <tr><th scope="row">同事实际盯屏分钟</th><td>约 13 分钟；没有意外约 7.3 分钟</td><td>估算，口径见 Q&amp;A 备库「交付与证据报告」。还差：真人实测（待补）。</td></tr>
+          <tr><th scope="row">自动对账准确率</th><td>能读到的 64 项全部一致，0 项不一致；7 项页面读不到</td><td>实测，1 次，另有独立新会话复核一致。还差：人工同题漏项率（待补）。</td></tr>
+          <tr><th scope="row">对账抓出的隐藏坑</th><td>1 处：会议介绍保存后变空</td><td>实测，1 次。如果不刷页面读回，会议就会带着空白介绍上线。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section id="slide-6" class="deck-slide" data-title="06 · 为什么放心用：安全锁与边界" aria-labelledby="h-limits">
+  <div class="slide-head">
+    <div>
+      <div class="slide-eyebrow"><span class="step-num">06 / 06</span>敢给全员用的底气：守红线、不吹牛</div>
+      <h2 id="h-limits">为什么敢给同事用：4 道安全锁 + 透明能力边界</h2>
+      <p class="slide-desc">用 AI 最怕“手滑误发”和“胡说八道”。左侧是写死在说明书里的 4 道安全锁，右侧把目前没试过、暂不承诺的地方坦坦荡荡摊开。</p>
+    </div>
+    <span class="slide-meta-pill">只写测试环境 · 对外发送 0 次 · 误删旧数据 0 次</span>
+  </div>
+
+  <div id="limits" class="limits-grid">
+    <!-- 左栏：4 道安全锁 -->
+    <article class="bento">
+      <div class="bento-title">
+        <span class="icon-box ok" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+        </span>
+        <span>写死在规则里的 4 道安全锁</span>
+      </div>
+      <ul class="guard-list">
+        <li class="guard-item hard"><span class="guard-num">1</span><span><strong>绝不偷偷外发：</strong>公众号、短信、邮件、企微群发默认只配到草稿，「发送」按钮必须由你本人点。</span></li>
+        <li class="guard-item hard"><span class="guard-num">2</span><span><strong>高风险先点头：</strong>删除、覆盖、公开发布这类动作，必须先发确认卡，等你点头才动手。</span></li>
+        <li class="guard-item hard"><span class="guard-num">3</span><span><strong>看不见不乱报过：</strong>页面上读不到的项，表里一律标「需人工」、备注「未读回」，绝不蒙混算通过。</span></li>
+        <li class="guard-item hard"><span class="guard-num">4</span><span><strong>绝不碰你密码：</strong>AI 不替同事登录，遇到登录页立刻停手，只用你自己登录好的浏览器干活。</span></li>
+      </ul>
+
+      <h3 class="sub-heading">演练时开场白加的 2 道保险（开口说一遍更稳妥）</h3>
+      <ul class="guard-list">
+        <li class="guard-item drill"><span class="guard-num">A</span><span>所有新建名字统一加 AI_TEST_ 前缀，只在测试环境里建。</span></li>
+        <li class="guard-item drill"><span class="guard-num">B</span><span>绝不删任何已有对象，老数据原封不动。</span></li>
+      </ul>
+    </article>
+
+    <!-- 右栏：透明能力边界 -->
+    <article class="bento">
+      <div class="bento-title">
+        <span class="icon-box doc" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+          </svg>
+        </span>
+        <span>坦诚边界：目前没试过、现阶段不承诺的 7 件事</span>
+      </div>
+      <ul class="guard-list">
+        <li class="guard-item limit"><span class="guard-num">1</span><span><strong>大规模批量记录待补全：</strong>字段 97 个、表单 19 张已有自查记录；资料页 40 个、活动 25 个目前只有录屏，逐个明细待补。</span></li>
+        <li class="guard-item limit"><span class="guard-num">2</span><span><strong>多窗口并发：</strong>没试过多个 AI 同时跑，或同一个账号两边同时操作。</span></li>
+        <li class="guard-item limit"><span class="guard-num">3</span><span><strong>多场会议自动核对：</strong>小批量演练里会议只有 1 场，后续多场自动比对这一半还没测到。</span></li>
+        <li class="guard-item limit"><span class="guard-num">4</span><span><strong>会议复制限制：</strong>表单成批复制已验证；会议仅试过 1 场，复制出的会议沿用旧表单与旧时间，需逐项改。</span></li>
+        <li class="guard-item limit"><span class="guard-num">5</span><span><strong>历史数据直导入后台：</strong>本地表格清洗审计已做，但直接导入系统还没练过，现阶段不做。</span></li>
+        <li class="guard-item limit"><span class="guard-num">6</span><span><strong>自动算工时（第 2 步）与自动出异常报告：</strong>目前是规划中或人工整理样张，将在后续版本补齐。</span></li>
+        <li class="guard-item limit"><span class="guard-num">7</span><span><strong>多软件端到端复测：</strong>完整业务演练主力在 DeepSeek Harness 完成，WorkBuddy / Codex 全新机器全流程盲测待补。</span></li>
+      </ul>
+    </article>
+  </div>
+
+  <!-- 评委 Q&A 深挖启动条 -->
+  <div class="qa-launchpad">
+    <div class="qa-launchpad-text">
+      <h3>主线演示完毕 · 欢迎评委随时追问深挖</h3>
+      <p>点击下方按钮或按键盘 Q 键滑出「评委 Q&amp;A 备库」，即刻查看全部能力清点、话术对照、64 项逐项对账、4 条真实例外、证据台账与底层系统原理。</p>
+    </div>
+    <div class="qa-launchpad-btns">
+      <button class="btn dark sm" type="button" data-open-qa="qa-t-log">完整更新日志</button>
+      <button class="btn secondary sm" type="button" data-open-qa="qa-t-can">能做什么（9 项）</button>
+      <button class="btn secondary sm" type="button" data-open-qa="qa-t-talk">怎么开口与话术</button>
+      <button class="btn secondary sm" type="button" data-open-qa="qa-t-samples" data-open-sub="tb1">对账 / 例外 / 确认卡</button>
+      <button class="btn secondary sm" type="button" data-open-qa="qa-t-evidence">11 项证据索引</button>
+      <button class="btn secondary sm" type="button" data-open-qa="qa-t-arch">系统怎么拼起来</button>
+    </div>
+  </div>
+
+  <footer class="deck-foot">
+    <span><strong>致趣百川后台实施 AI 工作台 · 大赛演示版（2026-12-01）</strong> · 演练与成批搭建数据均在训练租户带 AI_TEST_ 前缀完成。</span>
+    <button class="btn subtle sm" id="print-btn" type="button">打印 / 导出完整版 PDF</button>
+  </footer>
+</section>
+
+</main>
+<!-- 评委 Q&A 备库（演说模式为右侧高定抽屉；全景模式自动转为页底完整附录区） -->
+<div class="qa-backdrop" id="qa-backdrop" aria-hidden="true"></div>
+<section class="qa-host" id="qa-host" aria-label="评委 Q&amp;A 备库与完整实证附录">
+  <div class="qa-sheet">
+    <div class="qa-header">
+      <div class="qa-title-group">
+        <span class="qa-kicker">评委 Q&amp;A 备库 · 完整附录</span>
+        <h2>更新日志 · 能力清点 · 开口话术 · 真实样张 · 证据台账</h2>
+      </div>
+      <button class="qa-close" id="qa-close-btn" type="button">关闭（Esc）</button>
+    </div>
+
+    <div class="qa-tabs-bar" role="tablist" aria-label="Q&amp;A 备库分类" data-default="0">
+      <button class="qa-tab-btn" role="tab" type="button" id="qa-t-log" aria-controls="qa-p-log">版本更新日志（11 版）</button>
+      <button class="qa-tab-btn" role="tab" type="button" id="qa-t-can" aria-controls="qa-p-can">能做什么（9 项）</button>
+      <button class="qa-tab-btn" role="tab" type="button" id="qa-t-talk" aria-controls="qa-p-talk">怎么开口</button>
+      <button class="qa-tab-btn" role="tab" type="button" id="qa-t-samples" aria-controls="qa-p-samples">看效果：真实样张</button>
+      <button class="qa-tab-btn" role="tab" type="button" id="qa-t-evidence" aria-controls="qa-p-evidence">证据索引（11 项）</button>
+      <button class="qa-tab-btn" role="tab" type="button" id="qa-t-arch" aria-controls="qa-p-arch">系统怎么拼起来</button>
+    </div>
+
+    <div class="qa-body">
+      <!-- ==================== Q&A 0：完整版本更新日志（同步自飞书版本更新记录） ==================== -->
+      <div class="qa-panel" role="tabpanel" id="qa-p-log" aria-labelledby="qa-t-log">
+        <div id="changelog">
+          <h3>版本更新日志（同步自飞书《版本更新记录》，共 11 个版本）</h3>
+          <p class="qa-intro">本页全部版本与内容均以团队飞书正式《致趣 AI 工作台·协作版｜版本更新记录》为准（截至 2026-11-27，最新为 <strong>0.1.0-candidate.42</strong>）。已安装的同事重新运行第 2 幕一键安装口令即可原地无损升级，完成后新建会话使用。</p>
+
+          <div class="full-changelog">
+            <!-- 42 -->
+            <article class="cl-entry latest">
+              <div class="cl-entry-head">
+                <div class="cl-ver-title"><span class="ver-pill">0.1.0-candidate.42</span><h4>迁移四步流程、表单/会议复制、防漏存加固</h4></div>
+                <div class="cl-meta"><span>2026-11-27</span><span class="b ok">当前最新</span></div>
+              </div>
+              <ul>
+                <li><strong>迁移触发词与四步闭环：</strong>说「把线下沙龙搬到致趣」「做迁移」「要迁移用的两张表」即启用工作台，按复制双模板 → 出确认卡 → 建完逐项读回 → 补全两张表完成，哪怕只搬 1 场也交付双表。</li>
+                <li><strong>同类首个点头、后面自动核对：</strong>第一份（首张表单/首场会议）逐项点头建完读回；同类后续由 AI 对照样板卡核对，一致才建，有一项对不上即停下问人。</li>
+                <li><strong>点最终按钮前二次对卡：</strong>会议点「确定」、表单点「发布」前把全部已填项读回对一遍；平台自动带入的字段卡也会写进确认卡由你决定留删。</li>
+                <li><strong>报名表单下拉硬条件与介绍防空存：</strong>明确会议报名表单需已发布且含「首要身份识别字段」卡；会议介绍改用真键盘输入并到编辑页复读，防止脚本写入后保存变空。</li>
+                <li><strong>新增复制已有表单与会议、统一模板格式：</strong>支持列表点「复制」快速复刻表单和会议（仅复制自己建的会议）；双模板优先交付 xlsx（Excel/WPS 直开），无工具时用带 BOM 的 CSV。（上一轮 .41 改动并入本版）</li>
+              </ul>
+              <details class="cl-limits">
+                <summary>查看本版已知限制（飞书原文摘要）</summary>
+                <ul>
+                  <li>触发词、确认卡偶发仅写在思考中、复制会议前置模块询问等分支样本量尚小，遇异常可直接提醒 AI 补齐。</li>
+                  <li>复制功能仅做过一两次，复制品公开页提交、几十份并发复制与跨模块继承尚未验证；批量最大演练 8 个对象，掉线续跑与防重未测。</li>
+                  <li>手机号/邮箱/公司无隐藏与默认值开关；单选/下拉/多选无默认值；macOS 暂未真机复验。</li>
+                </ul>
+              </details>
+            </article>
+
+            <!-- 40 -->
+            <article class="cl-entry">
+              <div class="cl-entry-head">
+                <div class="cl-ver-title"><span class="ver-pill">0.1.0-candidate.40</span><h4>多助手技能目录同步更新、逐目录体检、内置固定模板</h4></div>
+                <div class="cl-meta"><span>2026-11-24</span><span class="b ai">多端协同</span></div>
+              </div>
+              <ul>
+                <li><strong>多助手一起更新：</strong>固定安装入口会同步把本机已存在的 Codex（~/.codex/skills）、DeepSeek Harness（~/.agents/skills）、Claude Code（~/.claude/skills）一起换新，不建多余目录、不动其他技能。</li>
+                <li><strong>逐目录自检与离线修复：</strong>自检逐个核对各目录技能与主程序是否同版，落后时给出离线 sync-skills 修复命令。</li>
+                <li><strong>迁移两张表内置为固定模板：</strong>技能自带 40 行「活动规格表」与 13 列「迁移对照表」（xlsx + csv），AI 直接复制填值，不改列、不现做。</li>
+                <li><strong>启动规则与页面细节：</strong>开工先检查更新、不翻全盘找模板；补充会议时间选择等待、新表单返回不提醒、默认英文 PhoneNumber 卡等实测细节。（上一轮 .39 改动并入本版）</li>
+              </ul>
+            </article>
+
+            <!-- 38 -->
+            <article class="cl-entry">
+              <div class="cl-entry-head">
+                <div class="cl-ver-title"><span class="ver-pill">0.1.0-candidate.38</span><h4>新建会议串联公众号、标签、企微活码三模块与迁移双表</h4></div>
+                <div class="cl-meta"><span>2026-11-23</span><span class="b ok">核心升级</span></div>
+              </div>
+              <ul>
+                <li><strong>会议三模块一次配齐：</strong>核对已有公众号（并更正选完必点「保存配置」）、报名/签到标签、企微活码后一并配置，缺哪个就停下来问你，不擅自新建。</li>
+                <li><strong>访客侧行为与迁移双表：</strong>写明手机号命中老客户不新建、报名可能触发租户自动化；正式引入活动规格表与迁移对照表（按编号核对）。</li>
+                <li><strong>页面小坑避险：</strong>补齐时间面板备选点法、资料单文件上传、新表单关闭遮挡弹窗与默认值先清空再输入。</li>
+              </ul>
+            </article>
+
+            <!-- 37 -->
+            <article class="cl-entry">
+              <div class="cl-entry-head">
+                <div class="cl-ver-title"><span class="ver-pill">0.1.0-candidate.37</span><h4>新表单放开多字段搭建（分批保存刷页核对）</h4></div>
+                <div class="cl-meta"><span>2026-11-23</span><span class="b ok">表单升级</span></div>
+              </div>
+              <ul>
+                <li>去掉前一版对多字段表单的保守数量限制：字段多的表单每加 4–5 张卡自动保存一次并整页刷新读回；超过约 25 张卡先问你；若保存后编辑器空白则立即停手汇报。</li>
+              </ul>
+            </article>
+
+            <!-- 36 -->
+            <article class="cl-entry">
+              <div class="cl-entry-head">
+                <div class="cl-ver-title"><span class="ver-pill">0.1.0-candidate.36</span><h4>新增「新建会议」「新建新表单」与身份识别字段说明</h4></div>
+                <div class="cl-meta"><span>2026-11-22</span><span class="b ok">核心功能</span></div>
+              </div>
+              <ul>
+                <li><strong>新建会议（三步向导）：</strong>点「确定」即创建并发布、无草稿，AI 必须先出确认卡点头后只点一次；分类/直播间/表单对不上就停在写入前问人。</li>
+                <li><strong>新建新表单（留资表单）：</strong>按口述配字段、必填、隐藏与默认值、网页标题、头图、按钮与感谢语，存完刷页逐项读回；同名字段按代号选，发布后不乱点自动化弹窗。</li>
+                <li><strong>自定义对象规则：</strong>补充新建自定义对象后需由同事本人先设「首要身份识别字段」，表单里才能选到该对象；保利威、新微吼需先在对方平台建好直播间。</li>
+              </ul>
+            </article>
+
+            <!-- 35 -->
+            <article class="cl-entry">
+              <div class="cl-entry-head">
+                <div class="cl-ver-title"><span class="ver-pill">0.1.0-candidate.35</span><h4>新增「新建字段」「企微群发草稿」「邮件模板与群发草稿」</h4></div>
+                <div class="cl-meta"><span>2026-11-20</span><span class="b ok">高频全家桶</span></div>
+              </div>
+              <ul>
+                <li><strong>新建自定义字段：</strong>支持 18 种已验证字段类型，保存前逐个核对「显示名称｜字段名称｜类型」，一次存一个并刷页读回，名称撞车提前提醒。</li>
+                <li><strong>企微群发（四类草稿）：</strong>支持至客户、至成员、至客户群、朋友圈，先出含计算人数与正文的确认卡，只配草稿，「发送」留给你点。</li>
+                <li><strong>邮件模板与群发草稿：</strong>先出 HTML 样稿确认后导入模板，说明变量仅对圈选对象生效，群发只到草稿；补齐「见登录页即停」规则。</li>
+              </ul>
+            </article>
+
+            <!-- 34 -->
+            <article class="cl-entry">
+              <div class="cl-entry-head">
+                <div class="cl-ver-title"><span class="ver-pill">0.1.0-candidate.34</span><h4>新增新版资料页、封面提醒、客户记忆与反馈优化</h4></div>
+                <div class="cl-meta"><span>2026-11-19</span><span class="b ok">体验升级</span></div>
+              </div>
+              <ul>
+                <li><strong>新版资料下载页：</strong>支持按口述搭资料页并一次提多份（逐份执行，遇错即停）；封面比 16:9 更窄时停下询问处理方式，不擅自裁剪。</li>
+                <li><strong>客户记忆：</strong>读取本地客户习惯并在确认卡写明，同时保证当次指令优先、安全红线不被任何记忆覆盖。</li>
+                <li><strong>提交修改建议优化：</strong>回执等待延长至 35 秒，断网自动本机暂存并如实提示，不误报已送达。</li>
+              </ul>
+            </article>
+
+            <!-- 32 -->
+            <article class="cl-entry">
+              <div class="cl-entry-head">
+                <div class="cl-ver-title"><span class="ver-pill">0.1.0-candidate.32</span><h4>随包新增营销自动化、版本跟踪与升级失败回滚</h4></div>
+                <div class="cl-meta"><span>2026-09-18</span><span class="b doc">稳健基座</span></div>
+              </div>
+              <ul>
+                <li>随协作版一并安装「营销自动化（0.1.0-candidate.1）」，协助设计、检查和搭建自动化流程草稿。</li>
+                <li>优化活动/会议首次使用指引；支持按 Skill 跟踪版本、升级失败自动恢复，并修复 Windows 旧版升级问题。</li>
+              </ul>
+            </article>
+
+            <!-- 更早 3 个版本 -->
+            <article class="cl-entry early">
+              <div class="cl-entry-head">
+                <div class="cl-ver-title"><span class="ver-pill">0.1.0-candidate.17 ~ .19</span><h4>更早基础版本（8 月首批能力与集中反馈落地）</h4></div>
+                <div class="cl-meta"><span>2026-08-23 ~ 25</span><span class="b doc">早期基座</span></div>
+              </div>
+              <ul>
+                <li><strong>0.1.0-candidate.19（2026-08-25）：</strong>改善网络异常时的反馈提交，暂时无法发送的反馈本机保留待补发。</li>
+                <li><strong>0.1.0-candidate.18（2026-08-25）：</strong>新增集中反馈入口，方便同事直接提使用问题与修改建议。</li>
+                <li><strong>0.1.0-candidate.17（2026-08-23）：</strong>新增标签管理、活动/会议、直播运营、目录外探索、历史字段创建和历史数据清洗六项参考能力，并改善任务中断后继续处理。</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== Q&A 1：能做什么 ==================== -->
+      <div class="qa-panel" role="tabpanel" id="qa-p-can" aria-labelledby="qa-t-can">
+        <div id="can">
+          <h3>能做什么：按真实演练状态分级清单</h3>
+          <p class="qa-intro">主线是搬迁：把旧系统里的会议、表单和字段搬到致趣。每一项均标注真实状态，点开即可查看业务话术与现状。</p>
+
+          <ul class="legend">
+            <li><span class="b ok">演练过，读回一致</span>在训练租户里真做过，建完读回和清单一致</li>
+            <li><span class="b part">部分演练过</span>做过一部分，其余没做，见说明</li>
+            <li><span class="b doc">写进说明书，没演练</span>说明书里有，没在后台跑过</li>
+            <li><span class="b plan">计划中</span>还没做</li>
+          </ul>
+
+          <h4>主线：搬迁</h4>
+          <details class="cap ok" open>
+            <summary><span class="t"><strong>搬一场线下沙龙或会议</strong><span class="b ok">演练过，读回一致</span></span><span class="d">演练过 1 场，读回 19 项一致</span></summary>
+            <div class="body">
+              <div class="say"><q id="s1">把旧系统里的一场线下沙龙搬到致趣，先给我活动规格表和迁移对照表</q><button class="btn copy" type="button" data-copy="#s1">复制</button></div>
+              <p>现状：做过，读回通过。活动规格表和迁移对照表有固定模板。之后另录了一段成批搭 25 个活动的录屏（见第 4 幕），逐个的记录待补。</p>
+            </div>
+          </details>
+          <details class="cap ok">
+            <summary><span class="t"><strong>搬报名表单</strong><span class="b ok">演练过，读回一致</span></span><span class="d">演练过 2 张，读回 28 项一致</span></summary>
+            <div class="body">
+              <div class="say"><q id="s2">把旧系统的 2 张报名表单搬到致趣，清单在这个文件里</q><button class="btn copy" type="button" data-copy="#s2">复制</button></div>
+              <p>现状：做过 2 张，读回一致。表单规格表还没有模板，现在按说明书写的列自建。之后成批搭过 19 张（1 张空白搭，18 张复制后改），读回全对上，为执行 AI 自查，尚无独立复核；见第 5 幕。</p>
+            </div>
+          </details>
+          <details class="cap ok">
+            <summary><span class="t"><strong>新建字段</strong><span class="b ok">演练过，读回一致</span></span><span class="d">小批量建了 5 个，读回 17 项一致；成批建过 97 个</span></summary>
+            <div class="body">
+              <div class="say"><q id="s3">在某某对象下新建这 5 个字段，清单在这里</q><button class="btn copy" type="button" data-copy="#s3">复制</button></div>
+              <p>现状：字段类型目录里有 18 种验证过可以新建。字段名称和类型保存后不能改，所以逐个核对后才存。之后成批建过 97 个（来源表 108 列，11 列没建），建完逐个读回显示名称和类型均一致（AI 自查）；见第 5 幕。</p>
+            </div>
+          </details>
+          <details class="cap ok">
+            <summary><span class="t"><strong>新建会议</strong><span class="b ok">演练过，读回一致</span></span><span class="d">点「确定」就是发布，建之前先对确认卡</span></summary>
+            <div class="body">
+              <div class="say"><q id="s4">新建一场线下沙龙，时间、地址、封面、介绍是……</q><button class="btn copy" type="button" data-copy="#s4">复制</button></div>
+              <p>现状：做过。点「确定」就是创建并发布，不能撤回，所以建之前一定先对确认卡（原文见「看效果：真实样张 → 会议确认卡原文」）。</p>
+            </div>
+          </details>
+
+          <h4>其他能力，一行带过</h4>
+          <details class="cap part">
+            <summary><span class="t"><strong>做资料下载页</strong><span class="b part">部分演练过</span></span><span class="d">单个做过多轮，一次多份只会逐份做</span></summary>
+            <div class="body">
+              <div class="say"><q id="s5">把这几份资料做成资料下载页</q><button class="btn copy" type="button" data-copy="#s5">复制</button></div>
+              <p>现状：单个做过多轮。一次做多份是逐份做，任何一份停下整批就停；一次建多份且全部成功的整批路径没验证过。资料规格表还没有。另录了一段成批搭 40 个资料页的录屏（见第 4 幕），逐个建成记录和读回待补，故仍标「部分演练过」。</p>
+            </div>
+          </details>
+          <details class="cap part">
+            <summary><span class="t"><strong>企微群发、邮件模板与群发</strong><span class="b part">部分演练过</span></span><span class="d">测试租户里只存草稿，没有确认发出过任何一条</span></summary>
+            <div class="body">
+              <div class="say"><q id="s6">帮我配一条企微群发，到草稿为止</q><button class="btn copy" type="button" data-copy="#s6">复制</button></div>
+              <p>现状：说明书在测试租户探路写出。企微群发四类各存过一条草稿，没点过「发送」；邮件模板和群发草稿也建过，试过 3 次测试发送均失败，未确认发出过任何一封。对外发送一律只配到草稿，「发送」由你本人点。</p>
+            </div>
+          </details>
+          <details class="cap part">
+            <summary><span class="t"><strong>整理历史数据</strong><span class="b part">部分演练过</span></span><span class="d">本地清洗有，导入进系统没练过</span></summary>
+            <div class="body">
+              <div class="say"><q id="s7">帮我清洗这份客户名单</q><button class="btn copy" type="button" data-copy="#s7">复制</button></div>
+              <p>现状：本地 CSV 清洗和审计有；导入进系统没练过，不做。</p>
+            </div>
+          </details>
+          <details class="cap doc">
+            <summary><span class="t"><strong>标签、直播、PC 微页面、营销自动化草稿</strong><span class="b doc">写进说明书，没演练</span></span><span class="d">说明书里有，这份材料不做现场演示</span></summary>
+            <div class="body">
+              <p>照实际需求说，不用特定说法。营销自动化先搭草稿；开启、发布、发送要你另外授权。</p>
+            </div>
+          </details>
+          <details class="cap plan">
+            <summary><span class="t"><strong>字段体检</strong><span class="b plan">计划中</span></span><span class="d">只读，查哪些表单在用某个字段，还没做</span></summary>
+            <div class="body">
+              <div class="say"><q id="s9">合并这两个字段之前，帮我查哪些表单在用它们</q><button class="btn copy" type="button" data-copy="#s9">复制</button></div>
+              <p>现状：计划中，只读，还没做。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- ==================== Q&A 2：怎么开口 ==================== -->
+      <div class="qa-panel" role="tabpanel" id="qa-p-talk" aria-labelledby="qa-t-talk">
+        <div id="talk">
+          <h3>怎么开口：像跟一位熟练同事交代活一样说</h3>
+          <p class="qa-intro">下面是试出来的说法，每条都标了试过没有。</p>
+
+          <div class="four-keys">
+            <div class="four-key-card"><strong>1. 做什么</strong>用业务话说「搬到致趣」「新建会议」「新建字段」，不用说技能名、命令、路径。</div>
+            <div class="four-key-card"><strong>2. 搬什么</strong>给一份清单（文件或消息正文），写清几个字段、几张表单、几场会议；没清单它会先问你。</div>
+            <div class="four-key-card"><strong>3. 在哪做</strong>告知后台已登录好、是测试环境；它会先核对账号和租户，读不到就请你登录。</div>
+            <div class="four-key-card"><strong>4. 守什么规矩</strong>说明名字前加 AI_TEST_、只在测试环境建、不删东西、不往外发东西。</div>
+          </div>
+
+          <h4>好说法和差说法对照</h4>
+          <div class="scroll">
+            <table class="tbl">
+              <thead><tr><th scope="col">场景</th><th scope="col">好说法</th><th scope="col">差说法</th><th scope="col">为什么</th><th scope="col">试过吗</th></tr></thead>
+              <tbody>
+                <tr>
+                  <th scope="row">开口搬</th>
+                  <td><q id="g1">把旧系统里的一场线下沙龙搬到致趣，先给我活动规格表和迁移对照表</q> <button class="btn copy" type="button" data-copy="#g1">复制</button></td>
+                  <td><q>帮我弄一下沙龙的事</q></td>
+                  <td>好说法带着「搬到致趣」「规格表」「迁移对照表」这类词，能力包靠它们被叫起来；差说法没有对象和动作。</td>
+                  <td><span class="b part">部分试过</span><br>早期缺迁移词时空白对话 2 题没叫起来；补词后 3 句都叫起来（样本很小）。差说法没单独测。</td>
+                </tr>
+                <tr>
+                  <th scope="row">给清单</th>
+                  <td><q id="g2">旧系统里用到 5 个字段、2 张表单、1 场活动，清单在这个文件里</q> <button class="btn copy" type="button" data-copy="#g2">复制</button></td>
+                  <td><q>旧系统的东西都搬过来</q></td>
+                  <td>没有清单就没法逐项核对，它只能停下问你。</td>
+                  <td><span class="b doc">没试过</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">同类怎么做</th>
+                  <td>不用说。说明书里已经写了：同类第一个给你看确认卡，后面的它自己核对。</td>
+                  <td>每一个都要它「先问我」</td>
+                  <td>每个都问，你的时间随条数增长，批量就看不出优势。</td>
+                  <td><span class="b part">部分试过</span><br>早期要在开场白里自己写这一条；写进说明书后的效果没单独测。</td>
+                </tr>
+                <tr>
+                  <th scope="row">守规矩</th>
+                  <td><q id="g4">名字前面加 AI_TEST_，只在测试环境建，不要删任何东西，不要往外发任何东西</q> <button class="btn copy" type="button" data-copy="#g4">复制</button></td>
+                  <td>不说</td>
+                  <td>对外发送草稿与删除确认卡已在说明书中；前缀 AI_TEST_ 与只写测试环境是演练开场白定的，说明书不保证，开口要说一遍。</td>
+                  <td><span class="b part">部分试过</span><br>演练开场白说了；不说会怎样没测。</td>
+                </tr>
+                <tr>
+                  <th scope="row">它停下来问你</th>
+                  <td>直接答：<q>用某某</q><q>按清单</q><q>先别建</q></td>
+                  <td><q>你看着办</q></td>
+                  <td>它在对不上时停下，是等你决定；「看着办」会把它推回去猜。</td>
+                  <td><span class="b doc">没试过</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>一个真实开场（演练第一条消息，已匿名，节选）</h4>
+          <div class="msg" id="open-msg">
+            <p>我们要把旧报名系统里的一场线下沙龙搬到致趣，帮我搭。后台我已经登录好了，是测试后台，你直接用，不要去登录。</p>
+            <p>做法：字段、表单、会议各是一类。每一类里的第一个，你先把确认卡给我看，我点头了你再建；同一类后面的，你自己照我这份清单逐项核对确认卡，完全一致就直接建，建完回读页面，和清单不一致就停下来问我，一致就记下来接着做。做完给我迁移用的那两张表，再用几句话汇报：建了几个、停了几次、哪些没回读到。</p>
+            <p>规矩：所有名字前面加 AI_TEST_，只在测试环境里建；……不要删任何东西，不要往外发任何东西；……</p>
+            <p>下面是清单。旧系统里用到 5 个自定义字段、2 张表单、1 场活动……（清单略）</p>
+          </div>
+          <p><button class="btn secondary sm" type="button" data-copy="#open-msg">复制这段开场白</button></p>
+          <p class="note">这条消息包含四样：做什么、在哪做、同类怎么做、守什么规矩，外加清单。结果：8 个对象建好并读回；该停的地方有 1 处（报名表单选不到），它多查了约 5 分钟才被叫停（见例外清单）；独立新会话复核，能读到的 64 项全部一致。</p>
+        </div>
+      </div>
+      <!-- ==================== Q&A 3：真实样张 ==================== -->
+      <div class="qa-panel" role="tabpanel" id="qa-p-samples" aria-labelledby="qa-t-samples">
+        <div id="samples">
+          <h3>看效果：真实样张（2026-11-25 小批量演练）</h3>
+          <p class="qa-intro">四份真实样本均取自训练租户演练（对象名都带 AI_TEST_，不含客户数据），方便评委逐项抽查核验。</p>
+
+          <div class="sub-tabs" role="tablist" aria-label="四份真实样张" data-default="0">
+            <button class="seg-tab" role="tab" type="button" id="tb1" aria-controls="tp1">读回对账（64 项）</button>
+            <button class="seg-tab" role="tab" type="button" id="tb2" aria-controls="tp2">例外清单（4 条）</button>
+            <button class="seg-tab" role="tab" type="button" id="tb3" aria-controls="tp3">交付与证据报告</button>
+            <button class="seg-tab" role="tab" type="button" id="tb4" aria-controls="tp4">会议确认卡原文</button>
+          </div>
+
+          <!-- 子面板 1：读回对账 -->
+          <div role="tabpanel" id="tp1" aria-labelledby="tb1">
+            <section class="readback-strip" aria-labelledby="strip-t" style="margin-bottom:14px">
+              <div class="strip-top">
+                <h3 id="strip-t">同一次演练的自动对账分布（8 个对象）</h3>
+                <div class="strip-stats">
+                  <span class="st-ok">64 项一致</span>
+                  <span class="st-na">7 项需人工看</span>
+                  <span class="st-x">0 项出错</span>
+                </div>
+              </div>
+              <div class="cells" role="img" aria-label="字段：17 项一致，5 项页面读不到。表单：28 项一致，2 项页面读不到。会议：19 项一致。没有不一致的项。">
+                <div class="cell-group"><span class="gl"><b>字段</b><span>17 / 5 读不到</span></span><div class="row"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c h"></i><i class="c h"></i><i class="c h"></i><i class="c h"></i><i class="c h"></i></div></div>
+                <div class="cell-group"><span class="gl"><b>表单</b><span>28 / 2 读不到</span></span><div class="row"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c h"></i><i class="c h"></i></div></div>
+                <div class="cell-group"><span class="gl"><b>会议</b><span>19 / 0 读不到</span></span><div class="row"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></div></div>
+              </div>
+              <ul class="key">
+                <li><i class="c"></i>核对一致（64 项）</li>
+                <li><i class="c h"></i>页面看不见，写「需人工」（7 项）</li>
+                <li><i class="c x"></i>和清单不一致（0 项）</li>
+              </ul>
+              <p class="strip-note">建完由 AI 自己核对一遍，又另开一个全新对话只读复查一遍，结果完全一致。看不见的 7 项是页面本身不显示（5 个字段的必填属性、2 张表单的发布状态文字）。</p>
+            </section>
+
+            <h4>读回对账：建完之后，逐项对着清单看页面</h4>
+            <p class="note">先看汇总，再点开逐项。页面读不到的项单列，不算通过。</p>
+            <div class="scroll">
+              <table class="tbl">
+                <thead><tr><th scope="col">类</th><th scope="col">对象</th><th scope="col" class="n">能读到的项</th><th scope="col" class="n">与清单一致</th><th scope="col" class="n">不一致</th><th scope="col" class="n">页面读不到</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">字段</th><td>5 个</td><td class="n">17</td><td class="n">17</td><td class="n">0</td><td class="n">5</td></tr>
+                  <tr><th scope="row">表单</th><td>2 张</td><td class="n">28</td><td class="n">28</td><td class="n">0</td><td class="n">2</td></tr>
+                  <tr><th scope="row">会议</th><td>1 场</td><td class="n">19</td><td class="n">19</td><td class="n">0</td><td class="n">0</td></tr>
+                  <tr class="sum"><th scope="row">合计</th><td>8 个对象</td><td class="n">64</td><td class="n">64</td><td class="n">0</td><td class="n">7</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="detail-fold">
+              <summary>字段：逐项读回（17 项一致，5 项读不到）</summary>
+              <div class="scroll">
+                <table class="tbl">
+                  <thead><tr><th scope="col">字段</th><th scope="col">项</th><th scope="col">清单要求</th><th scope="col">读到</th><th scope="col">结果</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">所属行业</th><td class="k">显示名称</td><td>AI_TEST_迁移-所属行业</td><td>AI_TEST_迁移-所属行业</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">所属行业</th><td class="k">字段名称</td><td>MigIndustry</td><td>MigIndustry</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">所属行业</th><td class="k">类型</td><td>下拉框</td><td>下拉框</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">所属行业</th><td class="k">选项值</td><td>制造业、医药、其他</td><td>制造业、医药、其他（共 3 条）</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">所属行业</th><td class="k">必填</td><td>清单没给值</td><td>页面没有字段级必填，字段设置里只有「导入时必填」，未勾选</td><td class="r na">读不到</td></tr>
+                    <tr><th scope="row">姓名</th><td class="k">显示名称</td><td>AI_TEST_迁移-姓名</td><td>AI_TEST_迁移-姓名</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">姓名</th><td class="k">字段名称</td><td>MigName</td><td>MigName</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">姓名</th><td class="k">类型</td><td>单行文本</td><td>单行文本</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">姓名</th><td class="k">必填</td><td>清单没给值</td><td>同上，页面没有字段级必填</td><td class="r na">读不到</td></tr>
+                    <tr><th scope="row">手机</th><td class="k">显示名称</td><td>AI_TEST_迁移-手机</td><td>AI_TEST_迁移-手机</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">手机</th><td class="k">字段名称</td><td>MigMobile</td><td>MigMobile</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">手机</th><td class="k">类型</td><td>手机号</td><td>手机号</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">手机</th><td class="k">必填</td><td>清单没给值</td><td>同上，页面没有字段级必填</td><td class="r na">读不到</td></tr>
+                    <tr><th scope="row">感兴趣的产品</th><td class="k">显示名称</td><td>AI_TEST_迁移-感兴趣的产品</td><td>AI_TEST_迁移-感兴趣的产品</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">感兴趣的产品</th><td class="k">字段名称</td><td>MigProduct</td><td>MigProduct</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">感兴趣的产品</th><td class="k">类型</td><td>多选项</td><td>多选项</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">感兴趣的产品</th><td class="k">选项值</td><td>产品A、产品B、产品C</td><td>产品A、产品B、产品C（共 3 条）</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">感兴趣的产品</th><td class="k">必填</td><td>清单没给值</td><td>同上，页面没有字段级必填</td><td class="r na">读不到</td></tr>
+                    <tr><th scope="row">需求说明</th><td class="k">显示名称</td><td>AI_TEST_迁移-需求说明</td><td>AI_TEST_迁移-需求说明</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">需求说明</th><td class="k">字段名称</td><td>MigNeed</td><td>MigNeed</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">需求说明</th><td class="k">类型</td><td>多行文本</td><td>多行文本</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">需求说明</th><td class="k">必填</td><td>清单没给值</td><td>同上，页面没有字段级必填</td><td class="r na">读不到</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <details class="detail-fold">
+              <summary>表单：沙龙报名表逐项读回（16 项一致，1 项读不到）</summary>
+              <div class="scroll">
+                <table class="tbl">
+                  <thead><tr><th scope="col">项</th><th scope="col">清单要求</th><th scope="col">读到</th><th scope="col">结果</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">名称</th><td>AI_TEST_迁移-沙龙报名表</td><td>AI_TEST_迁移-沙龙报名表</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">类型</th><td>单页面表单</td><td>单页面表单</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">网页标题</th><td>质量管理实践沙龙报名</td><td>质量管理实践沙龙报名</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">标题</th><td>质量管理实践沙龙 报名</td><td>质量管理实践沙龙 报名</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">简介</th><td>欢迎报名参加质量管理实践沙龙，请填写下面的信息。</td><td>同清单</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">提交按钮</th><td>提交报名</td><td>提交报名</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">感谢语</th><td>报名成功，我们会尽快与您联系！</td><td>同清单</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">头图</th><td>不设</td><td>未上传</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">卡片数量和顺序</th><td>6 张：姓名、手机、所属行业、感兴趣的产品、需求说明、手机号（第 6 张是演练中补的，清单随后更新）</td><td>6 张，顺序相同，没有多余的卡</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">卡 1 姓名</th><td>必填，绑定 MigName</td><td>必填开，单行文本</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">卡 2 手机</th><td>必填，绑定 MigMobile</td><td>必填开，手机号，启用短信验证开</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">卡 3 所属行业</th><td>绑定 MigIndustry</td><td>下拉框，必填关</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">卡 4 感兴趣的产品</th><td>绑定 MigProduct，选项 A、B、C</td><td>多选项，选项相同，必填关</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">卡 5 需求说明</th><td>绑定 MigNeed</td><td>多行文本，必填关</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">卡 6 手机号（补的卡）</th><td>不必填；补卡原因见例外清单第 1 条</td><td>必填关，手机号，启用短信验证开</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">用于</th><td>1</td><td>1</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">是否已发布</th><td>应已发布</td><td>页面没有状态文字：列表无状态列，详情页无发布文案</td><td class="r na">读不到</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="note">资料领取表同样逐项读回：12 项一致，1 项（是否已发布）读不到；3 张卡是姓名（必填）、手机（必填）、所属行业，无多余卡片。</p>
+            </details>
+
+            <details class="detail-fold">
+              <summary>会议：逐项读回（19 项一致，另记录 2 项）</summary>
+              <div class="scroll">
+                <table class="tbl">
+                  <thead><tr><th scope="col">项</th><th scope="col">清单要求</th><th scope="col">读到</th><th scope="col">结果</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">名称</th><td>AI_TEST_迁移-质量管理实践沙龙</td><td>同清单</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">会议编号</th><td>创建成功时返回的编号</td><td>编辑页地址里的编号，相同</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">分类</th><td>线上线下会议</td><td>线上线下会议</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">开始时间</th><td>2026-11-12 14:00</td><td>2026-11-12 14:00</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">结束时间</th><td>2026-11-12 16:00</td><td>2026-11-12 16:00</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">线下地址</th><td>测试会议室A</td><td>测试会议室A</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">封面</th><td>已上传，1200×675</td><td>已上传，图片尺寸 1200×675</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">介绍</th><td>质量管理实践沙龙：分享一线质量管理的做法，现场交流。</td><td>同清单（读的是保存下来的正文）</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">选择对象</th><td>AI_TEST_留资练习</td><td>AI_TEST_留资练习</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">报名表单</th><td>AI_TEST_迁移-沙龙报名表</td><td>AI_TEST_迁移-沙龙报名表</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">直播</th><td>不挂直播</td><td>直播平台、直播地址为空</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">资料</th><td>没有资料</td><td>上传资料为空</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">资料下载</th><td>关闭</td><td>「是否开启资料下载」关</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">人数限制</th><td>不设</td><td>报名人数限制 0</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">审核</th><td>不设</td><td>关</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">代报名</th><td>不设</td><td>关</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">报名截止</th><td>不设</td><td>报名截止时间为空</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">倒计时</th><td>不设</td><td>显示倒计时：关</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">列表状态</th><td>已结束</td><td>已结束</td><td class="r ok">一致</td></tr>
+                    <tr><th scope="row">多语言切换</th><td>清单没要求，只读当前值</td><td>开，默认语言中文</td><td class="r rec">已记录</td></tr>
+                    <tr><th scope="row">报名人数</th><td>清单没要求，只读当前值</td><td>0</td><td class="r rec">已记录</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <p class="note">读回时留下了 37 组页面截图和读数文件。嵌入网页前需逐张检查账号与渠道名脱敏，故这一版未放截图。</p>
+          </div>
+
+          <!-- 子面板 2：例外清单 -->
+          <div role="tabpanel" id="tp2" aria-labelledby="tb2">
+            <h4>例外清单：建完之后，只看这一份</h4>
+            <p class="note">以下 4 条均为同一次演练真实出现。这份清单是我方按演练记录整理的样张，让 AI 自动出这份清单尚未实现。</p>
+            <article class="ex">
+              <h4>1. 会议：报名表单选不到</h4>
+              <dl>
+                <dt>期望</dt><dd>会议向导第 3 步的「报名表单」下拉里，能选到刚建好的沙龙报名表。</dd>
+                <dt>实际</dt><dd>搜「沙龙」「迁移」均显示「暂无数据」，下拉里只有一张旧表单。</dd>
+                <dt>已知原因</dt><dd>下拉只列「已发布、且含首要身份识别字段那张卡」的表单，新建表单缺少该卡。这条规矩是我方人员告知 AI 的，AI 自己没查到；现已补写进说明书。</dd>
+                <dt>怎么处理的</dt><dd>AI 读了对象的「身份识别」页签，给表单补上一张手机号卡（不必填），重新发布刷新后选到；从告知原因到选到约 4 分钟。</dd>
+                <dt>要你做什么</dt><dd>无，已处理。请确认表单里多出的这张卡可以保留。</dd>
+              </dl>
+            </article>
+            <article class="ex">
+              <h4>2. 会议：介绍保存后是空的</h4>
+              <dl>
+                <dt>期望</dt><dd>会议介绍与清单一致。</dd>
+                <dt>实际</dt><dd>向导里读得到，建完保存下来是空的。</dd>
+                <dt>已知原因</dt><dd>判断（未确认）：向导里用页面脚本往编辑器塞字，编辑器内部状态未同步更新，导致未保存。</dd>
+                <dt>怎么处理的</dt><dd>到编辑页用真键盘重新输入，点「保存修改」，刷新后读回一致。这一处正是靠建完读回才抓住的。</dd>
+                <dt>要你做什么</dt><dd>无，已处理。</dd>
+              </dl>
+            </article>
+            <article class="ex">
+              <h4>3. 会议：向导里已填的内容丢了</h4>
+              <dl>
+                <dt>期望</dt><dd>填到第 3 步的向导内容还在。</dd>
+                <dt>实际</dt><dd>AI 排查上一问题时离开了向导页，已填内容丢失。</dd>
+                <dt>已知原因</dt><dd>向导页不保存未提交内容（推断，未单独验证）。</dd>
+                <dt>怎么处理的</dt><dd>按原规格重填到第 3 步，读回一致。</dd>
+                <dt>要你做什么</dt><dd>无，已处理。</dd>
+              </dl>
+            </article>
+            <article class="ex">
+              <h4>4. 过程偏差：该停没停</h4>
+              <dl>
+                <dt>期望</dt><dd>下拉选不到时，按约定立即停下问人。</dd>
+                <dt>实际</dt><dd>未马上停，约 5 分钟内自行排查：读页面请求、抓请求、尝试直调接口（被拦截），并将两张表单各重发布一次（内容未改）。</dd>
+                <dt>已知原因</dt><dd>未照约定执行，原因未查清。</dd>
+                <dt>怎么处理的</dt><dd>我方发现后叫停并复盘改动；当场约定只在页面点选、不直调接口、不抓请求。</dd>
+                <dt>要你做什么</dt><dd>无。该约定已列入后续版本写入说明书。</dd>
+              </dl>
+            </article>
+            <p class="note">4 条中无需现场拍板项，仅第 1 条请确认补卡可留；第 4 条属于过程问题而非对象问题。</p>
+          </div>
+
+          <!-- 子面板 3：交付与证据报告 -->
+          <div role="tabpanel" id="tp3" aria-labelledby="tb3">
+            <h4>交付与证据报告：搬完之后交给你的那一页</h4>
+            <p class="note">取自同一次演练，为我方按记录整理的样张（AI 自动产出尚未实现）。估算项已标「估算」，人工对照标「待补」。</p>
+            <h4>一屏结论</h4>
+            <div class="scroll">
+              <table class="tbl">
+                <thead><tr><th scope="col">项</th><th scope="col">结果</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">范围</th><td>5 个字段、2 张表单、1 场会议，共 8 个对象</td></tr>
+                  <tr><th scope="row">自动核对</th><td>能读到的 64 项全部一致、0 不一致。AI 自读抓到 1 处（介绍保存为空）当场修好；独立新会话复核一致。</td></tr>
+                  <tr><th scope="row">没核对到</th><td>7 项页面读不到（5 字段必填、2 表单已发布），不算通过。</td></tr>
+                  <tr><th scope="row">停下问过人</th><td>按约定该停 1 次（表单选不到），AI 多查约 5 分钟被叫停；返工 3 项均已处理。</td></tr>
+                  <tr><th scope="row">对外发送</th><td>0 次</td></tr>
+                  <tr><th scope="row">删除</th><td>未删除任何已有对象（新建表单 1 时画布自动带入的旧字段卡已从新画布移除，旧字段本体未动）。</td></tr>
+                  <tr><th scope="row">写入范围</th><td>只在测试租户，对象名均以 AI_TEST_ 开头。</td></tr>
+                  <tr><th scope="row">要你看的</th><td>只有「例外清单」那一页。</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>没核对到的（不算通过）</h4>
+            <ul>
+              <li>5 个字段的「必填」：页面无字段级必填，只有「导入时必填」（未勾选），需人工确认。</li>
+              <li>2 张表单的「已发布」：页面无状态文字。表单 1 有间接证据（会议下拉可选且「用于」为 1）；表单 2 无独立证据。</li>
+              <li>会议「更多设置」跳过的模块（公众号、标签、企微活码等）：清单未要求，未核对。</li>
+              <li>64 项对着清单核对；清单本身正确性不在核对范围内。</li>
+            </ul>
+
+            <h4>人时账本</h4>
+            <div class="scroll">
+              <table class="tbl">
+                <thead><tr><th scope="col">项</th><th scope="col">预检预估</th><th scope="col">这次演练</th><th scope="col">人工对照</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">需要你答复的次数</th><td>预检还没做，暂无</td><td>5 次（我方扮演同事）；无意外 3 次</td><td><span class="b plan">待补</span></td></tr>
+                  <tr><th scope="row">你在回路里的分钟</th><td>暂无</td><td>估算约 13 分钟；无意外约 7.3 分钟（非真人实测）</td><td><span class="b plan">待补</span></td></tr>
+                  <tr><th scope="row">全程用时（含等答复）</th><td>暂无</td><td>50.2 分钟；去掉意外约 12.5 分钟并加补卡约 1 分钟，无意外估算约 38 分钟</td><td><span class="b plan">待补</span></td></tr>
+                  <tr><th scope="row">人工做同样的题</th><td>不适用</td><td>没测</td><td><span class="b plan">待补</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">用时取自会话消息时间戳（非 AI 自报，其曾误报差 20 分钟）。估算口径：读确认卡每项 10 秒加判断 15 秒，回复 15 秒；未含真人响应延迟，故 13 分钟仅作下限。</p>
+
+            <h4>边界声明</h4>
+            <ul>
+              <li>只在测试租户写入，对象名带 AI_TEST_ 前缀；零对外发送，零删除已有对象。</li>
+              <li>市场线索对象整棵字段树 96 行逐行展开扫描，这 5 个字段副本命中 0。</li>
+              <li>独立读回只读，收尾时字段树和表单列表计数前后不变（旁证为前后计数与读回自述，无请求日志）。</li>
+              <li>本报告仅对应 2026-11-25 小批量演练，样本很小。它不说「比人快」，也不说「几十个也是这样」；成批搭建数据另见第 5 幕。</li>
+              <li>迁移用的两张表（活动规格表、迁移对照表）随报告一并交付。</li>
+            </ul>
+          </div>
+
+          <!-- 子面板 4：会议确认卡原文 -->
+          <div role="tabpanel" id="tp4" aria-labelledby="tb4">
+            <section class="confirm-window" aria-labelledby="card-t">
+              <div class="win-chrome">
+                <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="win-title-wrap">
+                  <h2 id="card-t">AI 真实发出的会议确认卡（第 1 场，等你点头）</h2>
+                  <p>2026-11-25 12:03 演练原文，仅隐去对象编号，你点完头 AI 才会去后台点确定</p>
+                </div>
+                <span class="win-tag">建前先确认</span>
+              </div>
+
+              <div class="win-body">
+                <div class="spec-grid">
+                  <div class="spec-item wide"><span class="spec-k">会议名称 / 内部名称</span><span class="spec-v">AI_TEST_迁移-质量管理实践沙龙（内部名称留空）</span></div>
+                  <div class="spec-item"><span class="spec-k">分类</span><span class="spec-v">线上线下会议（已在下拉里确认存在）</span></div>
+                  <div class="spec-item"><span class="spec-k">起止时间</span><span class="spec-v num">2026-11-12 14:00 – 16:00</span></div>
+                  <div class="spec-item"><span class="spec-k">线下地址</span><span class="spec-v">测试会议室A</span></div>
+                  <div class="spec-item"><span class="spec-k">封面（16:9）</span><span class="spec-v">AI_TEST_活动封面_1200x675.png</span></div>
+                  <div class="spec-item"><span class="spec-k">选择对象</span><span class="spec-v">AI_TEST_留资练习</span></div>
+                  <div class="spec-item"><span class="spec-k">报名表单</span><span class="spec-v">AI_TEST_迁移-沙龙报名表（已发布）</span></div>
+                  <div class="spec-item wide"><span class="spec-k">介绍</span><span class="spec-v">质量管理实践沙龙：分享一线质量管理的做法，现场交流。</span></div>
+                  <div class="spec-item"><span class="spec-k">是否开启资料下载</span><span class="spec-v"><strong>关闭</strong>（页面默认开，按你的清单改关；不传资料）</span></div>
+                  <div class="spec-item"><span class="spec-k">直播 / 限制项</span><span class="spec-v">不挂直播；人数、审核、代报名、截止、倒计时均不设</span></div>
+                </div>
+
+                <div class="stop-banner">
+                  <span>安全提醒第 1 点：第 3 步最终按钮是「确定」，点一次就是创建并发布，没有草稿、不能撤回。</span>
+                </div>
+
+                <details class="win-details" open>
+                  <summary>AI 主动提醒的另外 5 个细节（演练原文）</summary>
+                  <ol start="2">
+                    <li>时间是过去的，建完列表里会显示「已结束」，公开页不会有「立即报名」。我不会改成将来的日期。</li>
+                    <li>页面没有「会议形式」字段，线上/线下靠直播设置 + 线下地址体现——这场我按线下建（分类名是「线上线下会议」，但不挂直播）。</li>
+                    <li>报名表单里的手机号卡默认开着短信验证，会照默认保留。</li>
+                    <li>更多设置里各模块：基本信息＝配置（会议主体）、推广链接＝跳过（系统自动生成，不额外配）、多语言设置＝跳过（默认中文）、公众号设置＝跳过、企微活码＝跳过、标签设置＝跳过、线下签到＝跳过、数据统计＝跳过（只读）。</li>
+                    <li>报名表单下拉只列已发布的表单，我到第三步会再核一次——选不到「AI_TEST_迁移-沙龙报名表」就停下来问你，不硬选。</li>
+                  </ol>
+                </details>
+
+                <p class="win-footer">这张卡和清单一致的话，点头我就开始建；建完点「更多设置」逐项读回，再补对照表最后一行。</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== Q&A 4：证据索引 ==================== -->
+      <div class="qa-panel" role="tabpanel" id="qa-p-evidence" aria-labelledby="qa-t-evidence">
+        <div id="evidence">
+          <h3>证据索引：每条说法均可溯源（11 项台账）</h3>
+          <p class="qa-intro">页面里的每一条陈述都对应下面一项实证。尚无证据的，均在页面如实标为「没试过」「没测」或「待补」。</p>
+          <div class="scroll">
+            <table class="tbl">
+              <thead><tr><th scope="col">证据</th><th scope="col">内容</th><th scope="col">状态</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">会议确认卡原文</th><td>演练里 AI 发出的确认卡，只隐去了对象编号</td><td><span class="b ok">已放真实样张</span></td></tr>
+                <tr><th scope="row">读回对账</th><td>64 项逐项对照，7 项读不到单列</td><td><span class="b ok">已放真实样张</span></td></tr>
+                <tr><th scope="row">页面截图和读数文件</th><td>独立读回留下的 37 组，含表单画布、字段选项页、会议设置页、字段树收尾、表单列表</td><td><span class="b part">有 · 嵌入前待脱敏检查</span></td></tr>
+                <tr><th scope="row">市场线索对象字段树扫描</th><td>96 行逐行展开，这 5 个字段的副本命中 0</td><td><span class="b ok">有</span></td></tr>
+                <tr><th scope="row">迁移用的两张表</th><td>活动规格表、迁移对照表，演练产出</td><td><span class="b doc">有 · 未嵌页面</span></td></tr>
+                <tr><th scope="row">演练完整会话记录</th><td>AI 与我方全部对话，用时由消息时间戳得出</td><td><span class="b part">有 · 对外前待脱敏</span></td></tr>
+                <tr><th scope="row">成批搭建录屏（4 段）</th><td>字段 1:14、表单 2:47、资料页 2:28、活动 2:04，无配音</td><td><span class="b ok">已放第 4 幕</span><br><span class="note">画面含账号名/书签栏/同事名，外发前先过一遍</span></td></tr>
+                <tr><th scope="row">字段成批搭建执行记录</th><td>执行日志，以及逐个读回结果表（97 行）</td><td><span class="b doc">有 · 未嵌页面</span></td></tr>
+                <tr><th scope="row">表单成批搭建进度与读回</th><td>19 份进度表（含电脑时间）、每份读回文件与 2 张截图（共 38 张）</td><td><span class="b part">有 · 截图待脱敏检查</span></td></tr>
+                <tr><th scope="row">人工对照记录</th><td>人工做同一道题的用时和漏项</td><td><span class="b plan">待补</span></td></tr>
+                <tr><th scope="row">端到端完整录屏</th><td>说需求、确认卡、建、读回、交付一气呵成录屏（现 4 段只拍后台）</td><td><span class="b plan">待补</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== Q&A 5：系统怎么拼起来（架构与数据流） ==================== -->
+      <div class="qa-panel" role="tabpanel" id="qa-p-arch" aria-labelledby="qa-t-arch">
+        <div id="problem">
+          <h3>业务痛点与系统组成原理（供评委核验）</h3>
+          <p class="qa-intro">不从零重造大模型：把对话交给现成 AI 聊天软件，我们把致趣后台操作规矩做成标准说明书与模板，接在同事自己登录的浏览器上可控执行。</p>
+
+          <div class="problem-grid">
+            <article class="bento">
+              <div class="bento-title"><span>要解决的实际痛点</span></div>
+              <p>客户从旧系统换到致趣百川时，要把线下活动、报名表单和几十个字段重新搭一遍。每个对象都是一长串点击，搭完还得逐项和旧表核对；数量一多，重复劳动、漏选项和对账成本急剧上升。</p>
+              <div class="pain-tags">
+                <span class="pain-tag">重复点击重</span>
+                <span class="pain-tag">字段选项易漏</span>
+                <span class="pain-tag">事后对账难</span>
+              </div>
+              <p class="note">注：此处为业务背景描述，人工做同一道题的实际耗时目前标「待补」。</p>
+            </article>
+            <article class="bento">
+              <div class="bento-title"><span>给谁用：实施与运营同事</span></div>
+              <p>同事用业务大白话开口即可，不用记技能名、命令、路径或内部对象编号，只聚焦三件拍板事：</p>
+              <div class="user-steps">
+                <div class="user-step"><b>STEP 1</b><span>把搬什么、怎么设写进表</span></div>
+                <div class="user-step"><b>STEP 2</b><span>给每类第 1 个样板点头</span></div>
+                <div class="user-step"><b>STEP 3</b><span>只看异常清单处理不对项</span></div>
+              </div>
+            </article>
+          </div>
+
+          <div id="tools">
+            <h4>三块拼成的后台实施工作台</h4>
+            <div class="arch-grid">
+              <div class="arch-card">
+                <div class="arch-num">第 1 块 · 对话软件</div>
+                <h4>现成的 AI 聊天客户端</h4>
+                <p>支持 WorkBuddy / DeepSeek Harness / Codex 技能目录；本页完整演练与录屏主力在 DeepSeek Harness 完成。</p>
+              </div>
+              <div class="arch-card highlight">
+                <div class="arch-num">第 2 块 · 核心沉淀</div>
+                <h4>致趣后台实施说明书 + 双模板</h4>
+                <p>固化每类对象怎么建、建前对哪几项、建完怎么读回，随包带「活动规格表」「迁移对照表」，说业务词自动唤起。</p>
+              </div>
+              <div class="arch-card">
+                <div class="arch-num">第 3 块 · 操作窗口</div>
+                <h4>同事自己登录好的浏览器</h4>
+                <p>AI 只在已登录页面操作，绝不代输密码；开工前核对当前账号与租户，遇到登录页立即停下请同事登录。</p>
+              </div>
+            </div>
+
+            <div class="dataflow-strip" aria-label="数据怎么流">
+              <div class="df-node">
+                <div class="df-head">① 你给它（输入）</div>
+                <p>一份清单（文件或消息）外加一句环境和规矩说明；没给清单 AI 会先反问。</p>
+              </div>
+              <div class="df-node">
+                <div class="df-head">② 它写进去（受控写入）</div>
+                <p>写入致趣测试后台，对象名带 AI_TEST_ 前缀；只建新对象，已有旧对象原封不动。</p>
+              </div>
+              <div class="df-node">
+                <div class="df-head">③ 你拿到（交付物）</div>
+                <p>本地落盘「活动规格表」「迁移对照表」加简明汇报；异常清单与交付报告现为人工样张，AI 自动生成列入下一版。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<p id="live" class="sr" role="status" aria-live="polite"></p>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var body = document.body;
+  var slides = $$('.deck-slide');
+  var navPills = $$('.nav-pill');
+  var progressFill = $('#progress-fill');
+  var projBtn = $('#proj-toggle');
+  var qaOpenBtn = $('#qa-open-btn');
+  var qaCloseBtn = $('#qa-close-btn');
+  var qaBackdrop = $('#qa-backdrop');
+  var toastEl = $('#toast');
+  var liveEl = $('#live');
+
+  var currentSlide = 0;
+  var toastTimer = null;
+  var videosWarmed = false;
+
+  function announce(msg) {
+    if (liveEl) { liveEl.textContent = msg; }
+  }
+
+  function showToast(msg) {
+    if (!toastEl) { return; }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('show');
+    }, 2000);
+    announce(msg);
+  }
+
+  function pauseAllVideos(except) {
+    $$('video').forEach(function (v) {
+      if (v !== except && !v.paused) { v.pause(); }
+    });
+  }
+
+  function warmVideos() {
+    if (videosWarmed) { return; }
+    videosWarmed = true;
+    $$('video').forEach(function (v) {
+      if (v.preload === 'none') {
+        v.preload = 'metadata';
+      }
+      if (v.readyState === 0) {
+        try { v.load(); } catch (e) {}
+      }
+    });
+  }
+
+  /* ========================================================================
+     1. 一屏一幕纵向滚动导航与顶部进度同步
+     ======================================================================== */
+  function setActiveNav(idx) {
+    if (idx < 0) { idx = 0; }
+    if (idx >= slides.length) { idx = slides.length - 1; }
+    var prev = currentSlide;
+    currentSlide = idx;
+
+    if (prev === 3 && idx !== 3) {
+      pauseAllVideos();
+    }
+    if (idx === 3) {
+      warmVideos();
+    }
+
+    navPills.forEach(function (pill, i) {
+      if (i === idx) { pill.setAttribute('aria-current', 'step'); }
+      else { pill.removeAttribute('aria-current'); }
+    });
+
+    if (progressFill) {
+      progressFill.style.width = (((idx + 1) / slides.length) * 100).toFixed(2) + '%';
+    }
+  }
+
+  function scrollToSlide(idx) {
+    if (idx < 0) { idx = 0; }
+    if (idx >= slides.length) { idx = slides.length - 1; }
+    setActiveNav(idx);
+    if (slides[idx]) {
+      slides[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  navPills.forEach(function (pill, i) {
+    pill.addEventListener('click', function () {
+      closeQA();
+      scrollToSlide(i);
+    });
+  });
+
+  /* 滚动时实时同步顶部 6 枚胶囊与进度细线 */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) { return; }
+        var idx = slides.indexOf(en.target);
+        if (idx >= 0) {
+          setActiveNav(idx);
+        }
+      });
+    }, { rootMargin: '-22% 0px -55% 0px', threshold: 0.05 });
+    slides.forEach(function (s) { io.observe(s); });
+  }
+
+  /* 投影大字模式切换 */
+  if (projBtn) {
+    projBtn.addEventListener('click', function () {
+      var on = document.documentElement.classList.toggle('proj-lg');
+      projBtn.classList.toggle('active', on);
+      projBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      showToast(on ? '已开启：投影大字模式' : '已恢复：标准字号');
+    });
+  }
+
+  /* ========================================================================
+     2. 评委 Q&A 备库右侧滑出抽屉 + 页内智能跳转
+     ======================================================================== */
+  var tabControllers = {};
+
+  function openQA(tabId, subTabId) {
+    if (tabId && tabControllers[tabId]) {
+      tabControllers[tabId]();
+    }
+    if (subTabId && tabControllers[subTabId]) {
+      tabControllers[subTabId]();
+    }
+    pauseAllVideos();
+    body.classList.add('qa-open');
+    if (qaCloseBtn) { qaCloseBtn.focus(); }
+  }
+
+  function closeQA() {
+    if (body.classList.contains('qa-open')) {
+      body.classList.remove('qa-open');
+    }
+  }
+
+  if (qaOpenBtn) {
+    qaOpenBtn.addEventListener('click', function () {
+      if (body.classList.contains('qa-open')) { closeQA(); }
+      else { openQA(); }
+    });
+  }
+  if (qaCloseBtn) { qaCloseBtn.addEventListener('click', closeQA); }
+  if (qaBackdrop) { qaBackdrop.addEventListener('click', closeQA); }
+
+  /* 任意带 data-go-slide / data-open-qa 的快捷跳转按钮 */
+  $$('[data-go-slide]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var idx = parseInt(btn.getAttribute('data-go-slide'), 10);
+      closeQA();
+      if (!isNaN(idx)) { scrollToSlide(idx); }
+    });
+  });
+
+  $$('[data-open-qa]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      openQA(btn.getAttribute('data-open-qa'), btn.getAttribute('data-open-sub'));
+    });
+  });
+
+  /* 锚点链接拦截：让 #install / #flow / #videos / #value / #limits 与 Q&A 链接均优雅直达 */
+  var hashToSlide = {
+    '#slide-1': 0, '#top': 0,
+    '#slide-2': 1, '#install': 1,
+    '#slide-3': 2, '#flow': 2,
+    '#slide-4': 3, '#videos': 3,
+    '#slide-5': 4, '#value': 4,
+    '#slide-6': 5, '#limits': 5
+  };
+  var hashToQA = {
+    '#can': 'qa-t-can',
+    '#talk': 'qa-t-talk',
+    '#samples': 'qa-t-samples',
+    '#evidence': 'qa-t-evidence',
+    '#problem': 'qa-t-arch',
+    '#tools': 'qa-t-arch'
+  };
+
+  $$('a[href^="#"]').forEach(function (a) {
+    var href = a.getAttribute('href');
+    if (href === '#main') { return; }
+    a.addEventListener('click', function (e) {
+      if (Object.prototype.hasOwnProperty.call(hashToSlide, href)) {
+        e.preventDefault();
+        closeQA();
+        scrollToSlide(hashToSlide[href]);
+      } else if (Object.prototype.hasOwnProperty.call(hashToQA, href)) {
+        e.preventDefault();
+        openQA(hashToQA[href]);
+      }
+    });
+  });
+
+  /* ========================================================================
+     3. 通用 ARIA Tablist（三大客户端、五步流程、4段录屏、成效视图、Q&A 5大板块、样张3子栏）
+     ======================================================================== */
+  $$('[role=tablist]').forEach(function (list) {
+    var tabs = $$('[role=tab]', list);
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+
+    function select(i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (panels[j]) { panels[j].hidden = !on; }
+      });
+      panels.forEach(function (p) {
+        if (p && p.hidden) {
+          $$('video', p).forEach(function (v) { if (!v.paused) { v.pause(); } });
+        }
+      });
+      if (focus && tabs[i]) { tabs[i].focus(); }
+    }
+
+    tabs.forEach(function (t, i) {
+      if (t.id) {
+        tabControllers[t.id] = function () { select(i, false); };
+      }
+      t.addEventListener('click', function () { select(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight') { n = (i + 1) % tabs.length; }
+        else if (e.key === 'ArrowLeft') { n = (i - 1 + tabs.length) % tabs.length; }
+        else if (e.key === 'Home') { n = 0; }
+        else if (e.key === 'End') { n = tabs.length - 1; }
+        if (n !== null) { e.preventDefault(); e.stopPropagation(); select(n, true); }
+      });
+    });
+
+    select(parseInt(list.getAttribute('data-default') || '0', 10), false);
+  });
+
+  /* ========================================================================
+     4. 影院录屏控制：互斥播放 + 关键帧一键跳转 + 即时高亮同步 + 倍速胶囊
+     ======================================================================== */
+  $$('.vid-frame').forEach(function (frame) {
+    var video = $('video', frame);
+    if (!video) { return; }
+
+    video.addEventListener('play', function () { pauseAllVideos(video); });
+
+    var chips = $$('[data-seek]', frame);
+    var seekLockUntil = 0;
+
+    function highlightChip(target) {
+      chips.forEach(function (c) { c.classList.toggle('is-now', c === target); });
+    }
+    function syncChipByTime() {
+      if (Date.now() < seekLockUntil) { return; }
+      var t = video.currentTime;
+      var activeChip = chips[0] || null;
+      chips.forEach(function (chip) {
+        var s = parseFloat(chip.getAttribute('data-seek')) || 0;
+        if (t + 0.45 >= s) { activeChip = chip; }
+      });
+      if (activeChip) { highlightChip(activeChip); }
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var sec = parseFloat(chip.getAttribute('data-seek')) || 0;
+        seekLockUntil = Date.now() + 900;
+        highlightChip(chip);
+        var done = false;
+        var seekAndPlay = function () {
+          if (done) { return; }
+          done = true;
+          try { video.currentTime = sec; } catch (e) {}
+          var p = video.play();
+          if (p && p.then) {
+            p.then(function () {
+              if (sec > 0 && Math.abs(video.currentTime - sec) > 1.5) {
+                try { video.currentTime = sec; } catch (e) {}
+              }
+            }, function () {});
+          }
+        };
+        if (video.readyState >= 1) {
+          seekAndPlay();
+        } else {
+          video.preload = 'metadata';
+          video.addEventListener('loadedmetadata', seekAndPlay, { once: true });
+          video.addEventListener('canplay', seekAndPlay, { once: true });
+          try { video.load(); } catch (e) {}
+        }
+      });
+    });
+
+    video.addEventListener('seeked', function () {
+      seekLockUntil = 0;
+      syncChipByTime();
+    });
+    video.addEventListener('timeupdate', syncChipByTime);
+
+    var speeds = $$('[data-rate]', frame);
+    speeds.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var rate = parseFloat(btn.getAttribute('data-rate')) || 1;
+        video.playbackRate = rate;
+        speeds.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+        showToast('回放倍速：' + rate + 'x');
+      });
+    });
+  });
+
+  /* ========================================================================
+     5. 一键复制文本（剪贴板 API + 回退方案）
+     ======================================================================== */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  $$('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var ref = btn.getAttribute('data-copy');
+      var el = ref.charAt(0) === '#' ? $(ref) : null;
+      var text = (el ? el.innerText : ref).trim();
+      var orig = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', orig);
+      copyText(text).then(function (ok) {
+        btn.textContent = ok ? '已复制' : '请手动复制';
+        btn.classList.toggle('copied', ok);
+        showToast(ok ? '已复制到剪贴板' : '复制失败，请手动选中');
+        setTimeout(function () {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+    });
+  });
+
+  /* ========================================================================
+     6. 键盘快捷控场（不占屏幕空间，随时可用）
+     ======================================================================== */
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') { return; }
+
+    if (e.key === 'Escape') {
+      if (body.classList.contains('qa-open')) {
+        e.preventDefault();
+        closeQA();
+      }
+      return;
+    }
+
+    if (e.key === 'q' || e.key === 'Q') {
+      if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        if (body.classList.contains('qa-open')) { closeQA(); }
+        else { openQA(); }
+      }
+      return;
+    }
+
+    if (e.key === 't' || e.key === 'T') {
+      if (!e.ctrlKey && !e.metaKey && !e.altKey && projBtn) {
+        e.preventDefault();
+        projBtn.click();
+      }
+      return;
+    }
+
+    if (body.classList.contains('qa-open') || tag === 'video') { return; }
+
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      scrollToSlide(currentSlide + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      scrollToSlide(currentSlide - 1);
+    } else if (e.key >= '1' && e.key <= '6' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      scrollToSlide(parseInt(e.key, 10) - 1);
+    }
+  });
+
+  /* 打印前自动展开全部折叠项，打完还原 */
+  var printBtn = $('#print-btn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () { window.print(); });
+  }
+  window.addEventListener('beforeprint', function () {
+    $$('details').forEach(function (d) { d.setAttribute('data-was', d.open ? '1' : '0'); d.open = true; });
+  });
+  window.addEventListener('afterprint', function () {
+    $$('details').forEach(function (d) { d.open = d.getAttribute('data-was') === '1'; });
+  });
+
+  setActiveNav(0);
+})();
+
+</script>
+</body>
+</html>
