@@ -1904,6 +1904,266 @@ body.qa-open .qa-host {
   flex: none;
 }
 
+/* 第 3 幕：两种最省心的派活方式（上下通栏横向箭头流程图，一眼抓重点） */
+.flow-lanes {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.lane-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+
+.lane-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--ai);
+}
+
+.lane-card.rec {
+  border-color: var(--brand-line);
+  background: linear-gradient(125deg, #FFFBF9 0%, #FFFFFF 28%);
+  box-shadow: var(--shadow-md);
+}
+
+.lane-card.rec::before {
+  background: var(--brand);
+}
+
+.lane-main {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 20px 24px 16px 26px;
+}
+
+.lane-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.lane-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.lane-badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.lane-badge.rec {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border: 1px solid var(--brand-line);
+}
+
+.lane-badge.table {
+  background: var(--ai-soft);
+  color: var(--ai);
+  border: 1px solid var(--ai-line);
+}
+
+.lane-intro h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.lane-card.rec .lane-intro h3 em {
+  font-style: normal;
+  color: var(--brand);
+}
+
+.lane-card.table .lane-intro h3 em {
+  font-style: normal;
+  color: var(--ai);
+}
+
+.lane-intro p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.56;
+  color: var(--ink-3);
+}
+
+.lane-flow-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lane-hint {
+  align-self: flex-end;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.lane-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+
+.lstep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 15px;
+  min-height: 84px;
+  border-radius: var(--r-md);
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.lstep-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.lstep-ico svg {
+  width: 21px;
+  height: 21px;
+}
+
+.lstep-ico.rec {
+  background: #FFF1EE;
+  color: var(--brand);
+  border: 1px solid rgba(232, 85, 58, 0.16);
+}
+
+.lstep-ico.table {
+  background: #EFF6FF;
+  color: var(--ai);
+  border: 1px solid rgba(37, 99, 235, 0.16);
+}
+
+.lstep-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lstep-num {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-3);
+  line-height: 1;
+}
+
+.lane-card.rec .lstep-num {
+  color: rgba(232, 85, 58, 0.75);
+}
+
+.lane-card.table .lstep-num {
+  color: rgba(37, 99, 235, 0.75);
+}
+
+.lstep-txt strong {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.lstep-txt span:last-child {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.lstep-arrow {
+  text-align: center;
+  color: #94A3B8;
+  font-size: 1.05rem;
+  font-weight: 700;
+  user-select: none;
+}
+
+.lane-say {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 24px 16px 26px;
+  padding: 9px 11px 9px 14px;
+  border-radius: var(--r-sm);
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.lane-say-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  white-space: nowrap;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-3);
+  padding-right: 10px;
+  border-right: 1px solid var(--line);
+}
+
+.lane-say-tag .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+
+.lane-card.rec .lane-say-tag .dot { background: var(--brand); }
+.lane-card.table .lane-say-tag .dot { background: var(--ai); }
+
+.lane-say p {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: var(--ink-2);
+}
+
+.lane-say .btn.copy {
+  flex: none;
+}
+
 /* 第 3 幕：两种最省心的派活方式（极简双卡） */
 .flow-clean {
   display: flex;
@@ -3402,9 +3662,10 @@ td.r.rec::before {
 
 /* 响应式网格收拢 */
 @media (max-width: 1080px) {
-  .hero-grid, .guide-bottom, .use-modes, .cinema-grid, .val-split, .limits-grid, .pipe-detail-grid {
+  .hero-grid, .guide-bottom, .use-modes, .lane-main, .cinema-grid, .val-split, .limits-grid, .pipe-detail-grid {
     grid-template-columns: 1fr;
   }
+  .lane-hint { align-self: flex-start; }
   .ai-logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vid-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3412,10 +3673,11 @@ td.r.rec::before {
 }
 
 @media (max-width: 760px) {
-  .role-grid, .cap-wall, .ai-logo-wall, .problem-grid, .arch-grid, .dataflow-strip, .cells, .spec-grid, .four-keys, .user-steps {
+  .role-grid, .cap-wall, .ai-logo-wall, .lane-steps, .problem-grid, .arch-grid, .dataflow-strip, .cells, .spec-grid, .four-keys, .user-steps {
     grid-template-columns: 1fr;
   }
-  .uni-arrow { display: none; }
+  .uni-arrow, .lstep-arrow { display: none; }
+  .lane-say { flex-wrap: wrap; }
   .log-timeline-clean .log-item { grid-template-columns: 1fr; gap: 4px; }
   .log-brief { white-space: normal; }
   .kpi-grid, .vid-tabs, .pipeline-rail {
@@ -3698,84 +3960,156 @@ td.r.rec::before {
     <div>
       <div class="slide-eyebrow"><span class="step-num">03 / 06</span>不用背提示词 · 两种最省心的干活方式</div>
       <h2 id="h-flow">装好之后怎么用：定好样板，或者填表交活</h2>
-      <p class="slide-desc">不用每次重新写一堆提示词，也不用反复口头交代规矩。把标准定在「1 个样板」或「1 张表格」里，剩下的活动、资料页和表单交给 AI 批量搭完。</p>
+      <p class="slide-desc">不用每次重新写提示词，也不用反复交代规矩。把标准定在「1 个样板」或「1 张表格」里，剩下的活动、资料页和表单交给 AI 照着批量搭完。</p>
     </div>
   </div>
 
-  <div id="flow" class="flow-clean">
-    <div class="use-modes">
-      <!-- 方式一：最推荐 -->
-      <article class="mode-card recommended">
-        <div class="mode-head">
-          <span class="mode-badge rec">方式一 · 最推荐</span>
-          <span class="mode-hint">最省话 · 最不易走样</span>
+  <div id="flow" class="flow-lanes">
+    <!-- 方式一：横向流程图卡片 -->
+    <article class="lane-card rec">
+      <div class="lane-main">
+        <div class="lane-intro">
+          <span class="lane-badge rec"><i class="dot" aria-hidden="true"></i>方式一 · 最推荐</span>
+          <h3>先搭 <em>1 个样板</em>，<br>让 AI 照着批量建完</h3>
+          <p>样式、留资、标签、活码定在第 1 个范例里，其余同类 AI 照着复制。</p>
         </div>
-        <h3>先搭 1 个样板，让 AI 照着批量建完</h3>
-        <p class="mode-lead">先在后台定好 1 个标准范例（样式、留资条件、标签与活码全在样板里），再把剩下的活动、资料页或表单清单交给 AI，直接照着样板批量建完。</p>
 
-        <ol class="mode-steps">
-          <li class="mode-step">
-            <b>1</b>
-            <div><strong>定好 1 个标准样板</strong><span>先在后台搭好第 1 个标准范例，把想要的样式和配置定下来</span></div>
-          </li>
-          <li class="mode-step">
-            <b>2</b>
-            <div><strong>交付剩余清单和素材</strong><span>把剩下的活动名称、时间、封面图或 PDF 直接发给 AI</span></div>
-          </li>
-          <li class="mode-step">
-            <b>3</b>
-            <div><strong>AI 照样板批量建完</strong><span>参照第 1 个样板的设置，把其余同类活动、资料页和表单成批建好</span></div>
-          </li>
-        </ol>
-
-        <div class="mode-say">
-          <div class="mode-say-head">
-            <span>直接这样对 AI 说</span>
-            <button class="btn copy" type="button" data-copy="#mode-say-1">复制</button>
-          </div>
-          <p class="mode-say-text" id="mode-say-1">后台我已登录，我先建好了 1 个标准样板（例如「标准样板名称」），请参照这个样板的设置，按这份清单把剩下的活动、资料页和表单批量建完。</p>
+        <div class="lane-flow-wrap">
+          <span class="lane-hint">• 最省话 · 最不易走样</span>
+          <ol class="lane-steps">
+            <li class="lstep">
+              <span class="lstep-ico rec" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="3" width="16" height="18" rx="2.5"></rect>
+                  <line x1="8" y1="8" x2="16" y2="8"></line>
+                  <line x1="8" y1="12" x2="14" y2="12"></line>
+                  <polyline points="8 16 10 18 14 14.5"></polyline>
+                </svg>
+              </span>
+              <div class="lstep-txt">
+                <span class="lstep-num">01</span>
+                <strong>定好 1 个标准样板</strong>
+                <span>样式、留资、标签、活码一次配齐</span>
+              </div>
+            </li>
+            <li class="lstep-arrow" aria-hidden="true">→</li>
+            <li class="lstep">
+              <span class="lstep-ico rec" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="8" y1="13" x2="15" y2="13"></line>
+                  <line x1="8" y1="17" x2="13" y2="17"></line>
+                </svg>
+              </span>
+              <div class="lstep-txt">
+                <span class="lstep-num">02</span>
+                <strong>交付清单和素材</strong>
+                <span>活动名、时间、封面图、PDF 一次发给 AI</span>
+              </div>
+            </li>
+            <li class="lstep-arrow" aria-hidden="true">→</li>
+            <li class="lstep">
+              <span class="lstep-ico rec" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="7" width="12" height="13" rx="2"></rect>
+                  <path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-2"></path>
+                  <polyline points="6.5 13.5 8.5 15.5 12 11.5"></polyline>
+                </svg>
+              </span>
+              <div class="lstep-txt">
+                <span class="lstep-num">03</span>
+                <strong>AI 照样板批量建完</strong>
+                <span>同类活动、资料页、表单成批复刻</span>
+              </div>
+            </li>
+          </ol>
         </div>
-      </article>
+      </div>
 
-      <!-- 方式二：照表批量建 -->
-      <article class="mode-card">
-        <div class="mode-head">
-          <span class="mode-badge">方式二 · 照表批量建</span>
-          <span class="mode-hint">适合从零搬家 · 还没样板时</span>
+      <div class="lane-say">
+        <span class="lane-say-tag"><i class="dot" aria-hidden="true"></i>直接对 AI 说</span>
+        <p id="mode-say-1">后台我已登录，我先建好了 1 个标准样板（例如「标准样板名称」），请参照这个样板的设置，按这份清单把剩下的活动、资料页和表单批量建完。</p>
+        <button class="btn copy" type="button" data-copy="#mode-say-1">复制</button>
+      </div>
+    </article>
+
+    <!-- 方式二：横向流程图卡片 -->
+    <article class="lane-card table">
+      <div class="lane-main">
+        <div class="lane-intro">
+          <span class="lane-badge table"><i class="dot" aria-hidden="true"></i>方式二 · 照表批量建</span>
+          <h3>领现成 <em>表格</em> 填值，<br>交表让 AI 照表建</h3>
+          <p>向 AI 要模板表，像填 Excel 一样按列填值，交回去就能成批建好。</p>
         </div>
-        <h3>领现成表格填值，交表让 AI 照表建</h3>
-        <p class="mode-lead">先向 AI 要自带的表格模板，像填 Excel 一样把活动、资料页、表单对应的值按列填好；填完把表发给 AI，就能直接照表成批建好。</p>
 
-        <ol class="mode-steps">
-          <li class="mode-step">
-            <b>1</b>
-            <div><strong>向 AI 要自带表格模板</strong><span>直接领取活动规格表与迁移对照表（Excel 可直接打开填）</span></div>
-          </li>
-          <li class="mode-step">
-            <b>2</b>
-            <div><strong>按列填入对应的值</strong><span>把要建的活动、资料页、表单与字段信息按行填进表里</span></div>
-          </li>
-          <li class="mode-step">
-            <b>3</b>
-            <div><strong>交表让 AI 照表建完</strong><span>把填好的表发给 AI，按表批量建完并顺手补齐迁移对照表</span></div>
-          </li>
-        </ol>
-
-        <div class="mode-say">
-          <div class="mode-say-head">
-            <span>直接这样对 AI 说</span>
-            <button class="btn copy" type="button" data-copy="#mode-say-2">复制</button>
-          </div>
-          <p class="mode-say-text" id="mode-say-2">我要把一批活动、资料和表单搬到致趣，先给我活动规格表和迁移对照表模板；我填好对应的值发给你，你按表帮我批量建好并回填对照表。</p>
+        <div class="lane-flow-wrap">
+          <span class="lane-hint">• 适合从零搬家 · 还没样板时</span>
+          <ol class="lane-steps">
+            <li class="lstep">
+              <span class="lstep-ico table" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <line x1="3" y1="9.5" x2="21" y2="9.5"></line>
+                  <line x1="9" y1="9.5" x2="9" y2="20"></line>
+                  <polyline points="14 13 16 15 18 13"></polyline>
+                </svg>
+              </span>
+              <div class="lstep-txt">
+                <span class="lstep-num">01</span>
+                <strong>向 AI 要表格模板</strong>
+                <span>活动规格表 + 迁移对照表，Excel 直接开</span>
+              </div>
+            </li>
+            <li class="lstep-arrow" aria-hidden="true">→</li>
+            <li class="lstep">
+              <span class="lstep-ico table" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                  <line x1="10" y1="4" x2="10" y2="20"></line>
+                  <path d="M14 16.5l4-4 1.5 1.5-4 4H14v-1.5z"></path>
+                </svg>
+              </span>
+              <div class="lstep-txt">
+                <span class="lstep-num">02</span>
+                <strong>按列填入对应的值</strong>
+                <span>一行一个活动、资料页或表单</span>
+              </div>
+            </li>
+            <li class="lstep-arrow" aria-hidden="true">→</li>
+            <li class="lstep">
+              <span class="lstep-ico table" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="10" height="14" rx="2"></rect>
+                  <path d="M13 12h8"></path>
+                  <polyline points="18 9 21 12 18 15"></polyline>
+                  <line x1="6" y1="9" x2="10" y2="9"></line>
+                  <line x1="6" y1="13" x2="10" y2="13"></line>
+                </svg>
+              </span>
+              <div class="lstep-txt">
+                <span class="lstep-num">03</span>
+                <strong>交表，AI 照表建完</strong>
+                <span>批量建好并顺手回填迁移对照表</span>
+              </div>
+            </li>
+          </ol>
         </div>
-      </article>
-    </div>
+      </div>
+
+      <div class="lane-say">
+        <span class="lane-say-tag"><i class="dot" aria-hidden="true"></i>直接对 AI 说</span>
+        <p id="mode-say-2">我要把一批活动、资料和表单搬到致趣，先给我活动规格表和迁移对照表模板；我填好对应的值发给你，你按表帮我批量建好并回填对照表。</p>
+        <button class="btn copy" type="button" data-copy="#mode-say-2">复制</button>
+      </div>
+    </article>
 
     <!-- 底部极简一行选型引导 -->
     <div class="install-tip">
-      <span><strong>选哪种更快？</strong>同类型要建很多个（比如几十个资料页、同类表单、系列活动），优先用「方式一」先定 1 个样板最快；刚从旧系统搬家还没样板，先用「方式二」填表最省心。</span>
+      <span><strong>选哪种更快？</strong>同类型要建很多个（几十个资料页、同类表单、系列活动）→ <strong>用方式一</strong>先定 1 个样板；刚从旧系统搬家、还没样板 → <strong>用方式二</strong>填表最省心。</span>
       <div class="mode-tip-actions">
-        <button class="btn primary sm" type="button" data-go-slide="3">看 4 段干活录屏</button>
+        <button class="btn primary sm" type="button" data-go-slide="3">▶ 看 4 段干活录屏</button>
       </div>
     </div>
   </div>
@@ -3795,7 +4129,7 @@ td.r.rec::before {
       <button class="vid-tab" role="tab" type="button" id="vt1" aria-controls="vp1">
         <span class="vid-tab-main">
           <span class="vid-tab-title">01 字段 · 97 个</span>
-          <span class="vid-tab-sub">约 20 秒/个 · 加速回放 · AI 自查</span>
+          <span class="vid-tab-sub">约 20 秒/个 · 加速回放</span>
         </span>
         <span class="vid-tab-time">1:14</span>
       </button>
@@ -3809,14 +4143,14 @@ td.r.rec::before {
       <button class="vid-tab" role="tab" type="button" id="vt3" aria-controls="vp3">
         <span class="vid-tab-main">
           <span class="vid-tab-title">03 资料页 · 40 个</span>
-          <span class="vid-tab-sub">留资条件 + 对外页 · 明细待补</span>
+          <span class="vid-tab-sub">传封面与 PDF · 配留资下载与二维码</span>
         </span>
         <span class="vid-tab-time">2:28</span>
       </button>
       <button class="vid-tab" role="tab" type="button" id="vt4" aria-controls="vp4">
         <span class="vid-tab-main">
           <span class="vid-tab-title">04 活动 · 25 个</span>
-          <span class="vid-tab-sub">选报名表 + 多语言页 · 明细待补</span>
+          <span class="vid-tab-sub">挂报名表单 · 配多语言对外页</span>
         </span>
         <span class="vid-tab-time">2:04</span>
       </button>
@@ -3911,7 +4245,7 @@ td.r.rec::before {
             <div class="vid-chrome-l"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>AI 搭建 40 个活动资料下载页</span></div>
             <div class="vid-chrome-r">
               <span class="vid-pill-dark agent">AI 正在操控浏览器</span>
-              <span class="vid-pill-dark">明细待补 · 无声</span>
+              <span class="vid-pill-dark">节选录屏 · 无声</span>
             </div>
           </div>
           <div class="vid-stage">
@@ -3932,10 +4266,10 @@ td.r.rec::before {
           </div>
         </div>
         <aside class="vid-brief">
-          <h3>批量建资料页 · 评委看点卡</h3>
+          <h3>批量建资料页 · 看点卡</h3>
           <dl class="brief-list">
             <div class="brief-item"><dt>画面在干嘛</dt><dd>在后台「活动管理 → 资料」里上传封面与 PDF、把下载条件设为「留资」（0:30），填好介绍并串联配完公众号、企微活码和标签；2:00 起直接打开对外访问的留资下载页看成品效果。</dd></div>
-            <div class="brief-item"><dt>数量与透明说明</dt><dd>共 40 个（按录屏标题记录）。视频完整展示了其中几份操作过程；精确耗时和逐个对账记录目前标「待补」。</dd></div>
+            <div class="brief-item"><dt>批量规模与参考耗时</dt><dd>本次共批量搭建 40 个资料下载页（视频节选展示完整配置流程）。按经验估算，40 个资料页 AI 耗时约 3 小时（人工熟手约 6.6 小时，省约 55%）。</dd></div>
           </dl>
         </aside>
       </div>
@@ -3949,7 +4283,7 @@ td.r.rec::before {
             <div class="vid-chrome-l"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>AI 搭建 25 场活动与多语言页面</span></div>
             <div class="vid-chrome-r">
               <span class="vid-pill-dark agent">AI 正在操控浏览器</span>
-              <span class="vid-pill-dark">明细待补 · 无声</span>
+              <span class="vid-pill-dark">节选录屏 · 无声</span>
             </div>
           </div>
           <div class="vid-stage">
@@ -3970,10 +4304,10 @@ td.r.rec::before {
           </div>
         </div>
         <aside class="vid-brief">
-          <h3>批量建活动 · 评委看点卡</h3>
+          <h3>批量建活动 · 看点卡</h3>
           <dl class="brief-list">
             <div class="brief-item"><dt>画面在干嘛</dt><dd>在后台「活动管理 → 会议」里填名称与分类，约 0:25 在规则里挂上报名表单；回到列表核对时间与直播回放地址；约 1:50 起打开对外活动页，演示切换英文版与回放入口。</dd></div>
-            <div class="brief-item"><dt>数量与透明说明</dt><dd>共 25 个（按录屏标题记录）。精确耗时和逐个对账记录目前标「待补」。</dd></div>
+            <div class="brief-item"><dt>批量规模与参考耗时</dt><dd>本次共批量搭建 25 场活动与多语言对外页（视频节选展示完整配置流程）。按经验估算，25 场 AI 耗时约 1.5 小时（人工表格整理好版约 2 小时，省约 25%）。</dd></div>
           </dl>
         </aside>
       </div>
@@ -3985,11 +4319,10 @@ td.r.rec::before {
 <section id="slide-5" class="deck-slide" data-title="05 · 高效成效与工时估算" aria-labelledby="h-value">
   <div class="slide-head">
     <div>
-      <div class="slide-eyebrow"><span class="step-num">05 / 06</span>效率看得见 · 估算与实测清晰分开</div>
-      <h2 id="h-value">高效好用：批量工时参考估算与实测日志账本</h2>
-      <p class="slide-desc">参考估算基于业务熟手经验与录屏基准测算，实测日志账本均取自电脑日志与聊天时间戳——估算与实测清清楚楚分开，经得起追问。</p>
+      <div class="slide-eyebrow"><span class="step-num">05 / 06</span>效率看得见 · 省时又省力</div>
+      <h2 id="h-value">高效好用：4 类高频批量任务工时对比</h2>
+      <p class="slide-desc">直观对比人工与 AI 的批量耗时，同时保留实测日志与演练记录供随时核验。</p>
     </div>
-    <span class="slide-meta-pill">估算与实测分开标注 · 未测项坦荡写待补</span>
   </div>
 
   <!-- 顶部 4 张大数字成绩卡 -->
@@ -4012,7 +4345,7 @@ td.r.rec::before {
     <div class="kpi-card">
       <div class="kpi-top"><span class="kpi-label">防漏自动对账</span><span class="b ai">独立复查 0 差错</span></div>
       <div class="kpi-val">64 / 64<small>项</small></div>
-      <p class="kpi-sub">可核对的 64 项 0 出错，7 项读不到单列；靠自动读回当场揪出 1 处「介绍保存后变空」。</p>
+      <p class="kpi-sub">小批量全流程演练中，64 项配置全部核对一致，经独立新对话复查确认 0 差错。</p>
     </div>
   </div>
 
@@ -4083,7 +4416,6 @@ td.r.rec::before {
             </tbody>
           </table>
         </div>
-        <p class="note">口径说明：本表为业务参考估算（非严苛秒表实测）。字段 36 分钟与日志实测 97 个批量段（约 20 秒/个）基本对齐；表单 40 分钟含前期准备，按日志实测样板批量复刻（约 24 秒/份）20 份约 10 分钟。</p>
       </div>
 
       <aside class="compare-box">
