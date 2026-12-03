@@ -3414,15 +3414,15 @@ td.r.rec::before {
 
       <div class="uni-prompt-body" id="cmd-universal">
         <p>请帮我安装「致趣百川后台实施 AI 工作台」：先自动判断我这台电脑是 Windows 还是 Mac（Apple Silicon），运行对应的安装入口：</p>
-        <p>- Windows：https://raw.githubusercontent.com/githubxjh/beschannels-ai-ops-releases/pilot/install.ps1</p>
-        <p>- Mac（M 芯片）：https://raw.githubusercontent.com/githubxjh/beschannels-ai-ops-releases/pilot/install.sh</p>
+        <p>- Windows：https://githubxjh.github.io/beschannels-ai-ops-releases/install.ps1</p>
+        <p>- Mac（M 芯片）：https://githubxjh.github.io/beschannels-ai-ops-releases/install.sh</p>
         <p>如果你读取的技能目录不在默认的 .codex/skills、.agents/skills 或 .claude/skills 里，请把你自己的技能目录同步并永久记住（Windows 安装时加参数 -ExtraSkillRoot "&lt;你的技能目录&gt;"；Mac 装完执行 ~/.local/bin/beschannels-ai sync-skills --add-root "&lt;你的技能目录&gt;"）。装完请运行体检，告诉我当前版本号、已同步的目录和是否通过。</p>
       </div>
     </div>
 
     <!-- 底部极简一行安全机制与网络说明 -->
     <div class="install-tip">
-      <span><strong>底层机制与网络提示：</strong>安装包自带 SHA256 文件级验签、多端目录自动同步与失败自动回滚（同事无需装 Python）；当前入口在 GitHub，部分办公网首次安装需开启代理，下轮发版计划切换至免代理域名。本页批量演练主力在 DeepSeek Harness 完成。</span>
+      <span><strong>底层机制与网络提示：</strong>安装与升级入口已切换到 github.io 免代理域名，办公网通常可直接安装，后续把同一段话再发给 AI 即可升级（同事无需装 Python）；安装包自带 SHA256 文件级验签、多端目录自动同步与失败自动回滚。本页批量演练主力在 DeepSeek Harness 完成。</span>
       <button class="btn subtle sm" type="button" data-open-qa="qa-t-arch">查看三层组成原理</button>
     </div>
   </div>
