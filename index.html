@@ -936,7 +936,46 @@ body.qa-open .qa-host {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-bottom: 26px;
+  margin-bottom: 14px;
+}
+
+/* 第 1 幕克制版「参考提效估算」轻量条 */
+.roi-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 15px;
+  margin-bottom: 20px;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
+}
+
+.roi-strip-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.roi-strip-main strong {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink-3);
+}
+
+.roi-strip-main span {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.roi-strip-main b {
+  color: var(--ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
 .solve-row {
@@ -2845,6 +2884,51 @@ body.qa-open .qa-host {
   background: linear-gradient(90deg, #F97316, var(--brand));
 }
 
+.bar-fill.roi-human {
+  width: 100%;
+  background: linear-gradient(90deg, #94A3B8, #64748B);
+}
+
+.bar-fill.roi-ai-full {
+  width: 56%;
+  background: linear-gradient(90deg, #60A5FA, var(--ai));
+}
+
+.bar-fill.roi-ai-fast {
+  width: 51%;
+  background: linear-gradient(90deg, #F97316, var(--brand));
+}
+
+.tbl tr.tbl-total th,
+.tbl tr.tbl-total td {
+  background: #F8FAFC;
+  font-weight: 800;
+  color: var(--ink);
+  border-top: 1.5px solid var(--line-strong);
+}
+
+.cell-sub {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+
+.hypothesis-box.roi-takeaway {
+  margin-top: 12px;
+  background: #F8FAFC;
+  border-color: var(--line);
+}
+
+.hypothesis-box.roi-takeaway h4 {
+  color: var(--ink);
+}
+
+.hypothesis-box.roi-takeaway ul {
+  margin-bottom: 0;
+}
+
 .hypothesis-box {
   margin-top: 10px;
   padding: 10px 12px;
@@ -3405,6 +3489,14 @@ td.r.rec::before {
         </div>
       </div>
 
+      <div class="roi-strip" aria-label="批量提效参考估算">
+        <div class="roi-strip-main">
+          <strong>参考提效估算（4 类高频任务合计）</strong>
+          <span>总耗时约从 <b>10.3 小时</b> 压至 <b>5.3–5.8 小时</b>（省约 <b>44%–49%</b>），且 AI 后台运行时同事可并行干别的活。</span>
+        </div>
+        <button class="hero-card-link" type="button" data-go-slide="4">看估算明细 →</button>
+      </div>
+
       <div class="hero-acts">
         <button class="btn primary btn-lg" type="button" data-go-slide="3">
           <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
@@ -3890,32 +3982,32 @@ td.r.rec::before {
 
   <p class="vid-footnote">提示：录屏文件存放在同目录 media 文件夹里，拷走演示需连同文件夹一起拷贝。完整用时与统计见下一幕「高效成效」。</p>
 </section>
-<section id="slide-5" class="deck-slide" data-title="05 · 高效成效与对账账本" aria-labelledby="h-value">
+<section id="slide-5" class="deck-slide" data-title="05 · 高效成效与工时估算" aria-labelledby="h-value">
   <div class="slide-head">
     <div>
-      <div class="slide-eyebrow"><span class="step-num">05 / 06</span>效率看得见 · 数据经得起追问</div>
-      <h2 id="h-value">高效好用，而且每一条数字都经得起核对</h2>
-      <p class="slide-desc">所有用时均取自电脑日志与聊天记录时间戳（绝不轻信 AI 自报时间）。已测到的如实写清，人工对照等未测项坦荡标「待补」。</p>
+      <div class="slide-eyebrow"><span class="step-num">05 / 06</span>效率看得见 · 估算与实测清晰分开</div>
+      <h2 id="h-value">高效好用：批量工时参考估算与实测日志账本</h2>
+      <p class="slide-desc">参考估算基于业务熟手经验与录屏基准测算，实测日志账本均取自电脑日志与聊天时间戳——估算与实测清清楚楚分开，经得起追问。</p>
     </div>
-    <span class="slide-meta-pill">测到的、估算的、待补的清清楚楚分开</span>
+    <span class="slide-meta-pill">估算与实测分开标注 · 未测项坦荡写待补</span>
   </div>
 
   <!-- 顶部 4 张大数字成绩卡 -->
   <div id="value" class="kpi-grid">
     <div class="kpi-card">
+      <div class="kpi-top"><span class="kpi-label">4 类合计估算</span><span class="b ok">总耗时省 44%–49%</span></div>
+      <div class="kpi-val">10.3 → 5.8<small>小时</small></div>
+      <p class="kpi-sub">40 资料 + 25 活动 + 100 字段 + 20 表单参考估算；表单按批量复制算总计约 5.3 小时。</p>
+    </div>
+    <div class="kpi-card">
       <div class="kpi-top"><span class="kpi-label">成批建字段</span><span class="b ok">约 20 秒 / 个</span></div>
       <div class="kpi-val">97<small>个</small></div>
-      <p class="kpi-sub">批量 90 个仅用 30 分 23 秒，含前期试做全程约 50 分钟；97 个名称与类型自查全对上。</p>
+      <p class="kpi-sub">批量 90 个实测 30 分 23 秒（折算 100 个约 36 分钟）；97 个名称与类型自查全对上。</p>
     </div>
     <div class="kpi-card">
       <div class="kpi-top"><span class="kpi-label">成批建表单</span><span class="b ok">复刻约 24 秒 / 份</span></div>
       <div class="kpi-val">19<small>份</small></div>
-      <p class="kpi-sub">1 份空白搭（2 分 17 秒）+ 18 份复制改项（17 份均约 24 秒/份）；19 份 14 卡配置全对上。</p>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-top"><span class="kpi-label">资料页 / 活动</span><span class="b plan">真机录屏 · 明细待补</span></div>
-      <div class="kpi-val">40 / 25<small>个</small></div>
-      <p class="kpi-sub">数量按录屏标题记录；第 4 幕可直接跳帧回看操作，逐个耗时与对账明细待补。</p>
+      <p class="kpi-sub">1 份空白搭（2 分 17 秒）+ 18 份复制改项（17 份均约 24 秒/份）；19 份配置全对上。</p>
     </div>
     <div class="kpi-card">
       <div class="kpi-top"><span class="kpi-label">防漏自动对账</span><span class="b ai">独立复查 0 差错</span></div>
@@ -3924,12 +4016,105 @@ td.r.rec::before {
     </div>
   </div>
 
-  <!-- 下半：成批搭建 / 小批量演练 双视图 -->
+  <!-- 下半：3 视图切换（估算对照 / 日志实测 / 小批量演练） -->
   <div class="val-switcher" role="tablist" aria-label="成效明细视图" data-default="0">
-    <button class="seg-tab" role="tab" type="button" id="val-t1" aria-controls="val-p1">成批搭建成绩单（主讲推荐）</button>
+    <button class="seg-tab" role="tab" type="button" id="val-t0" aria-controls="val-p0">工时参考估算（4 类对比）</button>
+    <button class="seg-tab" role="tab" type="button" id="val-t1" aria-controls="val-p1">日志实测账本（97 字段 / 19 表单）</button>
     <button class="seg-tab" role="tab" type="button" id="val-t2" aria-controls="val-p2">首次小批量全流程明细（2026-11-25）</button>
   </div>
 
+  <!-- 面板 0：4 类批量工时参考估算（默认展示） -->
+  <div role="tabpanel" id="val-p0" aria-labelledby="val-t0">
+    <div class="val-split">
+      <div>
+        <div class="scroll">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th scope="col">任务项目</th>
+                <th scope="col" class="k n">数量</th>
+                <th scope="col">人工单件基准（经验估算）</th>
+                <th scope="col" class="n">人工预计</th>
+                <th scope="col" class="n">AI 耗时</th>
+                <th scope="col" class="k n">参考省时</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">资料下载页</th>
+                <td class="n">40</td>
+                <td>10 分钟 / 资料</td>
+                <td class="n">6.6 小时</td>
+                <td class="n">3.0 小时</td>
+                <td class="n"><span class="b ok">省约 55%</span></td>
+              </tr>
+              <tr>
+                <th scope="row">活动与会议</th>
+                <td class="n">25</td>
+                <td>5 分钟 / 会议（表格整理好版）</td>
+                <td class="n">2.0 小时</td>
+                <td class="n">1.5 小时</td>
+                <td class="n"><span class="b ok">省约 25%</span></td>
+              </tr>
+              <tr>
+                <th scope="row">自定义字段</th>
+                <td class="n">100</td>
+                <td>5 分钟 / 10 个字段（有录屏）</td>
+                <td class="n">50 分钟</td>
+                <td class="n">36 分钟</td>
+                <td class="n"><span class="b ok">省约 28%</span></td>
+              </tr>
+              <tr>
+                <th scope="row">报名表单</th>
+                <td class="n">20</td>
+                <td>2.5 分钟 / 个表单</td>
+                <td class="n">50 分钟</td>
+                <td class="n">40 分钟<span class="cell-sub">纯批量复刻约 10 分钟</span></td>
+                <td class="n"><span class="b ok">省 20%–80%</span></td>
+              </tr>
+              <tr class="tbl-total">
+                <th scope="row">4 项合计</th>
+                <td class="n">185</td>
+                <td>人工约 1.3 人天全程手点</td>
+                <td class="n">约 10.3 小时</td>
+                <td class="n">约 5.3–5.8 小时</td>
+                <td class="n"><span class="b ai">省约 44%–49%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">口径说明：本表为业务参考估算（非严苛秒表实测）。字段 36 分钟与日志实测 97 个批量段（约 20 秒/个）基本对齐；表单 40 分钟含前期准备，按日志实测样板批量复刻（约 24 秒/份）20 份约 10 分钟。</p>
+      </div>
+
+      <aside class="compare-box">
+        <h4>不只省总时长，更把人从盯屏里解放</h4>
+        <p class="sub">4 项合计（185 个对象）参考工时对比</p>
+
+        <div class="bar-row">
+          <div class="bar-meta"><span>人工熟手估算（全程盯屏手点）</span><b>约 10.3 小时</b></div>
+          <div class="bar-track"><div class="bar-fill roi-human"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>AI 整批估算（含表单准备 40 分钟）</span><b>约 5.8 小时</b></div>
+          <div class="bar-track"><div class="bar-fill roi-ai-full"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>AI 套路跑顺（表单按批量复制 10 分钟）</span><b>约 5.3 小时</b></div>
+          <div class="bar-track"><div class="bar-fill roi-ai-fast"></div></div>
+        </div>
+
+        <div class="hypothesis-box roi-takeaway">
+          <h4>业务落地最直观的两笔账</h4>
+          <ul>
+            <li><strong>总耗时省约 4.5–5.0 小时</strong>（约 0.6 人天，耗时压缩 44%–49%）。</li>
+            <li><strong>同事可脱手并行干活</strong>：AI 后台自动跑的 5 小时里，人只需前期定样板或填表，不用一直守着屏幕点。</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 面板 1：日志实测账本 -->
   <div role="tabpanel" id="val-p1" aria-labelledby="val-t1">
     <div class="val-split">
       <div>
@@ -3942,7 +4127,7 @@ td.r.rec::before {
                 <th scope="col">具体怎么做</th>
                 <th scope="col">实测 AI 用时</th>
                 <th scope="col">建完核对（AI 自查）</th>
-                <th scope="col" class="k">人工对照</th>
+                <th scope="col" class="k">人工实测对照</th>
               </tr>
             </thead>
             <tbody>
@@ -3981,7 +4166,7 @@ td.r.rec::before {
             </tbody>
           </table>
         </div>
-        <p class="note">注：数据均取自执行日志、进度表与会话时间戳相减得出；字段与表单的读回目前为执行 AI 自查，尚未另开独立新会话复核。</p>
+        <p class="note">注：本页数据均取自执行日志、进度表与会话时间戳相减得出；字段与表单的读回目前为执行 AI 自查，尚未另开独立新会话复核。</p>
       </div>
 
       <aside class="compare-box">
@@ -4007,12 +4192,13 @@ td.r.rec::before {
             <li>同事只花几分钟拍板，大批重复活交给 AI 后台慢慢跑。</li>
             <li>要搬的对象越多，批量提效的差距越明显。</li>
           </ul>
-          <p>小批量演练 50.2 分钟不一定比熟练的人快；因为人工对照未测，这里只谈实测、不妄下结论。</p>
+          <p>小批量演练 50.2 分钟不一定比熟练的人快；因为人工同题实测尚未开展，这里只谈日志实测与明确标明的估算。</p>
         </div>
       </aside>
     </div>
   </div>
 
+  <!-- 面板 2：首次小批量演练 -->
   <div role="tabpanel" id="val-p2" aria-labelledby="val-t2">
     <div class="scroll">
       <table class="tbl">
