@@ -3226,6 +3226,104 @@ body.qa-open .qa-host {
   gap: 14px;
 }
 
+.limits-grid.limits-clean {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.bento-clean {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bento-clean .bento-title {
+  margin-bottom: 0;
+  gap: 11px;
+}
+
+.bento-clean .bento-title > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bento-sub {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.clean-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.clean-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: var(--r-md);
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.ci-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  margin-top: 1px;
+}
+
+.clean-item.safe .ci-num {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border: 1px solid var(--ok-line);
+}
+
+.clean-item.road .ci-num {
+  background: var(--ai-soft);
+  color: var(--ai);
+  border: 1px solid var(--ai-line);
+}
+
+.clean-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.clean-item strong {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.clean-item span {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.closing-tip {
+  margin-top: 14px;
+}
+
 .guard-list {
   list-style: none;
   padding: 0;
@@ -3703,7 +3801,7 @@ td.r.rec::before {
     </span>
     <span class="brand-text">
       <span class="brand-title">致趣百川后台实施 AI 工作台</span>
-      <span class="brand-sub">小白 3 分钟上手 · 大赛演示版 · 2026-12-01</span>
+      <span class="brand-sub">小白 3 分钟上手 · 大赛演示版 · 2026-12-03</span>
     </span>
   </a>
 
@@ -3713,7 +3811,7 @@ td.r.rec::before {
     <button class="nav-pill" type="button"><span class="idx">03</span>怎么上手</button>
     <button class="nav-pill" type="button"><span class="idx">04</span>干活录屏</button>
     <button class="nav-pill" type="button"><span class="idx">05</span>高效成效</button>
-    <button class="nav-pill" type="button"><span class="idx">06</span>安全边界</button>
+    <button class="nav-pill" type="button"><span class="idx">06</span>安全与规划</button>
   </nav>
 
   <div class="top-tools">
@@ -4549,19 +4647,18 @@ td.r.rec::before {
     </div>
   </div>
 </section>
-<section id="slide-6" class="deck-slide" data-title="06 · 为什么放心用：安全锁与边界" aria-labelledby="h-limits">
+<section id="slide-6" class="deck-slide" data-title="06 · 安全保障与下一步规划" aria-labelledby="h-limits">
   <div class="slide-head">
     <div>
-      <div class="slide-eyebrow"><span class="step-num">06 / 06</span>敢给全员用的底气：守红线、不吹牛</div>
-      <h2 id="h-limits">为什么敢给同事用：4 道安全锁 + 透明能力边界</h2>
-      <p class="slide-desc">用 AI 最怕“手滑误发”和“胡说八道”。左侧是写死在说明书里的 4 道安全锁，右侧把目前没试过、暂不承诺的地方坦坦荡荡摊开。</p>
+      <div class="slide-eyebrow"><span class="step-num">06 / 06</span>放心交给全员用 · 也在持续进化</div>
+      <h2 id="h-limits">4 道安全保障兜底，并且还在快速迭代升级</h2>
+      <p class="slide-desc">高频配置有明确护栏防误操作，同时围绕一线同事的真实业务反馈，持续扩充更多批量场景与自动化能力。</p>
     </div>
-    <span class="slide-meta-pill">只写测试环境 · 对外发送 0 次 · 误删旧数据 0 次</span>
   </div>
 
-  <div id="limits" class="limits-grid">
-    <!-- 左栏：4 道安全锁 -->
-    <article class="bento">
+  <div id="limits" class="limits-grid limits-clean">
+    <!-- 左栏：4 道安全保障 -->
+    <article class="bento bento-clean">
       <div class="bento-title">
         <span class="icon-box ok" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -4569,64 +4666,104 @@ td.r.rec::before {
             <polyline points="9 12 11 14 15 10"></polyline>
           </svg>
         </span>
-        <span>写死在规则里的 4 道安全锁</span>
+        <div>
+          <span>为什么放心用 · 4 道安全保障</span>
+          <small class="bento-sub">写进运行规则，防止手滑误发与乱改</small>
+        </div>
       </div>
-      <ul class="guard-list">
-        <li class="guard-item hard"><span class="guard-num">1</span><span><strong>绝不偷偷外发：</strong>公众号、短信、邮件、企微群发默认只配到草稿，「发送」按钮必须由你本人点。</span></li>
-        <li class="guard-item hard"><span class="guard-num">2</span><span><strong>高风险先点头：</strong>删除、覆盖、公开发布这类动作，必须先发确认卡，等你点头才动手。</span></li>
-        <li class="guard-item hard"><span class="guard-num">3</span><span><strong>看不见不乱报过：</strong>页面上读不到的项，表里一律标「需人工」、备注「未读回」，绝不蒙混算通过。</span></li>
-        <li class="guard-item hard"><span class="guard-num">4</span><span><strong>绝不碰你密码：</strong>AI 不替同事登录，遇到登录页立刻停手，只用你自己登录好的浏览器干活。</span></li>
-      </ul>
 
-      <h3 class="sub-heading">演练时开场白加的 2 道保险（开口说一遍更稳妥）</h3>
-      <ul class="guard-list">
-        <li class="guard-item drill"><span class="guard-num">A</span><span>所有新建名字统一加 AI_TEST_ 前缀，只在测试环境里建。</span></li>
-        <li class="guard-item drill"><span class="guard-num">B</span><span>绝不删任何已有对象，老数据原封不动。</span></li>
+      <ul class="clean-list">
+        <li class="clean-item safe">
+          <span class="ci-num">01</span>
+          <div>
+            <strong>绝不私自对外发送</strong>
+            <span>企微群发、邮件、短信与公众号消息默认只存到草稿，最终「发送」键始终由你本人点。</span>
+          </div>
+        </li>
+        <li class="clean-item safe">
+          <span class="ci-num">02</span>
+          <div>
+            <strong>删改与发布前先让你点头</strong>
+            <span>遇到删除、覆盖或直接公开发布类动作，会先列清内容等你确认，绝不私自改动老数据。</span>
+          </div>
+        </li>
+        <li class="clean-item safe">
+          <span class="ci-num">03</span>
+          <div>
+            <strong>绝不碰你的账号与密码</strong>
+            <span>不代输密码、不保存凭证，只在你自己平时登录好的浏览器里干活，遇到登录页自动停手。</span>
+          </div>
+        </li>
+        <li class="clean-item safe">
+          <span class="ci-num">04</span>
+          <div>
+            <strong>遇到异常立刻停下来问你</strong>
+            <span>后台缺少选项、名称冲突或页面对不上时立刻暂停并说清卡点，绝不瞎填蒙混过关。</span>
+          </div>
+        </li>
       </ul>
     </article>
 
-    <!-- 右栏：透明能力边界 -->
-    <article class="bento">
+    <!-- 右栏：下一步规划（产品路线图） -->
+    <article class="bento bento-clean">
       <div class="bento-title">
-        <span class="icon-box doc" aria-hidden="true">
+        <span class="icon-box ai" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+            <polyline points="16 7 22 7 22 13"></polyline>
           </svg>
         </span>
-        <span>坦诚边界：目前没试过、现阶段不承诺的 7 件事</span>
+        <div>
+          <span>下一步规划 · 持续进化路线图</span>
+          <small class="bento-sub">跟着一线业务需求持续迭代新能力</small>
+        </div>
       </div>
-      <ul class="guard-list">
-        <li class="guard-item limit"><span class="guard-num">1</span><span><strong>大规模批量记录待补全：</strong>字段 97 个、表单 19 张已有自查记录；资料页 40 个、活动 25 个目前只有录屏，逐个明细待补。</span></li>
-        <li class="guard-item limit"><span class="guard-num">2</span><span><strong>多窗口并发：</strong>没试过多个 AI 同时跑，或同一个账号两边同时操作。</span></li>
-        <li class="guard-item limit"><span class="guard-num">3</span><span><strong>多场会议自动核对：</strong>小批量演练里会议只有 1 场，后续多场自动比对这一半还没测到。</span></li>
-        <li class="guard-item limit"><span class="guard-num">4</span><span><strong>会议复制限制：</strong>表单成批复制已验证；会议仅试过 1 场，复制出的会议沿用旧表单与旧时间，需逐项改。</span></li>
-        <li class="guard-item limit"><span class="guard-num">5</span><span><strong>历史数据直导入后台：</strong>本地表格清洗审计已做，但直接导入系统还没练过，现阶段不做。</span></li>
-        <li class="guard-item limit"><span class="guard-num">6</span><span><strong>自动预估工时与自动出异常报告：</strong>目前是规划中或人工整理样张，将在后续版本补齐。</span></li>
-        <li class="guard-item limit"><span class="guard-num">7</span><span><strong>多软件端到端复测：</strong>完整业务演练主力在 DeepSeek Harness 完成，WorkBuddy / Codex 全新机器全流程盲测待补。</span></li>
+
+      <ul class="clean-list">
+        <li class="clean-item road">
+          <span class="ci-num">01</span>
+          <div>
+            <strong>「样板批量建」覆盖更多复杂活动</strong>
+            <span>把目前最省心的样板复刻能力，从表单、资料页、字段进一步扩展到多场会议批量复制与核对。</span>
+          </div>
+        </li>
+        <li class="clean-item road">
+          <span class="ci-num">02</span>
+          <div>
+            <strong>沉淀更多高频业务与自动化场景</strong>
+            <span>持续打磨营销自动化流程、直播全链路与复杂客户迁移模板，让一线同事开箱即用。</span>
+          </div>
+        </li>
+        <li class="clean-item road">
+          <span class="ci-num">03</span>
+          <div>
+            <strong>批量交付完成后一键出汇总报告</strong>
+            <span>成批搭建完自动整理建了哪些对象、耗时统计与需留意项，直接生成可发客户的交付清单。</span>
+          </div>
+        </li>
+        <li class="clean-item road">
+          <span class="ci-num">04</span>
+          <div>
+            <strong>免代理自动发版与多端体验打磨</strong>
+            <span>把免代理更新源并入默认自动化发版链，持续打磨主流 AI 软件的一键安装与无感升级体验。</span>
+          </div>
+        </li>
       </ul>
     </article>
   </div>
 
-  <!-- 评委 Q&A 深挖启动条 -->
-  <div class="qa-launchpad">
-    <div class="qa-launchpad-text">
-      <h3>主线演示完毕 · 欢迎评委随时追问深挖</h3>
-      <p>点击下方按钮或按键盘 Q 键滑出「评委 Q&amp;A 备库」，即刻查看全部能力清点、话术对照、64 项逐项对账、4 条真实例外、证据台账与底层系统原理。</p>
-    </div>
-    <div class="qa-launchpad-btns">
-      <button class="btn dark sm" type="button" data-open-qa="qa-t-log">完整更新日志</button>
-      <button class="btn secondary sm" type="button" data-open-qa="qa-t-can">能做什么（9 项）</button>
-      <button class="btn secondary sm" type="button" data-open-qa="qa-t-talk">怎么开口与话术</button>
-      <button class="btn secondary sm" type="button" data-open-qa="qa-t-samples" data-open-sub="tb1">对账 / 例外 / 确认卡</button>
-      <button class="btn secondary sm" type="button" data-open-qa="qa-t-evidence">11 项证据索引</button>
-      <button class="btn secondary sm" type="button" data-open-qa="qa-t-arch">系统怎么拼起来</button>
+  <!-- 极简一行收尾条 -->
+  <div class="install-tip closing-tip">
+    <span><strong>感谢观看 · 欢迎现场试用与提问</strong> — 完整更新日志、能力清点、64 项对账样张、证据索引与系统原理，可随时打开「评委 Q&amp;A 备库」（快捷键 Q）查看。</span>
+    <div class="mode-tip-actions">
+      <button class="btn dark sm" type="button" data-open-qa="qa-t-log">打开评委 Q&amp;A 备库</button>
+      <button class="btn subtle sm" id="print-btn" type="button">打印 / 导出 PDF</button>
     </div>
   </div>
 
   <footer class="deck-foot">
-    <span><strong>致趣百川后台实施 AI 工作台 · 大赛演示版（2026-12-01）</strong> · 演练与成批搭建数据均在训练租户带 AI_TEST_ 前缀完成。</span>
-    <button class="btn subtle sm" id="print-btn" type="button">打印 / 导出完整版 PDF</button>
+    <span><strong>致趣百川后台实施 AI 工作台 · 2026-12-03</strong></span>
+    <span>免 VPN 在线演示版 · 完整边界与核验记录收录于 Q&amp;A 备库</span>
   </footer>
 </section>
 
