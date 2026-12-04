@@ -3844,7 +3844,7 @@ td.r.rec::before {
     <!-- 左栏：极简说透「解决什么问题」+ 2 个核心行动按钮 -->
     <div class="hero-left">
       <div class="hero-badge-row">
-        <span class="hero-chip live"><span class="pulse-dot" aria-hidden="true"></span>当前最新 0.1.0-candidate.42 · 零代码上手</span>
+        <span class="hero-chip live"><span class="pulse-dot" aria-hidden="true"></span>当前最新 0.1.0-candidate.43 · 零代码上手</span>
       </div>
 
       <h1 id="h-hero" class="hero-h1 hero-h1-lg">致趣后台繁琐配置，<br><span class="accent">说句话让 AI 帮你搞定</span></h1>
@@ -3944,11 +3944,16 @@ td.r.rec::before {
             </span>
             <h2 id="hero-log-t">最近版本更新（同步自飞书）</h2>
           </div>
-          <button class="hero-card-link" type="button" data-open-qa="qa-t-log">全部 11 个版本 →</button>
+          <button class="hero-card-link" type="button" data-open-qa="qa-t-log">全部 12 个版本 →</button>
         </div>
 
         <ul class="log-timeline log-timeline-clean">
           <li class="log-item latest">
+            <span class="ver-pill">0.1.0-candidate.43</span>
+            <span class="log-brief">默认免代理更新，新增隐私条款、邮箱关验证与直播指引</span>
+            <span class="log-date">12-04</span>
+          </li>
+          <li class="log-item">
             <span class="ver-pill">0.1.0-candidate.42</span>
             <span class="log-brief">新增复制表单与会议，建完自动核对防漏存</span>
             <span class="log-date">11-27</span>
@@ -3957,11 +3962,6 @@ td.r.rec::before {
             <span class="ver-pill">0.1.0-candidate.40</span>
             <span class="log-brief">一次安装同步多款 AI 软件，自带迁移双模板</span>
             <span class="log-date">11-24</span>
-          </li>
-          <li class="log-item">
-            <span class="ver-pill">0.1.0-candidate.38</span>
-            <span class="log-brief">建会议一站配齐公众号、标签与企微活码</span>
-            <span class="log-date">11-23</span>
           </li>
         </ul>
       </section>
@@ -4793,7 +4793,7 @@ td.r.rec::before {
     </div>
 
     <div class="qa-tabs-bar" role="tablist" aria-label="Q&amp;A 备库分类" data-default="0">
-      <button class="qa-tab-btn" role="tab" type="button" id="qa-t-log" aria-controls="qa-p-log">版本更新日志（11 版）</button>
+      <button class="qa-tab-btn" role="tab" type="button" id="qa-t-log" aria-controls="qa-p-log">版本更新日志（12 版）</button>
       <button class="qa-tab-btn" role="tab" type="button" id="qa-t-can" aria-controls="qa-p-can">能做什么（9 项）</button>
       <button class="qa-tab-btn" role="tab" type="button" id="qa-t-talk" aria-controls="qa-p-talk">怎么开口</button>
       <button class="qa-tab-btn" role="tab" type="button" id="qa-t-samples" aria-controls="qa-p-samples">看效果：真实样张</button>
@@ -4805,15 +4805,38 @@ td.r.rec::before {
       <!-- ==================== Q&A 0：完整版本更新日志（同步自飞书版本更新记录） ==================== -->
       <div class="qa-panel" role="tabpanel" id="qa-p-log" aria-labelledby="qa-t-log">
         <div id="changelog">
-          <h3>版本更新日志（同步自飞书《版本更新记录》，共 11 个版本）</h3>
-          <p class="qa-intro">本页全部版本与内容均以团队飞书正式《致趣 AI 工作台·协作版｜版本更新记录》为准（截至 2026-11-27，最新为 <strong>0.1.0-candidate.42</strong>）。已安装的同事重新运行第 2 幕一键安装口令即可原地无损升级，完成后新建会话使用。</p>
+          <h3>版本更新日志（同步自飞书《版本更新记录》，共 12 个版本）</h3>
+          <p class="qa-intro">本页全部版本与内容均以团队飞书正式《致趣 AI 工作台·协作版｜版本更新记录》为准（截至 2026-12-04，最新为 <strong>0.1.0-candidate.43</strong>）。已安装的同事重新运行第 2 幕免代理一键安装口令即可原地无损升级，完成后新建会话使用。</p>
 
           <div class="full-changelog">
-            <!-- 42 -->
+            <!-- 43 -->
             <article class="cl-entry latest">
               <div class="cl-entry-head">
+                <div class="cl-ver-title"><span class="ver-pill">0.1.0-candidate.43</span><h4>默认免代理更新、隐私条款闭环、齐套预检与多浏览器适配</h4></div>
+                <div class="cl-meta"><span>2026-12-04</span><span class="b ok">当前最新</span></div>
+              </div>
+              <ul>
+                <li><strong>默认免代理更新：</strong>内置更新地址切至免代理镜像，老版本通过第 2 幕入口升级一次到本版后，后续检查更新与升级无需再开代理。</li>
+                <li><strong>确认卡正文展示与防缩水：</strong>确认卡逐项写在回复正文后再提问、不露内部编号，禁止用「其余默认」省略外观/邮箱验证/隐私条款/更多设置 7 项；只问配置建议（如「主题色有推荐吗」）时绝不顺手改动后台。</li>
+                <li><strong>表单外观、邮箱与隐私条款闭环：</strong>邮箱卡业务默认关闭「启用邮箱验证」；强制清理默认占位标题与简介文字并按品牌色统一按钮；新增隐私条款创建（底部「＋ 添加」）与表单挂载预览；更正单选/下拉/多选默认值在「设置选项」弹窗内可解锁隐藏。</li>
+                <li><strong>活动齐套预检与纯界面改色：</strong>线下论坛含平行分会场时主动提醒加「参会会场」单选字段；补齐主题色纯界面改色、封面上传防误传至资料列表、正文上传本地图片；复制已有会议前每次先只读核对公众号、企微活码与标签三项。</li>
+                <li><strong>新增视觉与直播指南、适配主流浏览器：</strong>新增封面与正文图设计指南（先调研官网并出预览图点头再传）与保利威直播间搭建/回挂指南（同步更新活动规格表模板）；去除单一浏览器工具与单租户域名硬绑定，适配 Chrome、Edge 等主流浏览器。</li>
+              </ul>
+              <details class="cl-limits">
+                <summary>查看本版已知限制（飞书原文摘要）</summary>
+                <ul>
+                  <li>启用隐私条款的表单在会议公开页「立即报名」抽屉里的展示与勾选拦截、复制表单继承自定义颜色与隐私条款，尚未端到端实测。</li>
+                  <li>保利威外站建间未在本轮测试租户重新实写（仅复核致趣侧 3 列选间弹窗）；新微吼第三方建间未实测。</li>
+                  <li>自动更新靠 AI 新会话启动时主动检查，非后台静默推送；macOS 仅过 CI 自动构建与升级验证，暂未真机复验。</li>
+                </ul>
+              </details>
+            </article>
+
+            <!-- 42 -->
+            <article class="cl-entry">
+              <div class="cl-entry-head">
                 <div class="cl-ver-title"><span class="ver-pill">0.1.0-candidate.42</span><h4>迁移四步流程、表单/会议复制、防漏存加固</h4></div>
-                <div class="cl-meta"><span>2026-11-27</span><span class="b ok">当前最新</span></div>
+                <div class="cl-meta"><span>2026-11-27</span><span class="b ai">迁移复刻</span></div>
               </div>
               <ul>
                 <li><strong>迁移触发词与四步闭环：</strong>说「把线下沙龙搬到致趣」「做迁移」「要迁移用的两张表」即启用工作台，按复制双模板 → 出确认卡 → 建完逐项读回 → 补全两张表完成，哪怕只搬 1 场也交付双表。</li>
