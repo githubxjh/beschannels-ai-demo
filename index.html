@@ -2894,13 +2894,24 @@ body.qa-open .qa-host {
   border-color: rgba(255, 255, 255, 0.28);
 }
 
+/* 录屏高光胶囊分类：亮点 / 加速批量 / 全量展示（统一命名与配色） */
+.jump-chip.hl { border-color: rgba(251, 191, 36, 0.55); background: rgba(251, 191, 36, 0.10); }
+.jump-chip.hl b { color: #FBBF24; }
+.jump-chip.fast { border-color: rgba(96, 165, 250, 0.55); background: rgba(96, 165, 250, 0.10); }
+.jump-chip.fast b { color: #60A5FA; }
+.jump-chip.full { border-color: rgba(52, 211, 153, 0.55); background: rgba(52, 211, 153, 0.10); }
+.jump-chip.full b { color: #34D399; }
+
 .jump-chip.is-now {
   background: var(--brand);
   border-color: var(--brand);
   color: #fff;
 }
 
-.jump-chip.is-now b {
+.jump-chip.is-now b,
+.jump-chip.is-now.hl b,
+.jump-chip.is-now.fast b,
+.jump-chip.is-now.full b {
   color: #fff;
 }
 
@@ -4271,9 +4282,9 @@ td.r.rec::before {
           <div class="vid-jumpbar">
             <div class="jump-chips">
               <span class="jump-label">高光直达</span>
-              <button class="jump-chip is-now" type="button" data-seek="0"><b>0:00</b>逐个新建字段</button>
-              <button class="jump-chip" type="button" data-seek="45"><b>0:45</b>单选项填「是/否」</button>
-              <button class="jump-chip" type="button" data-seek="65"><b>1:05</b>收尾阶段</button>
+              <button class="jump-chip is-now" type="button" data-seek="0"><b>0:00</b>开场 · 逐个新建字段</button>
+              <button class="jump-chip hl" type="button" data-seek="45"><b>0:45</b>★ 亮点 · 选项自动填好</button>
+              <button class="jump-chip full" type="button" data-seek="65"><b>1:05</b>全量展示 · 字段清单</button>
             </div>
             <div class="speed-group" aria-label="倍速">
               <button class="speed-btn is-on" type="button" data-rate="1">1x</button>
@@ -4285,7 +4296,7 @@ td.r.rec::before {
         <aside class="vid-brief">
           <h3>批量建字段 · 看点卡</h3>
           <dl class="brief-list">
-            <div class="brief-item"><dt>画面在干嘛</dt><dd>在致趣「字段设置」页里，AI 自动填名称、选类型，遇到单选/下拉还自动逐条填好选项（约 0:45–1:05 可见填入「是」「否」）。</dd></div>
+            <div class="brief-item"><dt>画面在干嘛</dt><dd>在致趣「字段设置」页里，AI 自动填名称、选类型；遇到单选/下拉，还会把「是」「否」等选项逐条填好（0:45 起）。1:05 起是全量展示：97 个字段的完整清单。</dd></div>
             <div class="brief-item"><dt>批量规模与参考耗时</dt><dd>来源表 108 列成功建了 97 个（其余 11 列为已有系统字段或后台暂不支持类型，主动跳过）。按统一口径估算，建 100 个字段 AI 耗时约 36 分钟（人工约 50 分钟，省约 28%）；本段 1 分 14 秒为加速剪辑回放。</dd></div>
           </dl>
         </aside>
@@ -4309,10 +4320,10 @@ td.r.rec::before {
           <div class="vid-jumpbar">
             <div class="jump-chips">
               <span class="jump-label">高光直达</span>
-              <button class="jump-chip is-now" type="button" data-seek="0"><b>0:00</b>空白搭建首份</button>
+              <button class="jump-chip is-now" type="button" data-seek="0"><b>0:00</b>开场 · 空白搭首份</button>
               <button class="jump-chip" type="button" data-seek="100"><b>1:40</b>首份保存成功</button>
               <button class="jump-chip" type="button" data-seek="130"><b>2:10</b>复制第 2 份并改项</button>
-              <button class="jump-chip" type="button" data-seek="154"><b>2:34</b>电脑/手机预览</button>
+              <button class="jump-chip full" type="button" data-seek="145"><b>2:25</b>全量展示 · 整张表单</button>
             </div>
             <div class="speed-group" aria-label="倍速">
               <button class="speed-btn is-on" type="button" data-rate="1">1x</button>
@@ -4324,7 +4335,7 @@ td.r.rec::before {
         <aside class="vid-brief">
           <h3>批量建表单 · 看点卡</h3>
           <dl class="brief-list">
-            <div class="brief-item"><dt>画面在干嘛</dt><dd>第 1 份从空白搭起（设「潜在客户来源」默认值并隐藏，配市场活动 ID 和来源名称）；保存后自动点「复制」做出第 2 份并改好参数，最后打开电脑与手机双端预览。</dd></div>
+            <div class="brief-item"><dt>画面在干嘛</dt><dd>第 1 份从空白搭起（设「潜在客户来源」默认值并隐藏，配市场活动 ID 和来源名称）；保存后自动点「复制」做出第 2 份并改好参数；2:25 起全量展示一整张搭好的表单（含电脑与手机预览）。</dd></div>
             <div class="brief-item"><dt>批量规模与参考耗时</dt><dd>本次共搭 19 份（含 1 份人工样板共 20 份，录屏展示前 2 份全过程）。按统一口径估算，20 份表单人工约 50 分钟，AI 整批含准备约 40 分钟（省约 20%）；套路跑顺后纯批量复刻 20 份仅需约 10 分钟（均约 24 秒/份，省约 80%）。本段基本实时未加速。</dd></div>
           </dl>
         </aside>
@@ -4348,9 +4359,9 @@ td.r.rec::before {
           <div class="vid-jumpbar">
             <div class="jump-chips">
               <span class="jump-label">高光直达</span>
-              <button class="jump-chip is-now" type="button" data-seek="0"><b>0:00</b>上传封面与 PDF</button>
-              <button class="jump-chip" type="button" data-seek="30"><b>0:30</b>设条件为「留资」</button>
-              <button class="jump-chip" type="button" data-seek="120"><b>2:00</b>对外资料页与表单</button>
+              <button class="jump-chip is-now" type="button" data-seek="0"><b>0:00</b>开场 · 上传封面与 PDF</button>
+              <button class="jump-chip fast" type="button" data-seek="96"><b>1:36</b>⏩ 加速批量搭建</button>
+              <button class="jump-chip full" type="button" data-seek="114"><b>1:54</b>全量展示 · 资料清单</button>
             </div>
             <div class="speed-group" aria-label="倍速">
               <button class="speed-btn is-on" type="button" data-rate="1">1x</button>
@@ -4362,7 +4373,7 @@ td.r.rec::before {
         <aside class="vid-brief">
           <h3>批量建资料页 · 看点卡</h3>
           <dl class="brief-list">
-            <div class="brief-item"><dt>画面在干嘛</dt><dd>在后台「活动管理 → 资料」里上传封面与 PDF、把下载条件设为「留资」（0:30），填好介绍并串联配完公众号、企微活码和标签；2:00 起直接打开对外访问的留资下载页看成品效果。</dd></div>
+            <div class="brief-item"><dt>画面在干嘛</dt><dd>在后台「活动管理 → 资料」里上传封面与 PDF，填好介绍并串联配完公众号、企微活码和标签；1:36 起是加速批量搭建后续资料页，1:54 起全量展示资料清单与对外访问的下载页。</dd></div>
             <div class="brief-item"><dt>批量规模与参考耗时</dt><dd>本次共批量搭建 40 个资料下载页（视频节选展示完整配置流程）。按经验估算，40 个资料页 AI 耗时约 3 小时（人工熟手约 6.6 小时，省约 55%）。</dd></div>
           </dl>
         </aside>
@@ -4386,9 +4397,10 @@ td.r.rec::before {
           <div class="vid-jumpbar">
             <div class="jump-chips">
               <span class="jump-label">高光直达</span>
-              <button class="jump-chip is-now" type="button" data-seek="0"><b>0:00</b>新建会议填名称分类</button>
+              <button class="jump-chip is-now" type="button" data-seek="0"><b>0:00</b>开场 · 新建会议</button>
               <button class="jump-chip" type="button" data-seek="25"><b>0:25</b>规则里选报名表单</button>
-              <button class="jump-chip" type="button" data-seek="110"><b>1:50</b>对外活动页(多语言)</button>
+              <button class="jump-chip fast" type="button" data-seek="83"><b>1:23</b>⏩ 加速批量搭建</button>
+              <button class="jump-chip full" type="button" data-seek="108"><b>1:48</b>全量展示 · 活动清单</button>
             </div>
             <div class="speed-group" aria-label="倍速">
               <button class="speed-btn is-on" type="button" data-rate="1">1x</button>
@@ -4400,7 +4412,7 @@ td.r.rec::before {
         <aside class="vid-brief">
           <h3>批量建活动 · 看点卡</h3>
           <dl class="brief-list">
-            <div class="brief-item"><dt>画面在干嘛</dt><dd>在后台「活动管理 → 会议」里填名称与分类，约 0:25 在规则里挂上报名表单；回到列表核对时间与直播回放地址；约 1:50 起打开对外活动页，演示切换英文版与回放入口。</dd></div>
+            <div class="brief-item"><dt>画面在干嘛</dt><dd>在后台「活动管理 → 会议」里填名称与分类，约 0:25 在规则里挂上报名表单；1:23 起是加速批量搭建后续活动，1:48 起全量展示活动清单，并打开对外活动页看成品效果。</dd></div>
             <div class="brief-item"><dt>批量规模与参考耗时</dt><dd>本次共批量搭建 25 场活动与多语言对外页（视频节选展示完整配置流程）。按经验估算，25 场 AI 耗时约 1.5 小时（人工表格整理好版约 2 小时，省约 25%）。</dd></div>
           </dl>
         </aside>
