@@ -374,7 +374,7 @@ q { quotes: "「" "」"; }
     color: #000 !important;
     font-size: 11pt;
   }
-  .topbar, .dock, .qa-backdrop, .qa-close, .btn, .skip, .vid-jumpbar, .vid-frame, .kbd-hint, .slide-cta-bar {
+  .topbar, .dock, .qa-backdrop, .qa-close, .qr-backdrop, .qr-modal, .btn, .skip, .vid-jumpbar, .vid-frame, .kbd-hint, .slide-cta-bar {
     display: none !important;
   }
   .stage-shell {
@@ -567,6 +567,24 @@ q { quotes: "「" "」"; }
   border-color: var(--ai-line);
 }
 
+.tool-btn.qr-trigger {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: var(--ok-line);
+}
+
+.tool-btn.qr-trigger:hover {
+  background: var(--ok);
+  color: #fff;
+  border-color: var(--ok);
+}
+
+.qr-ico {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
 .tool-btn.qa-trigger {
   background: var(--brand-soft);
   color: var(--brand);
@@ -634,8 +652,127 @@ q { quotes: "「" "」"; }
 /* ==========================================================================
    评委 Q&A 备库抽屉（右侧高定滑出层，不干扰主线一屏一屏滚动）
    ========================================================================== */
-body.qa-open {
+body.qa-open,
+body.qr-open {
   overflow: hidden;
+}
+
+/* 企业微信反馈群二维码居中放大弹窗 */
+.qr-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s var(--ease), visibility 0.22s;
+}
+
+body.qr-open .qr-backdrop {
+  opacity: 1;
+  visibility: visible;
+}
+
+.qr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s var(--ease), visibility 0.22s;
+}
+
+body.qr-open .qr-modal {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.qr-dialog {
+  width: min(440px, 94vw);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transform: translateY(10px) scale(0.97);
+  transition: transform 0.24s var(--ease);
+}
+
+body.qr-open .qr-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.qr-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #F4FBF8 0%, #FFFFFF 100%);
+}
+
+.qr-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  margin-bottom: 4px;
+  border-radius: var(--r-pill);
+  background: var(--ok-soft);
+  color: var(--ok);
+  border: 1px solid var(--ok-line);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.qr-dialog-head h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.qr-dialog-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  overflow-y: auto;
+  background: #F6F8FB;
+}
+
+.qr-dialog-body img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(66vh, 540px);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+}
+
+.qr-dialog-note {
+  margin: 0;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.qr-dialog-note strong {
+  color: var(--ok);
 }
 
 .qa-backdrop {
@@ -3335,6 +3472,117 @@ body.qa-open .qa-host {
   margin-top: 14px;
 }
 
+.btn.qr-cta {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border: 1px solid var(--ok-line);
+}
+
+.btn.qr-cta:hover {
+  background: var(--ok);
+  color: #fff;
+  border-color: var(--ok);
+}
+
+.closing-with-qr {
+  padding: 14px 18px;
+  gap: 18px;
+  border-radius: var(--r-md);
+  background: linear-gradient(135deg, #FFFFFF 0%, #F4FBF8 100%);
+  border-color: var(--ok-line);
+  box-shadow: var(--shadow-xs);
+}
+
+.closing-copy {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.closing-copy strong {
+  font-size: 0.93rem;
+  color: var(--ink);
+}
+
+.closing-copy p {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.closing-qr-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 8px 8px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--ok-line);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-xs);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  flex: none;
+  transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease), border-color 0.16s;
+}
+
+.closing-qr-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ok);
+  box-shadow: var(--shadow-sm);
+}
+
+.closing-qr-img-wrap {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  flex: none;
+}
+
+.closing-qr-img-wrap img {
+  display: block;
+  width: 88px;
+  height: 88px;
+}
+
+.closing-qr-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  line-height: 1.32;
+}
+
+.closing-qr-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.closing-qr-meta strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.closing-qr-meta small {
+  font-size: 0.74rem;
+  color: var(--ink-3);
+  line-height: 1.38;
+}
+
 .guard-list {
   list-style: none;
   padding: 0;
@@ -3826,6 +4074,17 @@ td.r.rec::before {
   </nav>
 
   <div class="top-tools">
+    <button class="tool-btn qr-trigger" id="qr-open-btn" type="button" data-open-qr title="企业微信扫码加入「致趣 AI 工作台 使用与反馈群」（快捷键 G）">
+      <svg class="qr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        <path d="M14 14h3v3h-3z"></path>
+        <path d="M20 14v3h-3"></path>
+        <path d="M14 20h7"></path>
+      </svg>
+      <span>反馈群</span>
+    </button>
     <button class="tool-btn qa-trigger" id="qa-open-btn" type="button" title="打开评委 Q&amp;A 备库（快捷键 Q）">
       <span class="qa-dot" aria-hidden="true"></span>
       <span>评委 Q&amp;A 备库</span>
@@ -4060,7 +4319,10 @@ td.r.rec::before {
     <!-- 底部极简一行使用提示 -->
     <div class="install-tip">
       <span><strong>使用小贴士：</strong>办公网通常可直接安装，不需要自己装任何编程环境；以后有新版本，把上面同一段话再发给 AI 就能原地升级。</span>
-      <button class="btn subtle sm" type="button" data-open-qa="qa-t-arch">查看系统原理</button>
+      <div class="mode-tip-actions">
+        <button class="btn qr-cta sm" type="button" data-open-qr>安装答疑 · 扫码进反馈群</button>
+        <button class="btn subtle sm" type="button" data-open-qa="qa-t-arch">查看系统原理</button>
+      </div>
     </div>
   </div>
 </section>
@@ -4764,13 +5026,27 @@ td.r.rec::before {
     </article>
   </div>
 
-  <!-- 极简一行收尾条 -->
-  <div class="install-tip closing-tip">
-    <span><strong>感谢观看 · 欢迎现场试用与提问</strong> — 完整更新日志、能力清点、64 项对账样张、证据索引与系统原理，可随时打开「评委 Q&amp;A 备库」（快捷键 Q）查看。</span>
-    <div class="mode-tip-actions">
-      <button class="btn dark sm" type="button" data-open-qa="qa-t-log">打开评委 Q&amp;A 备库</button>
-      <button class="btn subtle sm" id="print-btn" type="button">打印 / 导出 PDF</button>
+  <!-- 收尾条：含企业微信使用与反馈群直扫卡片 -->
+  <div class="install-tip closing-tip closing-with-qr">
+    <div class="closing-copy">
+      <strong>感谢观看 · 欢迎现场试用与扫码加入反馈群</strong>
+      <p>安装答疑、使用交流与新场景需求，欢迎企业微信扫码进「致趣 AI 工作台 使用与反馈群」（快捷键 G 随时大屏展示）；完整更新日志、能力清点、64 项对账样张与系统原理可在「评委 Q&amp;A 备库」（快捷键 Q）查看。</p>
+      <div class="mode-tip-actions">
+        <button class="btn qr-cta sm" type="button" data-open-qr>大屏放大群二维码</button>
+        <button class="btn dark sm" type="button" data-open-qa="qa-t-log">打开评委 Q&amp;A 备库</button>
+        <button class="btn subtle sm" id="print-btn" type="button">打印 / 导出 PDF</button>
+      </div>
     </div>
+    <button class="closing-qr-card" type="button" data-open-qr aria-label="点击放大企业微信群二维码：致趣 AI 工作台 使用与反馈群">
+      <span class="closing-qr-img-wrap">
+        <img src="media/feedback-group-qr-square.png" alt="致趣 AI 工作台 使用与反馈群二维码" width="88" height="88">
+      </span>
+      <span class="closing-qr-meta">
+        <span class="closing-qr-tag">企业微信内部群</span>
+        <strong>使用与反馈群</strong>
+        <small>扫码加入 · 点图放大<br>12 月 17 日前有效</small>
+      </span>
+    </button>
   </div>
 
   <footer class="deck-foot">
@@ -5499,6 +5775,23 @@ td.r.rec::before {
   </div>
 </section>
 
+<div class="qr-backdrop" id="qr-backdrop" aria-hidden="true"></div>
+<div class="qr-modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" aria-hidden="true">
+  <div class="qr-dialog">
+    <div class="qr-dialog-head">
+      <div>
+        <span class="qr-kicker">企业微信内部群 · 快捷键 G</span>
+        <h3 id="qr-modal-title">致趣 AI 工作台 使用与反馈群</h3>
+      </div>
+      <button class="qa-close" id="qr-close-btn" type="button" aria-label="关闭反馈群二维码弹窗">关闭 · Esc</button>
+    </div>
+    <div class="qr-dialog-body">
+      <img src="media/feedback-group-qr.png" alt="致趣 AI 工作台 使用与反馈群 企业微信二维码（12月17日前有效）" width="600" height="898">
+      <p class="qr-dialog-note">打开<strong>企业微信</strong>扫一扫即可加入（仅企业内部成员可扫码加入 · 该二维码 7 天内 / 12 月 17 日前有效）</p>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <p id="live" class="sr" role="status" aria-live="polite"></p>
 
@@ -5517,6 +5810,9 @@ td.r.rec::before {
   var qaOpenBtn = $('#qa-open-btn');
   var qaCloseBtn = $('#qa-close-btn');
   var qaBackdrop = $('#qa-backdrop');
+  var qrModal = $('#qr-modal');
+  var qrCloseBtn = $('#qr-close-btn');
+  var qrBackdrop = $('#qr-backdrop');
   var toastEl = $('#toast');
   var liveEl = $('#live');
 
@@ -5630,6 +5926,7 @@ td.r.rec::before {
   var tabControllers = {};
 
   function openQA(tabId, subTabId) {
+    closeQR();
     if (tabId && tabControllers[tabId]) {
       tabControllers[tabId]();
     }
@@ -5647,6 +5944,22 @@ td.r.rec::before {
     }
   }
 
+  function openQR() {
+    closeQA();
+    pauseAllVideos();
+    body.classList.add('qr-open');
+    if (qrModal) { qrModal.setAttribute('aria-hidden', 'false'); }
+    if (qrCloseBtn) { qrCloseBtn.focus(); }
+    announce('已打开致趣 AI 工作台使用与反馈群二维码');
+  }
+
+  function closeQR() {
+    if (body.classList.contains('qr-open')) {
+      body.classList.remove('qr-open');
+      if (qrModal) { qrModal.setAttribute('aria-hidden', 'true'); }
+    }
+  }
+
   if (qaOpenBtn) {
     qaOpenBtn.addEventListener('click', function () {
       if (body.classList.contains('qa-open')) { closeQA(); }
@@ -5655,6 +5968,21 @@ td.r.rec::before {
   }
   if (qaCloseBtn) { qaCloseBtn.addEventListener('click', closeQA); }
   if (qaBackdrop) { qaBackdrop.addEventListener('click', closeQA); }
+
+  $$('[data-open-qr]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (btn.id === 'qr-open-btn' && body.classList.contains('qr-open')) { closeQR(); }
+      else { openQR(); }
+    });
+  });
+  if (qrCloseBtn) { qrCloseBtn.addEventListener('click', closeQR); }
+  if (qrBackdrop) { qrBackdrop.addEventListener('click', closeQR); }
+  if (qrModal) {
+    qrModal.addEventListener('click', function (e) {
+      if (e.target === qrModal) { closeQR(); }
+    });
+  }
 
   /* 任意带 data-go-slide / data-open-qa 的快捷跳转按钮 */
   $$('[data-go-slide]').forEach(function (btn) {
@@ -5869,9 +6197,23 @@ td.r.rec::before {
     if (tag === 'input' || tag === 'textarea' || tag === 'select') { return; }
 
     if (e.key === 'Escape') {
+      if (body.classList.contains('qr-open')) {
+        e.preventDefault();
+        closeQR();
+        return;
+      }
       if (body.classList.contains('qa-open')) {
         e.preventDefault();
         closeQA();
+      }
+      return;
+    }
+
+    if (e.key === 'g' || e.key === 'G') {
+      if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        if (body.classList.contains('qr-open')) { closeQR(); }
+        else { openQR(); }
       }
       return;
     }
@@ -5893,7 +6235,7 @@ td.r.rec::before {
       return;
     }
 
-    if (body.classList.contains('qa-open') || tag === 'video') { return; }
+    if (body.classList.contains('qa-open') || body.classList.contains('qr-open') || tag === 'video') { return; }
 
     if (e.key === 'ArrowRight') {
       e.preventDefault();
