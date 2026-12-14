@@ -4103,7 +4103,7 @@ td.r.rec::before {
     <!-- 左栏：极简说透「解决什么问题」+ 2 个核心行动按钮 -->
     <div class="hero-left">
       <div class="hero-badge-row">
-        <span class="hero-chip live"><span class="pulse-dot" aria-hidden="true"></span>当前最新 0.1.0-candidate.43 · 零代码上手</span>
+        <span class="hero-chip live"><span class="pulse-dot" aria-hidden="true"></span>当前最新 0.1.0-candidate.44 · 零代码上手</span>
       </div>
 
       <h1 id="h-hero" class="hero-h1 hero-h1-lg">致趣后台繁琐配置，<br><span class="accent">说句话让 AI 帮你搞定</span></h1>
@@ -4203,11 +4203,16 @@ td.r.rec::before {
             </span>
             <h2 id="hero-log-t">最近版本更新（同步自飞书）</h2>
           </div>
-          <button class="hero-card-link" type="button" data-open-qa="qa-t-log">全部 12 个版本 →</button>
+          <button class="hero-card-link" type="button" data-open-qa="qa-t-log">全部 13 个版本 →</button>
         </div>
 
         <ul class="log-timeline log-timeline-clean">
           <li class="log-item latest">
+            <span class="ver-pill">0.1.0-candidate.44</span>
+            <span class="log-brief">字段/长选项、新表单分批加卡与批量建标签三件套秒级提速</span>
+            <span class="log-date">12-14</span>
+          </li>
+          <li class="log-item">
             <span class="ver-pill">0.1.0-candidate.43</span>
             <span class="log-brief">默认免代理更新，新增隐私条款、邮箱关验证与直播指引</span>
             <span class="log-date">12-04</span>
@@ -4216,11 +4221,6 @@ td.r.rec::before {
             <span class="ver-pill">0.1.0-candidate.42</span>
             <span class="log-brief">新增复制表单与会议，建完自动核对防漏存</span>
             <span class="log-date">11-27</span>
-          </li>
-          <li class="log-item">
-            <span class="ver-pill">0.1.0-candidate.40</span>
-            <span class="log-brief">一次安装同步多款 AI 软件，自带迁移双模板</span>
-            <span class="log-date">11-24</span>
           </li>
         </ul>
       </section>
@@ -5069,7 +5069,7 @@ td.r.rec::before {
     </div>
 
     <div class="qa-tabs-bar" role="tablist" aria-label="Q&amp;A 备库分类" data-default="0">
-      <button class="qa-tab-btn" role="tab" type="button" id="qa-t-log" aria-controls="qa-p-log">版本更新日志（12 版）</button>
+      <button class="qa-tab-btn" role="tab" type="button" id="qa-t-log" aria-controls="qa-p-log">版本更新日志（13 版）</button>
       <button class="qa-tab-btn" role="tab" type="button" id="qa-t-can" aria-controls="qa-p-can">能做什么（9 项）</button>
       <button class="qa-tab-btn" role="tab" type="button" id="qa-t-talk" aria-controls="qa-p-talk">怎么开口</button>
       <button class="qa-tab-btn" role="tab" type="button" id="qa-t-samples" aria-controls="qa-p-samples">看效果：真实样张</button>
@@ -5081,15 +5081,37 @@ td.r.rec::before {
       <!-- ==================== Q&A 0：完整版本更新日志（同步自飞书版本更新记录） ==================== -->
       <div class="qa-panel" role="tabpanel" id="qa-p-log" aria-labelledby="qa-t-log">
         <div id="changelog">
-          <h3>版本更新日志（同步自飞书《版本更新记录》，共 12 个版本）</h3>
-          <p class="qa-intro">本页全部版本与内容均以团队飞书正式《致趣 AI 工作台·协作版｜版本更新记录》为准（截至 2026-12-04，最新为 <strong>0.1.0-candidate.43</strong>）。已安装的同事重新运行第 2 幕免代理一键安装口令即可原地无损升级，完成后新建会话使用。</p>
+          <h3>版本更新日志（同步自飞书《版本更新记录》，共 13 个版本）</h3>
+          <p class="qa-intro">本页全部版本与内容均以团队飞书正式《致趣 AI 工作台·协作版｜版本更新记录》为准（截至 2026-12-14，最新为 <strong>0.1.0-candidate.44</strong>）。已安装的同事开新任务时默认直连免代理源自动检测更新，也可重新运行第 2 幕免代理一键安装口令原地无损升级，完成后新建会话使用。</p>
 
           <div class="full-changelog">
-            <!-- 43 -->
+            <!-- 44 -->
             <article class="cl-entry latest">
               <div class="cl-entry-head">
+                <div class="cl-ver-title"><span class="ver-pill">0.1.0-candidate.44</span><h4>迁移批建提速三件套：字段与长选项、新表单分批加卡、批量建标签</h4></div>
+                <div class="cl-meta"><span>2026-12-14</span><span class="b ok">当前最新</span></div>
+              </div>
+              <ul>
+                <li><strong>批量建字段与长选项秒级提速（5 道安全门禁）：</strong>针对字段迁移和数十个行业/区域下拉选项，将单字段填写与多选项录入压缩到一次页内执行（实测 15 选项下拉框约 4.8 秒填完保存）；保留目标对象核对、重名与保留名预检、等待草稿初始化就绪、保存前逐字读回核对与一次一存刷新读回全部安全规则。</li>
+                <li><strong>新表单多字段按代号分批加卡与一键清脏值：</strong>按字段代号精确分批将字段卡加入画布（单批最多 5 张、实测 4 张卡约 1.5 秒，每批保存并整页刷新读回，避免同名字段误点）；一次批量配好显示名、必填、默认关闭邮箱验证及「先填默认值再隐藏」，并同步清理网页标题/标题/简介默认占位文字与提交按钮文案。头图上传与取色器改色继续走标准页面操作。</li>
+                <li><strong>新增标签管理与受控批量建标签能力：</strong>支持在「标签 → 标签管理」校验或按需新建二级子分组，并在二级子分组下批量创建标签（单批最多 20 个，实测 4 个标签约 6.4 秒）；保留名称中 <code>/</code> 斜杠不拆分、写前精确查重、同名一级分组歧义拦停，以及对含旧标签且无子分组的一级分组新建首个子分组前强拦截提醒，建完后整页刷新核对。</li>
+                <li><strong>明确批建边界，保持主流浏览器适配：</strong>仅对高重复的表单与树控件启用受控页内批填，不强行套用到富文本介绍、文件上传裁剪、取色器或活动时间面板；适配 Chrome、Edge、Playwright 等主流浏览器，不劫持或篡改网络请求。</li>
+              </ul>
+              <details class="cl-limits">
+                <summary>查看本版已知限制（飞书原文摘要）</summary>
+                <ul>
+                  <li>标签管理页的新建一级分组、三级分组支持情况、超过 20 条分页子分组的自动翻页查重以及删除/重命名/移动已有标签或分组尚未实测；单条标签规则沿用单条探索路径。</li>
+                  <li>新表单批处理不覆盖头图上传、取色器改色与隐私条款插入；新页资料与新建会议不走整页批建脚本（同类会议优先用页面自带「复制已有会议」）。</li>
+                  <li>自动更新依赖 AI 新会话启动时主动检查，非系统后台静默推送；macOS 仅过 CI 自动构建与升级验证，暂未真机复验。</li>
+                </ul>
+              </details>
+            </article>
+
+            <!-- 43 -->
+            <article class="cl-entry">
+              <div class="cl-entry-head">
                 <div class="cl-ver-title"><span class="ver-pill">0.1.0-candidate.43</span><h4>默认免代理更新、隐私条款闭环、齐套预检与多浏览器适配</h4></div>
-                <div class="cl-meta"><span>2026-12-04</span><span class="b ok">当前最新</span></div>
+                <div class="cl-meta"><span>2026-12-04</span><span class="b ai">免代理与齐套</span></div>
               </div>
               <ul>
                 <li><strong>默认免代理更新：</strong>内置更新地址切至免代理镜像，老版本通过第 2 幕入口升级一次到本版后，后续检查更新与升级无需再开代理。</li>
